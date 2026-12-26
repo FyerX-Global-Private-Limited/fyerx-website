@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { PrimaryCtaLink } from "@/components/ui/PrimaryCta";
 import {
-  HEADER_LOGO_TECH_CLASS,
   HEADER_LOGO_CLASS,
   HEADER_LOGO_HEIGHT,
   HEADER_LOGO_WIDTH,
@@ -30,14 +29,14 @@ import { TECHNOLOGY_MENU_CATEGORIES, TECHNOLOGY_MENU_HEADING_ICON } from "@/lib/
 const MARKETING_CRIMSON = "#730031";
 
 // ── Logo ───────────────────────────────────────────────────────────────────────
-function FyerxLogo({ network }: { network: boolean }) {
+function FyerxLogo() {
   return (
     <Image
-      src={network ? "/technologylogo.svg" : "/logo.webp"}
+      src="/logo.webp"
       alt="FyerX"
       width={HEADER_LOGO_WIDTH}
       height={HEADER_LOGO_HEIGHT}
-      className={network ? HEADER_LOGO_TECH_CLASS : HEADER_LOGO_CLASS}
+      className={HEADER_LOGO_CLASS}
       priority
     />
   );
@@ -128,6 +127,7 @@ const capabilityCols: ConsultingCol[] = [
 const simpleLinks = [
   { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
+  { label: "Network", href: "/network" },
 ];
 
 type MenuCategory = {
@@ -362,7 +362,6 @@ function CategoryMenu({
 // ── Main header ────────────────────────────────────────────────────────────────
 export default function MainHeader() {
   const pathname = usePathname();
-  const studio = pathname === "/network" || pathname === "/hire/data-scientists";
   const network = pathname === "/network" || pathname.startsWith("/hire/");
   const [openMenu, setOpenMenu]   = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -405,7 +404,7 @@ export default function MainHeader() {
 
           {/* Logo */}
           <Link href="/" onClick={closeAll} className="flex shrink-0 items-center">
-            <FyerxLogo network={network && !studio} />
+            <FyerxLogo />
           </Link>
 
           {/* Nav + CTAs */}
@@ -456,7 +455,7 @@ export default function MainHeader() {
             {/* Desktop CTA — Get Started */}
             <div className={`ml-auto hidden shrink-0 items-center ${network ? "lg:flex" : "md:flex"}`}>
               <PrimaryCtaLink
-                color={studio ? "#151515" : network ? "#20287a" : undefined} href={network ? "/contact?form=talent" : "/contact"}
+                color={network ? "#151515" : undefined} href={network ? "/contact?form=talent" : "/contact"}
                 onClick={closeAll}
                 onMouseEnter={() => setOpenMenu(null)}
                 variant="nav"
@@ -601,7 +600,7 @@ export default function MainHeader() {
             ))}
 
             <div className="mt-3 pt-3">
-              <PrimaryCtaLink color={studio ? "#151515" : network ? "#20287a" : undefined} href={network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
+              <PrimaryCtaLink color={network ? "#151515" : undefined} href={network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
                 Get Started
               </PrimaryCtaLink>
             </div>

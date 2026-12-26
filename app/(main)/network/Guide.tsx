@@ -6,17 +6,20 @@ import Link from "next/link";
 import d from "./details.module.css";
 import s from "./network.module.css";
 
-type Brief={project:string;delivery:string;question:string;evidence:string};
-export function Assessment({brief,children}:{brief:Brief;children:ReactNode}){
+import type {HiringRole} from "@/lib/network/roles";
+
+export function Assessment({role,children}:{role:HiringRole;children:ReactNode}){
+  const science=role.slug==="data-scientists";
   const [step,setStep]=useState(0);
   const stages=[
-    ["Assignment",brief.project,brief.delivery],
-    ["Interview",brief.question,brief.evidence],
-    ["Decision","Would you fund the next campaign?","Give the candidate a result. Of 500 customers contacted, 45 stayed. In a comparable holdout of 500, 40 stayed. Ask what the five additional renewals are worth, how certain the result is and whether it covers the cost of contact."]
+    ["Assignment",role.project,role.delivery],
+    ["Interview",role.question,science?role.evidence:"Give the candidate time to explain their approach. Change one constraint and ask what they would do differently."],
+    science?["Decision","Would you fund the next campaign?","Give the candidate a result. Of 500 customers contacted, 45 stayed. In a comparable holdout of 500, 40 stayed. Ask what the five additional renewals are worth, how certain the result is and whether it covers the cost of contact."]:
+    ["Decision","Which project would you ask to see?",role.choice]
   ];
   return <section className={d.lab}>
     <div className={s.wrap}>
-      <h2>How to assess data scientists</h2>
+      <h2>How to assess {role.title}</h2>
       <div className={d.experiment}>
         <div>
           <div className={d.clients}>{stages.map(([label],i)=>
@@ -26,7 +29,7 @@ export function Assessment({brief,children}:{brief:Brief;children:ReactNode}){
           </div>
           <button onClick={()=>setStep((step+1)%3)}>{step===2?"Start again":"Next · "+stages[step+1][0]} <ArrowRight size={18}/></button>
         </div>
-        <figure className={d.plot}>
+        {science?<figure className={d.plot}>
           <figcaption>Sample customer retention test</figcaption>
           {["Contacted","Holdout"].map((label,i)=><div key={label}>
             <b>{label}</b><span>{[45,40][i]} of 500 stayed</span>
@@ -34,7 +37,17 @@ export function Assessment({brief,children}:{brief:Brief;children:ReactNode}){
               <i key={j} style={{transitionDelay:j*6+"ms",animationDelay:j*6+"ms",background:j<8?"#171717":j===8&&!i?"#ff693d":"#fff"}}/>)}</div>
           </div>)}
           <small>Each dot represents five customers. Orange marks the difference between groups.</small>
-        </figure>
+        </figure>:<figure className={d.plot} key={step}>
+          <figcaption>Interview notes · {role.specialty}</figcaption>
+          <div className={d.prompt}>
+            <b>{["Scope the work","Listen for evidence","Compare the answers"][step]}</b>
+            <p>{[
+              "Ask the candidate to sketch the first step, the handover and what might go wrong. Mark where they used "+role.skills.slice(0,2).join(" or ")+".",
+              role.evidence,
+              "Record what the candidate owned, how they tested the change and what happened after release. Use the same criteria for every interview."
+            ][step]}</p>
+          </div>
+        </figure>}
       </div>
       <div className={d.notes}>{children}</div>
     </div>

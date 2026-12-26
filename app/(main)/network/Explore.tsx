@@ -1,5 +1,6 @@
 "use client";
 
+import type {HiringRole} from "@/lib/network/roles";
 import Image from "next/image";
 import d from "./details.module.css";
 import {useState} from "react";
@@ -107,13 +108,19 @@ export function Library({groups}:{groups:{title:string;items:string[][]}[]}){
   </div></section>;
 }
 
-const sets=[
+const scienceSets=[
   [Braces,"Data preparation","Join product events with billing records and check what was known at prediction time.",["Python","SQL","Pandas","NumPy"]],
   [ChartSpline,"Forecasting","Model demand by week and test predictions against seasonal changes.",["Forecasting","Time series","Statsmodels","R"]],
   [FlaskConical,"Experimentation","Separate a genuine lift in conversion from changes in traffic mix.",["A/B testing","Causal inference","SciPy","Bayesian modelling"]],
   [BrainCircuit,"Machine learning","Train and validate a churn model before connecting it to the retention workflow.",["scikit-learn","XGBoost","TensorFlow","Feature engineering"]]
 ] as const;
-export function SkillMap(){
+export function SkillMap({role}:{role:HiringRole}){
+  const sets=role.slug==="data-scientists"?scienceSets:[
+    [Braces,"Core skills",role.brief,role.skills],
+    [ChartSpline,"Implementation",role.delivery,role.technologies.slice(0,4)],
+    [FlaskConical,"Project experience",role.choice,role.technologies.slice(4,8)],
+    [BrainCircuit,"Technical interview",role.question,role.technologies.slice(8)]
+  ] as const;
   const [selection,setSelection]=useState(0);
   const [Icon,name,brief,skills]=sets[selection];
   return <section className={s.wrap}>

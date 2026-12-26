@@ -3,38 +3,35 @@ import {Library,Paths,Results} from "./Explore";
 import Link from "next/link";
 import Image from "next/image";
 import {ArrowRight, Search} from "lucide-react";
-import {TRUSTBAR_LOGOS} from "@/lib/trustbar-logos";
 import {TALENT_CASE_STUDIES as studies} from "@/data/talent-case-studies";
 import {blogCards} from "@/lib/editorial/store";
 import {roles} from "@/lib/network/roles";
 import {Rail,ResumeTool} from "./Rail";
 import s from "./network.module.css";
 
-const partners=[
-  ["FyerX delivery clients",["Microland","Solenis","CGI","Aspire"]],
-  ["Roles via TekWissen",["Ford","Dell","Accenture"]],
-  ["Roles via CBREX",["Tavant","Disney"]]
-] as const;
+const marks=[
+  ["IBM","/network/ibm.png"],
+  ["Microland","/images/talent/comp-logo-microland.svg"],
+  ["Ford","/network/ford.svg"],
+  ["Welspun","/network/welspun.png"],
+  ["CGI","/images/talent/comp-logo-cgi.svg"],
+  ["Disney","/network/disney.png"],
+  ["A1Apps","/network/a1apps.png"],
+  ["Dell","/network/dell.svg"],
+  // The legacy Solenis and Kanini filenames are reversed.
+  ["Solenis","/images/talent/comp-logo-kanini.svg"],
+  ["Accenture","/network/accenture.svg"],
+  ["Aspire","/images/talent/comp-logo-aspire.svg"],
+  ["Tavant","/network/tavant.png"]
+];
 
 export function StaffingLogos(){
-  return <section className={d.marks} aria-label="Companies by recruitment channel">
-    {partners.map(([title,names],index)=><div key={title}>
-      <span>{title}</span>
-      <div>{names.map(name=>{
-        // The legacy Solenis and Kanini asset filenames are reversed.
-        const asset=name==="Solenis"?"kanini":name.toLowerCase();
-        const file=index===0?"/images/talent/comp-logo-"+asset+".svg":"/network/"+name.toLowerCase()+(index===1?".svg":".png");
-        return <strong key={name}><Image unoptimized width={96} height={46} src={file} alt={name==="Accenture"?"":name}/>{name==="Accenture"&&name}</strong>;
-      })}</div>
-    </div>)}
-  </section>;
-}
-
-export function Companies(){
-  const logos=TRUSTBAR_LOGOS.filter(item=>item.img);
-  return <div className={s.logos}>
-    {[0,1].map(i=><div key={i} aria-hidden={i===1}>
-      {logos.map(item=><Image key={item.name} src={item.img!} unoptimized alt={item.name} width={108} height={38}/>)}
+  return <div className={d.marks} role="group" aria-label="Companies" tabIndex={0}>
+    {[0,1].map(copy=><div key={copy} aria-hidden={copy===1}>
+      {marks.map(([name,file])=><strong key={name} data-mark={name}>
+        <span><Image unoptimized loading="eager" width={110} height={52} src={file} alt={name}/></span>
+        {(name==="Accenture"||name==="A1Apps")&&<b aria-hidden="true">{name}</b>}
+      </strong>)}
     </div>)}
   </div>;
 }

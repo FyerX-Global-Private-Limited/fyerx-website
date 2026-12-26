@@ -104,6 +104,7 @@ const simpleLinks = [
   { label: "Case Studies", href: "/talent/case-studies" },
   { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
+  { label: "Network", href: "/network" },
 ];
 
 const TALENT_MENU_HOVER = TALENT_PRIMARY;

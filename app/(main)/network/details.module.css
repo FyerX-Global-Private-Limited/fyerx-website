@@ -1,5 +1,5 @@
 .story,.finish {background:#161616;color:white}
-.controls,.clients,.marks>div>div,.marks strong,.faces,.deck footer,.index .indexSearch {display:flex;align-items:center;gap:14px}
+.controls,.clients,.faces,.deck footer,.index .indexSearch {display:flex;align-items:center;gap:14px}
 .controls {white-space:nowrap;font-variant-numeric:tabular-nums}
 .controls button {border:1px solid #787878;padding:10px;border-radius:50%}
 .controls button:hover {background:white;color:#151515}
@@ -43,25 +43,32 @@
 .library .books a:hover {transform:translateY(-14px) rotate(-2deg)}
 .books a strong {font-size:clamp(22px,2vw,32px);letter-spacing:-.04em;line-height:1.1;font-weight:550}
 .books span,.books small,.family h3 {display:flex;align-items:center;gap:10px}
-.marks {display:flex;justify-content:space-between;gap:3%;width:min(1200px,90%);margin:auto;padding:36px 0;text-align:center}
-.marks span {color:#626262;font-size:13px}
-.marks>div>div {margin-top:10px;justify-content:center;gap:clamp(9px,2vw,32px)}
-.marks strong {position:relative;letter-spacing:-.06em;font-size:18px}
-.marks img {width:clamp(58px,7vw,102px);height:50px;object-fit:contain;transition:scale .3s}
-.marks img:hover {scale:1.09}
-.marks img[alt=Disney],.marks img[alt=Ford] {scale:1.6}
-.marks img[alt=Disney]:hover,.marks img[alt=Ford]:hover {scale:1.7}
-.marks strong:has(img[alt=CGI]) {overflow:hidden;width:46px}
-.marks img[alt=CGI] {width:100px;max-width:none}
-.marks img[alt=Dell] {width:44px}
-.marks img[alt=""] {width:14px;height:14px;position:absolute;top:-7px;left:52%;filter:invert(21%) sepia(100%) saturate(5800%) hue-rotate(270deg)}
+.marks {width:min(100%,1440px);margin:12px auto;display:flex;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent)}
+.marks>div {display:flex;align-items:center;flex:none;animation:scrollMarks 44s linear infinite}
+.marks:is(:hover,:focus-within)>div {animation-play-state:paused}
+.marks strong {display:flex;align-items:center;justify-content:center;width:clamp(144px,13vw,184px);height:106px;letter-spacing:-.055em;font-size:20px}
+.marks span {display:grid;place-items:center;width:110px;height:58px;overflow:hidden}
+.marks img {width:110px;height:52px;object-fit:contain;max-width:none}
+.marks [data-mark=IBM] img {scale:1.85}
+.marks [data-mark=Welspun] img {scale:2.6}
+.marks [data-mark=Ford] img,.marks [data-mark=Disney] img {scale:1.75}
+.marks [data-mark=CGI] span {width:49px;position:relative}
+.marks [data-mark=CGI] img {position:absolute;left:0;top:3px;margin:0}
+.marks [data-mark=Accenture] {position:relative}
+.marks [data-mark=Accenture] span {position:absolute;left:51%;top:28%;width:15px;height:15px}
+.marks [data-mark=Accenture] img {width:15px;height:15px;filter:invert(21%) sepia(100%) saturate(5800%) hue-rotate(270deg)}
+.marks [data-mark=A1Apps] span {width:26px;height:26px;position:relative;border-radius:5px;margin-right:6px}
+.marks [data-mark=A1Apps] img {width:256px;height:256px;position:absolute;left:-21px;top:-29px;margin:0}
+@keyframes scrollMarks {to {transform:translateX(-100%)}}
 header a.signal.signal {display:grid;width:min(1200px,90%);margin:auto;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:3%;padding:24px 0;border-block:1px solid #ddd;color:#151515;align-items:center}
 .signal strong,.signal>div {display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;font-size:24px;line-height:1.15}
 .signal strong small {grid-column:1/-1}
 .signal small {font-size:13px;font-weight:450;margin-top:5px}
 .signal span {grid-row:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:52px;height:52px}
 .signal i {background:#9272fa;border-radius:50%;animation:grow .55s backwards}
+.signal>div:nth-child(3) span {grid-template-columns:repeat(auto-fit,minmax(2px,1fr))}
 .signal>div:nth-child(3) i {border-radius:20px;background:#ff905b;transform-origin:bottom}
+.signal>div:last-child span[data-count=true] {display:flex;align-items:center;justify-content:center;background:var(--iris);mask:none;border-radius:50%}
 .signal>div:last-child span {background:conic-gradient(#171717 var(--ratio),#e3daff 0);border-radius:50%;mask:radial-gradient(transparent 43%,black 44%);animation:grow .6s backwards}
 .skills {background:#181818;color:white;padding:5%;border-radius:24px;margin-top:36px}
 .skills>div:last-child {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
@@ -116,11 +123,6 @@ header a.signal.signal {display:grid;width:min(1200px,90%);margin:auto;grid-temp
  .spread,.session>div:first-child,.experiment,.skills,.questions>div:first-child,.family {grid-template-columns:1fr;gap:26px}
  .photo {max-width:480px}
  .photo img {aspect-ratio:1.9;border-radius:90px 8px}
- .marks {flex-wrap:wrap;justify-content:center;gap:22px 6%}
- .marks>div:first-child {width:100%}
- .marks strong:has(img[alt=CGI]) {width:30px}
- .marks img[alt=CGI] {width:66px}
- .marks img {width:clamp(56px,18vw,98px);height:42px}
  .books {display:grid;grid-template-columns:repeat(2,1fr);gap:14px;border:none;box-shadow:none}
  .library .books a {padding:18px 10px 18px 12%;min-height:215px}
  .library .books a:last-child:nth-child(odd) {grid-column:1/-1;min-height:155px;padding-left:10%}
@@ -149,6 +151,9 @@ header a.signal.signal {display:grid;width:min(1200px,90%);margin:auto;grid-temp
  .storyText dt {min-height:4em}
 }
 @media(prefers-reduced-motion:reduce){
+ .marks {overflow-x:auto;mask:none}
+ .marks>div {animation:none}
+ .marks>div[aria-hidden=true] {display:none}
  .finish:before,.finish:after,.spread,.deck h3,.deck details p,.books a,.signal i,.signal>div:last-child span,.prompt,.dots i,.notes details p,.questions .notes {animation:none}
  .skills a,.faces>*,.family a,.books a,.marks img {transition:none!important}
 }
