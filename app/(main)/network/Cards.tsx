@@ -1,3 +1,4 @@
+import {findRole} from "@/lib/network/roles";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
@@ -8,6 +9,10 @@ import s from "./network.module.css";
 function Portrait({profile}:{profile:Profile}) {
   if (profile.id.startsWith("demo-")) {
     const index = Number(profile.id.slice(5));
+    if(index>=60) return <span aria-hidden="true" style={{
+      backgroundImage:"url(/network/wall.webp)",backgroundSize:"1000% 600%",
+      backgroundPosition:(index%10)*100/9+"% "+Math.floor((index-60)/10)*20+"%"
+    }}/>;
     const sheet = ["portraits","profilesB","profilesC"][Math.floor(index/20)];
     return <span aria-hidden="true" style={{
       backgroundImage:"url(/network/"+sheet+".webp)",backgroundSize:"500% auto",
@@ -33,8 +38,16 @@ export function Cards({profiles}:{profiles:Profile[]}) {
       <div className={s.meta}><span><MapPin size={15}/>{p.city}</span><span><Clock3 size={15}/>{p.years} yrs</span></div>
       <p>{p.project}</p>
       <div className={s.tags}>{p.skills.split(",").map((skill,i)=><span key={i}>{skill.trim()}</span>)}</div>
+      <details className={s.more}>
+        <summary>View profile</summary>
+        <strong>{p.name} � {profileLabel(p)}</strong>
+        <p>{p.years} years of experience � {p.city} � {p.availability}</p>
+        <b>Suggested interview question</b>
+        <p>{findRole(p.role)?.question}</p>
+        <Link prefetch={false} href={"/hire/"+p.role}>View hiring guide ?</Link>
+      </details>
       <div className={s.line}><small>{p.availability}</small>
-        <Shortlist item={{id:p.id,label:p.name+" · "+profileLabel(p)}}/>
+        <Shortlist item={{id:p.id,label:p.name+" � "+profileLabel(p)}}/>
       </div>
     </article>)}
   </div>;
@@ -44,7 +57,7 @@ export function FeaturedTalent() {
   const {profiles} = directory({},true,3);
   if (!profiles.length) return null;
   return <section className={s.network}><div className={s.wrap}>
-    <div className={s.line}><h2>Meet the FyerX talent network</h2><Link prefetch={false} href="/network">Explore all profiles ↗</Link></div>
+    <div className={s.line}><h2>Meet the FyerX talent network</h2><Link prefetch={false} href="/network">Explore all profiles ?</Link></div>
     <Cards profiles={profiles}/>
   </div></section>;
 }
