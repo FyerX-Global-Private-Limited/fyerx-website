@@ -1,3 +1,4 @@
+import { offerings } from "@/data/offshore";
 import { roles } from "@/lib/network/roles";
 import type { MetadataRoute } from "next";
 import { usPaths } from "@/data/us-offers";
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(page => !listed.has(page.url));
   const us = Object.values(usPaths).map(path => ({ url: SITE_URL + path }));
   const hiring = ["/network", ...roles.map(role => "/hire/" + role.slug)].map(path => ({url:SITE_URL + path}));
-  return [...hiring, ...pages, ...services, ...locations, ...us, ...blog];
+  const offshore = offerings.map(({path}) => ({url:SITE_URL + path}));
+  const entries = [...hiring, ...pages, ...services, ...locations, ...us, ...offshore, ...blog];
+  return Array.from(new Map(entries.map(entry=>[entry.url,entry])).values());
 }
-

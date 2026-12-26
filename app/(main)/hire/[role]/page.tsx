@@ -1,3 +1,5 @@
+import {offerings} from "@/data/offshore";
+const photo = (slug:string) => "/offshore/"+(32+roles.findIndex(r=>r.slug===slug))+".webp";
 import {Assessment,Questions,Guides} from "../../network/Guide";
 import d from "../../network/details.module.css";
 import {Results,SkillMap} from "../../network/Explore";
@@ -22,6 +24,7 @@ export async function generateMetadata({params}:Props) {
   if (!role) notFound();
   return {
     title:"Hire "+role.title+" in India | FyerX Talent", description:role.brief,
+    openGraph:{title:"Hire "+role.title+" in India | FyerX",description:role.brief,images:["https://fyerx.com"+photo(role.slug)]},
     alternates:{canonical:"/hire/"+role.slug}, robots:{index:!await isNetworkPreview()}
   };
 }
@@ -97,7 +100,7 @@ export default async function Hire({params}:Props) {
         </div>
         <div className={s.interview}>
           <div className={s.chart} aria-hidden="true">{[28,46,33,55,71,58,86,98].map(height=><i key={height} style={{height:height+"%"}}/>)}</div>
-          <Image priority unoptimized src="/network/expert.webp" width={1000} height={667} alt=""/>
+          <Image priority unoptimized src={photo(role.slug)} width={768} height={768} style={{objectFit:"cover",objectPosition:"50% 32%"}} alt=""/>
           <div className={s.review}><b>Interview focus</b>{role.skills.slice(0,3).map(skill=><div key={skill}><BadgeCheck size={14}/>{skill}</div>)}</div>
           <span><CodeXml/>{role.skills[0]}</span>
           <span><Waypoints/>{role.skills[1]}</span>
@@ -147,6 +150,7 @@ export default async function Hire({params}:Props) {
     <Reading/>
     <Assessment role={role}>{advice}</Assessment>
       <Questions>{questions.props.children}</Questions>
+      <Link className={s.primary} href={offerings.find(p=>p.role===role.slug)?.path ?? "/offshore-staffing"}>Plan an offshore team <ArrowRight size={17}/></Link>
       <Guides roles={related.map(({slug,title})=>({slug,title}))}/>
       <section className={d.finish}><h2>Ready to hire <em>{role.title}?</em></h2>
         <Link href="/contact?form=talent">Share your brief <ArrowRight/></Link>

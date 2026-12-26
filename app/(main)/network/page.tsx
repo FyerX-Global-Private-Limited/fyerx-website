@@ -82,6 +82,7 @@ export default async function Network({searchParams}:Props) {
     <Highlights/>
     <Resources demo={demo}/>
     <div className={s.wrap}><h2 className={s.sectionTitle}>Hiring guides by role</h2>
+      <Link className={s.primary} href="/offshore-staffing">Explore offshore staffing <ArrowRight size={17}/></Link>
       <div className={s.links}>{roles.map(r=><Link prefetch={false} key={r.slug} href={"/hire/"+r.slug}>Hire {r.title} <ArrowRight size={17}/></Link>)}</div>
     </div>
     <div className={s.band}><div className={s.wrap}><h2>Meet your next hire</h2><a className={s.primary} href="#directory">Browse the network ↑</a></div></div>

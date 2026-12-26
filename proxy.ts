@@ -57,7 +57,7 @@ export function proxy(request: NextRequest) {
     }
 
     const response = NextResponse.next();
-    if (isEditorial || (isBlog && mode !== "live")) {
+    if (host.split(':')[0].endsWith('.hostingersite.com') || isEditorial || (isBlog && mode !== "live")) {
       response.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
     if (isEditorial || (isBlog && mode === "isolated")) {

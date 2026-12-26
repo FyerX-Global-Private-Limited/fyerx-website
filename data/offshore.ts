@@ -1,0 +1,410 @@
+export type Offering = {
+  path:string
+  label:string
+  title:string
+  accent:string
+  description:string
+  image:number
+  scenario?:string
+  context?:string
+  action?:string
+  question?:string
+  answer?:string
+  role?:string
+  city?:string
+  zone?:string
+  tool?:string
+}
+
+export const offerings: Offering[] = [
+  {
+    "path": "/offshore-staffing",
+    "label": "Offshore IT staffing",
+    "title": "Build an offshore team",
+    "accent": "in India",
+    "description": "Bring FyerX a release date, a backlog or a hard-to-fill role. We’ll help you decide which work to assign in India, who needs to overlap with your team and what to screen for.",
+    "scenario": "A release needs help across two teams",
+    "context": "Your architects own the design. A specialist in India can take responsibility for a defined integration, its tests and the handover to support.",
+    "action": "Choose a single workstream with a named reviewer. Agree on repository access, release windows and what qualifies as complete before interviews.",
+    "question": "Which role should we start with?",
+    "answer": "Start with the task that keeps returning to your senior engineers. A backlog of stalled integrations might call for one experienced developer before you hire a full team.",
+    "image": 0
+  },
+  {
+    "path": "/offshore-staffing/permanent-recruitment",
+    "label": "Permanent recruitment",
+    "title": "Hire for long-term",
+    "accent": "ownership",
+    "description": "Find India-based employees for ongoing product, platform and delivery responsibilities. FyerX coordinates the search, interviews and joining conversations with your hiring team.",
+    "scenario": "An internal platform needs a permanent owner",
+    "context": "A series of short projects has left nobody responsible for upgrades, release standards or the next hiring decision.",
+    "action": "Identify the employing entity and compensation range. Screen for decisions the candidate made after a launch, including how they dealt with incidents.",
+    "question": "Who employs the successful candidate?",
+    "answer": "Your designated employer issues the offer and manages employment. Name that organisation in the brief so candidates understand the arrangement from the first conversation.",
+    "image": 1
+  },
+  {
+    "path": "/offshore-staffing/contract-to-hire",
+    "label": "Contract to hire",
+    "title": "Work together before",
+    "accent": "a permanent offer",
+    "description": "Start with a paid assignment and agree on a review point for a potential move into permanent employment. Make the decision criteria clear to the manager and candidate.",
+    "scenario": "A new technical lead needs a trial project",
+    "context": "A service migration gives the lead a chance to plan work, review code and handle release risk alongside your engineers.",
+    "action": "Define the assignment period, conversion terms, feedback owner and target salary before sourcing. Review the work together at the agreed date.",
+    "question": "Does a contract guarantee a permanent job?",
+    "answer": "Conversion depends on an available position, agreed commercial terms and mutual interest. Decide how the contract ends if either party declines.",
+    "image": 2
+  },
+  {
+    "path": "/offshore-staffing/contract-staffing",
+    "label": "Contract staffing",
+    "title": "Add a specialist for",
+    "accent": "a fixed assignment",
+    "description": "Bring in a contractor for a migration, release or support window. For company-to-company engagements, we clarify the contracting route before presenting profiles.",
+    "scenario": "A cutover needs temporary cover",
+    "context": "A finance transformation needs an extra consultant through data reconciliation, go-live and the first month-end close.",
+    "action": "Specify the billable window, work location, timesheet approver, notice terms and end date. Confirm any restrictions on subcontracting before screening.",
+    "question": "How does company-to-company staffing work?",
+    "answer": "The contracting companies agree on the services, rate, invoicing and accountability. Confirm the consultant’s employer and the end client’s approval process before work starts.",
+    "image": 3
+  },
+  {
+    "path": "/offshore-staffing/dedicated-development-teams",
+    "label": "Dedicated development teams",
+    "title": "Give a workstream",
+    "accent": "its own team",
+    "description": "Plan an India-based delivery team around a product area. Choose the engineering lead, development and quality roles you need, then agree on who manages day-to-day priorities.",
+    "scenario": "A product needs a second release stream",
+    "context": "Your core team owns checkout while a separate team builds the merchant portal and its reporting layer.",
+    "action": "Define the API boundaries and release owner. Interview the lead first, then add developers and test engineers against the delivery plan.",
+    "question": "How small can a dedicated team be?",
+    "answer": "A lead and one developer can cover a narrow scope if your existing team supplies design and testing. Broader ownership may require a separate QA or delivery role.",
+    "image": 4
+  },
+  {
+    "path": "/offshore-staffing/it-staff-augmentation",
+    "label": "IT staff augmentation",
+    "title": "Extend your existing",
+    "accent": "engineering team",
+    "description": "Add India-based specialists to your own delivery process. Keep sprint priorities, architecture and code review with your leads while FyerX helps find the missing expertise.",
+    "scenario": "A platform team is short one skill",
+    "context": "A product team can deliver its application but needs an engineer who has operated Kubernetes during high traffic.",
+    "action": "Share your toolchain, meeting schedule and review process. Ask candidates to explain how they would deliver a small change inside those constraints.",
+    "question": "How is this different from a dedicated team?",
+    "answer": "An augmented specialist joins your existing team and takes tasks from your lead. A dedicated team has a shared scope and an agreed lead for the workstream.",
+    "image": 5
+  },
+  {
+    "path": "/offshore-staffing/recruitment-process-outsourcing",
+    "label": "Recruitment process outsourcing",
+    "title": "Run several searches",
+    "accent": "as one programme",
+    "description": "Give FyerX an agreed part of your recruitment process, from sourcing and initial screens to interview coordination. Keep hiring decisions with your managers.",
+    "scenario": "Hiring managers are competing for interview slots",
+    "context": "Three departments need engineers with overlapping skills. Candidates are receiving duplicate outreach and the same panel is reviewing every shortlist.",
+    "action": "Set one intake format, a candidate ownership rule and a feedback schedule. Track where candidates wait and why submissions are declined.",
+    "question": "Can we outsource sourcing alone?",
+    "answer": "Yes. Define which roles are in scope, where profiles enter your system and what qualifies as a submission. Your team can retain assessment and offers.",
+    "image": 6
+  },
+  {
+    "path": "/offshore-staffing/staffing-partners",
+    "label": "Staffing agency partnerships",
+    "title": "An India sourcing team",
+    "accent": "for your agency",
+    "description": "Work with FyerX on approved offshore requirements for staffing firms, consultancies and implementation partners. Keep account ownership and candidate representation clear.",
+    "scenario": "A client opens several specialist roles",
+    "context": "Your account manager has a short submission window and needs a partner to check module experience, rate expectations and availability in India.",
+    "action": "Agree on client disclosure, permitted suppliers, duplicate checks and candidate consent. Nominate one person to approve submissions.",
+    "question": "Can you work behind our account team?",
+    "answer": "Set communication boundaries in the partner agreement. Specify who contacts the end client, how interview feedback travels and which party handles onboarding.",
+    "image": 7
+  },
+  {
+    "path": "/offshore-staffing/servicenow",
+    "label": "ServiceNow",
+    "title": "Offshore ServiceNow",
+    "accent": "teams in India",
+    "role": "servicenow-developers",
+    "description": "Take ITSM requests from a shared queue to a working service catalogue. Scope flows, integrations and access rules before you interview an offshore ServiceNow developer.",
+    "scenario": "A request crosses HR and IT",
+    "action": "Ask the platform owner to mark which steps require approval in the client’s time zone. Give the India team a test instance and a sample request that fails halfway through.",
+    "question": "What belongs in the handover?",
+    "answer": "Include the update set, flow dependencies, access rules and a runbook for failed requests. Ask the receiving administrator to replay a failure in the test instance.",
+    "image": 8
+  },
+  {
+    "path": "/offshore-staffing/sap",
+    "label": "SAP",
+    "title": "Offshore SAP",
+    "accent": "teams in India",
+    "role": "sap-consultants",
+    "description": "Plan remote SAP staffing by module, business process and cutover date. A finance reconciliation assignment calls for a different consultant from an ABAP remediation project.",
+    "scenario": "An S/4HANA migration reaches its first close",
+    "action": "Pair a module consultant in India with a local process owner. Agree on the source ledger, reconciliation tolerances and the person authorised to sign off a variance.",
+    "question": "How should we split offshore and onsite work?",
+    "answer": "Start with the activities that require local users or physical access. Remote consultants can prepare test packs, investigate discrepancies and document fixes in approved systems.",
+    "image": 9
+  },
+  {
+    "path": "/offshore-staffing/salesforce",
+    "label": "Salesforce",
+    "title": "Offshore Salesforce",
+    "accent": "teams in India",
+    "role": "salesforce-developers",
+    "description": "Add Salesforce developers for complex flows, Lightning components and integration work. Define the cloud, package boundaries and deployment process up front.",
+    "scenario": "A subscription changes in two systems",
+    "action": "Agree on which system owns each field. Ask the developer to demonstrate a failed synchronisation and show how support can trace an affected account.",
+    "question": "Do we need an administrator or a developer?",
+    "answer": "Bring an example change. Permission sets and simple flows may fit an administrator. Custom interfaces, Apex transactions or large integration volumes warrant a development screen.",
+    "image": 10
+  },
+  {
+    "path": "/offshore-staffing/data-engineering",
+    "label": "Data engineering",
+    "title": "Offshore data engineering",
+    "accent": "teams in India",
+    "role": "data-engineers",
+    "description": "Hire engineers in India to own ingestion, transformation and data quality. Start with the report deadline and trace the dependencies back to each source.",
+    "scenario": "A dashboard is empty when trading opens",
+    "action": "Give the engineer a freshness target and a test feed with late records. Define the point when the India team must warn the receiving analyst that the report is incomplete.",
+    "question": "How can we assess production experience?",
+    "answer": "Ask for a backfill plan that preserves published totals. A strong answer covers reruns, audit records, duplicate prevention and a way to alert report owners.",
+    "image": 11
+  },
+  {
+    "path": "/offshore-staffing/ai-ml",
+    "label": "AI and machine learning",
+    "title": "Offshore AI and machine learning",
+    "accent": "teams in India",
+    "role": "machine-learning-engineers",
+    "description": "Move a model from an experiment into a service your team can operate. Match the assignment to model evaluation, inference, monitoring or platform engineering.",
+    "scenario": "A recommender slows down during a promotion",
+    "action": "Agree on a response budget, a fallback ranking and the business metric that must hold after rollout. Ask the India team to test the fallback before taking traffic.",
+    "question": "Do we need an ML engineer or a data scientist?",
+    "answer": "A data scientist can frame the experiment and measure impact. An ML engineer is usually the better fit for serving, observability and release automation.",
+    "image": 12
+  },
+  {
+    "path": "/offshore-staffing/cloud",
+    "label": "Cloud architecture",
+    "title": "Offshore cloud architecture",
+    "accent": "teams in India",
+    "role": "cloud-architects",
+    "description": "Plan offshore cloud work around a specific migration, architecture review or cost baseline. Define the account boundaries and decision rights before granting access.",
+    "scenario": "A billing service moves between environments",
+    "action": "Identify the last safe rollback point. Pair a local billing owner with an architect in India who can prepare rehearsals, dependency maps and recovery checks.",
+    "question": "Can architecture work start without production access?",
+    "answer": "An inventory, architecture diagram and sample deployment plan can support discovery. Agree on the minimum access for each later milestone with your security owner.",
+    "image": 13
+  },
+  {
+    "path": "/offshore-staffing/devops",
+    "label": "DevOps",
+    "title": "Offshore DevOps",
+    "accent": "teams in India",
+    "role": "devops-engineers",
+    "description": "Extend your platform team with engineers who can own build pipelines, release automation and operational handovers across time zones.",
+    "scenario": "A release spans two shifts",
+    "action": "Ask for a deployment plan with an explicit stop condition, a rollback owner and a record of the last healthy version. Test the handoff at a shift change.",
+    "question": "Does offshore staffing include on-call cover?",
+    "answer": "Specify the rota, response expectations and escalation contacts separately. A shared delivery window alone does not establish incident coverage.",
+    "image": 14
+  },
+  {
+    "path": "/offshore-staffing/cybersecurity",
+    "label": "Cybersecurity",
+    "title": "Offshore cybersecurity",
+    "accent": "teams in India",
+    "role": "cybersecurity-engineers",
+    "description": "Add analysts for identity reviews, alert triage and security operations. Define permitted data, escalation rules and analyst access in the hiring brief.",
+    "scenario": "An identity queue has too many routine alerts",
+    "action": "Give analysts a sanitised alert set. Ask them to document the evidence behind each decision and specify which cases require a local reviewer.",
+    "question": "How should we interview without exposing sensitive logs?",
+    "answer": "Use synthetic records that preserve event order and field names. Ask the candidate to explain when to escalate, what to record and how to hand over an unresolved case.",
+    "image": 15
+  },
+  {
+    "path": "/offshore-staffing/workday",
+    "label": "Workday",
+    "title": "Offshore Workday",
+    "accent": "teams in India",
+    "role": "workday-consultants",
+    "description": "Source Workday consultants by business process, integration and tenant experience. Set expectations around local HR approvals and payroll calendars.",
+    "scenario": "An employee transfer misses payroll",
+    "action": "Map the effective date, approval chain and downstream interface. Keep payroll sign-off with the designated owner while the consultant investigates in a test tenant.",
+    "question": "Which experience should we prioritise?",
+    "answer": "For process changes, ask about condition rules and security groups. For integration failures, ask how the consultant traced a record from the source event to the outbound file.",
+    "image": 16
+  },
+  {
+    "path": "/offshore-staffing/oracle",
+    "label": "Oracle Fusion",
+    "title": "Offshore Oracle Fusion",
+    "accent": "teams in India",
+    "role": "oracle-consultants",
+    "description": "Find Oracle consultants for finance workflows, integrations and reporting. Identify the Fusion module and the exact transaction that needs attention.",
+    "scenario": "Supplier invoices arrive twice",
+    "action": "Agree on a unique transaction reference. Ask the consultant to trace duplicate invoices through the interface and explain how finance can reconcile the backlog.",
+    "question": "What should finance provide for screening?",
+    "answer": "Share anonymised transactions, the approval path and a description of the exception queue. Ask who should resolve a rejection and how the correction reaches the ledger.",
+    "image": 17
+  },
+  {
+    "path": "/offshore-staffing/java",
+    "label": "Java",
+    "title": "Offshore Java",
+    "accent": "teams in India",
+    "role": "java-developers",
+    "description": "Add Java engineers for Spring services, JVM upgrades and high-volume processing. Use a production constraint to guide the technical interview.",
+    "scenario": "A runtime upgrade changes response times",
+    "action": "Capture throughput and latency before the change. Ask for a small rollout, a comparison under equivalent load and a rollback decision that another team can execute.",
+    "question": "How do we check experience with legacy services?",
+    "answer": "Ask about a dependency that blocked an upgrade. Look for compatibility tests, a migration sequence and a way to keep the old interface working during rollout.",
+    "image": 18
+  },
+  {
+    "path": "/offshore-staffing/full-stack",
+    "label": "Full-stack development",
+    "title": "Offshore full-stack development",
+    "accent": "teams in India",
+    "role": "full-stack-developers",
+    "description": "Hire developers who can follow a feature from browser to database. Specify which layer needs the most ownership and how your team releases changes.",
+    "scenario": "Checkout succeeds but the browser times out",
+    "action": "Give the candidate a trace spanning the client and API. Ask how a returning customer can recover the order without submitting payment again.",
+    "question": "How do we define the frontend and backend split?",
+    "answer": "Use the next three tickets. Mark who owns the UI, API, schema and deployment for each, then screen for the areas the new developer must handle independently.",
+    "image": 19
+  },
+  {
+    "path": "/us/offshore-it-staffing",
+    "label": "United States",
+    "title": "Offshore IT staffing",
+    "accent": "for US teams",
+    "city": "New York",
+    "zone": "America/New_York",
+    "description": "Give your US account lead a team in India for implementation work, releases and support. Plan around the end client’s time zone and supplier requirements.",
+    "scenario": "A consultancy needs help before the next client review",
+    "action": "Share the approved delivery locations and the client-facing responsibilities. Set a short joint review window and leave a written test summary for the US morning.",
+    "question": "Can our US staffing firm keep the client relationship?",
+    "answer": "Agree on representation and direct contact before submissions. Confirm that the end client allows offshore delivery and the proposed contracting chain.",
+    "image": 20
+  },
+  {
+    "path": "/uk/offshore-it-staffing",
+    "label": "United Kingdom",
+    "title": "Offshore IT staffing",
+    "accent": "for UK teams",
+    "city": "London",
+    "zone": "Europe/London",
+    "description": "Build an India-based team around UK product reviews, release approvals and service hours. Give each offshore developer a clear route to a decision during the working day.",
+    "scenario": "A London product team reviews a release each morning",
+    "action": "Ask engineers to prepare a test build and a short exceptions list before the UK review. Reserve the overlap for decisions that affect the next deployment.",
+    "question": "How should we plan for British Summer Time?",
+    "answer": "Keep the review invitation in the London time zone. Check the corresponding India time on both sides of the clock change before you agree on permanent hours.",
+    "image": 21
+  },
+  {
+    "path": "/au/offshore-it-staffing",
+    "label": "Australia",
+    "title": "Offshore IT staffing",
+    "accent": "for Australian teams",
+    "city": "Sydney",
+    "zone": "Australia/Sydney",
+    "description": "Plan technical staffing around your Australian office and its customer commitments. Specify the city so a Sydney release and a Perth support shift have separate coverage.",
+    "scenario": "An Australian support team hands over open tickets",
+    "action": "Agree on a cutoff for escalations and a channel for urgent decisions. Pass the ticket history, customer deadline and last action to the engineer in India.",
+    "question": "Can one schedule cover both coasts?",
+    "answer": "List the actual meetings and service windows for each office. Use staggered schedules if a single shift cannot cover both and leave enough uninterrupted delivery time.",
+    "image": 22
+  },
+  {
+    "path": "/ca/offshore-it-staffing",
+    "label": "Canada",
+    "title": "Offshore IT staffing",
+    "accent": "for Canadian teams",
+    "city": "Toronto",
+    "zone": "America/Toronto",
+    "description": "Extend a Canadian engineering team with specialists in India. Set a shared technical review for your province and a written handover for colleagues in other time zones.",
+    "scenario": "A Toronto lead and Vancouver team share a backlog",
+    "action": "Separate the daily engineering review from customer sign-off. Give each ticket one owner and capture decisions in the repository before the next shift begins.",
+    "question": "What if our product owner works Pacific hours?",
+    "answer": "Use the Vancouver clock below to test a later shift. If the overlap is too short, nominate a reviewer who can approve routine changes earlier.",
+    "image": 23
+  },
+  {
+    "path": "/ae/offshore-it-staffing",
+    "label": "United Arab Emirates",
+    "title": "Offshore IT staffing",
+    "accent": "for UAE teams",
+    "city": "Dubai",
+    "zone": "Asia/Dubai",
+    "description": "Source India-based ERP, CRM and platform specialists for UAE implementation projects. Coordinate user workshops, remote configuration and customer acceptance.",
+    "scenario": "A Dubai implementation partner starts a new module",
+    "action": "Have the local consultant run discovery with users. Send acceptance criteria to the configuration team in India and schedule a live walkthrough with the process owner.",
+    "question": "Can the team attend customer workshops?",
+    "answer": "Include the meeting language, working week, location and decision owner in the brief. Confirm travel separately if the customer expects onsite attendance.",
+    "image": 24
+  },
+  {
+    "path": "/sg/offshore-it-staffing",
+    "label": "Singapore",
+    "title": "Offshore IT staffing",
+    "accent": "for Singapore teams",
+    "city": "Singapore",
+    "zone": "Asia/Singapore",
+    "description": "Build an offshore engineering team for Singapore-led regional delivery. Align the India team with a shared release calendar and explicit access requirements for each market.",
+    "scenario": "A regional rollout needs separate acceptance checks",
+    "action": "Create one checklist per market. Let the India team prepare the build and regression evidence while the Singapore lead coordinates launch approval.",
+    "question": "How do we handle different access rules across markets?",
+    "answer": "Identify the systems and datasets each position needs. Ask your security owner to approve the location and permission level before candidates are assigned.",
+    "image": 25
+  },
+  {
+    "path": "/de/offshore-it-staffing",
+    "label": "Germany",
+    "title": "Offshore IT staffing",
+    "accent": "for German teams",
+    "city": "Berlin",
+    "zone": "Europe/Berlin",
+    "description": "Add offshore engineering capacity for German product and implementation teams. Define the working language, documentation standards and change approvals at intake.",
+    "scenario": "A manufacturing team is modernising an internal platform",
+    "action": "Separate plant-side validation from remote development. Document interface assumptions in the agreed language and give each test result a named reviewer.",
+    "question": "Can we specify German language requirements?",
+    "answer": "Describe the meetings, documentation and customer interactions that require German. If the code and reviews are in English, specify which responsibilities still need a bilingual colleague.",
+    "image": 26
+  },
+  {
+    "path": "/nl/offshore-it-staffing",
+    "label": "Netherlands",
+    "title": "Offshore IT staffing",
+    "accent": "for Dutch teams",
+    "city": "Amsterdam",
+    "zone": "Europe/Amsterdam",
+    "description": "Extend a Netherlands-based product or platform team with engineers in India. Set the cadence for sprint planning, code review and service handovers across locations.",
+    "scenario": "An Amsterdam team adds a second integration stream",
+    "action": "Agree on an API contract and test fixtures first. Use the shared work window for design decisions and give each team an independent test environment.",
+    "question": "How can we avoid a queue of pull requests overnight?",
+    "answer": "Name a reviewer on each side, set a daily cutoff and define which changes need architecture approval. Leave failing test details with the next owner.",
+    "image": 27
+  },
+  {
+    "path": "/offshore-staffing/cost-calculator",
+    "label": "Cost calculator",
+    "title": "Estimate your",
+    "accent": "offshore budget",
+    "description": "Compare the cost of different team sizes in your billing currency. Enter the hourly rate from your supplier quote and adjust for setup costs.",
+    "image": 28,
+    "tool": "cost-calculator"
+  },
+  {
+    "path": "/offshore-staffing/team-builder",
+    "label": "Team builder",
+    "title": "Plan your",
+    "accent": "offshore team",
+    "description": "Choose the roles, responsibilities and working hours for your next release. Copy your hiring brief to share with FyerX.",
+    "image": 29,
+    "tool": "team-builder"
+  }
+];

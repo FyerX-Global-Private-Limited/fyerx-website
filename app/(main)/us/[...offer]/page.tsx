@@ -1,3 +1,4 @@
+import {Landing, metadataFor} from "../../offshore-staffing/Landing";
 import { notFound } from "next/navigation";
 import { isUsOfferKey, usOffers } from "@/data/us-offers";
 import { UsOfferPage, usMetadata } from "../_components";
@@ -18,9 +19,12 @@ async function resolveOffer(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props) {
   const selected = usOffers[await resolveOffer(params)];
+  if (selected.path === '/us/offshore-it-staffing') return metadataFor(selected.path);
   return usMetadata(selected.path, selected.heading, selected.description);
 }
 
 export default async function Page({ params }: Props) {
-  return <UsOfferPage offerKey={await resolveOffer(params)} />;
+  const key = await resolveOffer(params);
+  if(key === 'offshore-it-staffing') return <Landing path='/us/offshore-it-staffing'/>;
+  return <UsOfferPage offerKey={key} />;
 }
