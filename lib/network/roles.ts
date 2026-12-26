@@ -78,6 +78,126 @@ export const roles = [
     question: "What should a customer see when payment succeeds but the browser loses the response?",
     evidence: "Ask how the client recovers order state, how the API prevents a duplicate charge and which automated tests cover the failure.",
     choice: "Choose frontend depth for interaction-heavy workflows. Prioritise backend experience where transactions, integrations or high concurrency carry most of the risk."
+  },
+  {
+    slug: "backend-developers", title: "backend developers", specialty: "Backend",
+    skills: ["Node.js","Go","Java","PostgreSQL","Redis","Kafka"],
+    brief: "Share the busiest request your API handles and what happens when it fails. We’ll focus the search on the services, storage and operational work your next engineer will own.",
+    project: "Keeping orders consistent through retries",
+    delivery: "Trace one checkout request from the mobile app to the inventory service and payment provider. Find out who designed the boundaries and handled production incidents.",
+    question: "Two workers receive the same order. What keeps stock accurate?",
+    evidence: "A unique request key helps, but ask how inventory updates and event delivery stay consistent after a crash. Have them walk through a replay.",
+    choice: "For a new API, test contract design and schema evolution. For an existing platform under pressure, prioritise profiling, query plans and incident recovery."
+  },
+  {
+    slug: "generative-ai-engineers", title: "generative AI engineers", specialty: "Generative AI",
+    skills: ["LLM","RAG","LangChain","Python","Vector search","AI agents"],
+    brief: "Bring one task that people repeat every day and a few examples of where your prototype gets it wrong. We’ll look for engineers who can measure the risks before launch.",
+    project: "Routing service tickets with an AI assistant",
+    delivery: "Look for experience combining retrieval, tool calls and explicit permission checks. Ask who decides when a ticket goes back to a person.",
+    question: "What would keep the assistant from closing the wrong ticket?",
+    evidence: "Listen for scoped actions, confirmation before sensitive changes and a test suite covering ambiguous or malicious inputs.",
+    choice: "For an internal knowledge tool, weight retrieval and access control. For a customer workflow, include latency, escalation and traceability."
+  },
+  {
+    slug: "cloud-architects", title: "cloud architects", specialty: "Cloud architecture",
+    skills: ["AWS","Azure","GCP","Terraform","IAM","FinOps"],
+    brief: "Tell us what you run today, what needs to move and how long each service can be unavailable. Those constraints shape the cloud architecture brief.",
+    project: "Moving a billing service without missing a payment",
+    delivery: "Ask for the dependency map, network boundaries and rehearsal plan. A useful example includes how the team measured replication lag.",
+    question: "What would make you call off the cutover?",
+    evidence: "Look for explicit thresholds, a decision owner and a way to reconcile writes made after the switch.",
+    choice: "Choose migration experience for a data centre exit. For a growing cloud estate, focus on governance, cost attribution and identity design."
+  },
+  {
+    slug: "devops-engineers", title: "DevOps engineers", specialty: "DevOps & SRE",
+    skills: ["Kubernetes","Docker","Terraform","GitHub Actions","Prometheus","SRE"],
+    brief: "A slow deployment pipeline and a fragile on-call rotation need different fixes. Share your release cadence, incident history and stack with FyerX.",
+    project: "Releasing a service without taking the whole cluster offline",
+    delivery: "Ask about readiness checks, workload limits and the signals used to pause a rollout before it affects every customer.",
+    question: "What if a deployment looks healthy but checkout errors climb?",
+    evidence: "Look for customer-facing metrics, a comparison between old and new versions and a tested rollback for database changes.",
+    choice: "Choose CI and infrastructure experience to shorten build times. For reliability work, look for service objectives and ownership of incident follow-up."
+  },
+  {
+    slug: "cybersecurity-engineers", title: "cybersecurity engineers", specialty: "Cybersecurity",
+    skills: ["IAM","SIEM","Azure Sentinel","EDR","Zero Trust","Cloud security"],
+    brief: "Tell us which assets need protection and who responds to alerts. We can focus on cloud identity, detection engineering or operational response.",
+    project: "Reducing noise in an identity monitoring queue",
+    delivery: "Ask how detections were tested with the security operations team and how exceptions for service accounts were documented.",
+    question: "How do you know a quieter alert queue is still effective?",
+    evidence: "Listen for labelled examples, coverage checks, missed incident reviews and clear ownership of rule changes.",
+    choice: "Choose IAM depth for least-privilege work. Choose SIEM and detection experience for monitoring, investigation and response."
+  },
+  {
+    slug: "workday-consultants", title: "Workday consultants", specialty: "Workday",
+    skills: ["HCM","Workday Studio","EIB","Payroll","Reporting","Integrations"],
+    brief: "Start with the employee event that needs to work reliably. Hiring, transfers and payroll exports each require a different mix of functional and integration expertise.",
+    project: "Getting internal transfers into payroll on time",
+    delivery: "Ask for an example involving effective dates, retroactive changes and security groups across two business units.",
+    question: "How would you handle a transfer corrected after payroll closed?",
+    evidence: "Look for an audit trail, a reconciliation report and agreement with payroll on the next adjustment cycle.",
+    choice: "For HR process redesign, prioritise tenant configuration. For downstream systems, test Studio, EIB and error recovery."
+  },
+  {
+    slug: "oracle-consultants", title: "Oracle consultants", specialty: "Oracle Fusion",
+    skills: ["Oracle Fusion","ERP","PL/SQL","OIC","OTBI","Financials"],
+    brief: "Identify the Fusion modules, reporting deadlines and external systems in scope. We’ll use those details to distinguish finance configuration from integration delivery.",
+    project: "Connecting supplier invoices to Fusion Financials",
+    delivery: "Ask how supplier records, tax codes and invoice exceptions are validated before posting to the ledger.",
+    question: "How would you handle an import that partially succeeded?",
+    evidence: "A strong answer covers control totals, duplicate prevention and a targeted resubmission of rejected rows.",
+    choice: "For a new ledger, look for functional finance ownership. For connected systems, ask for OIC monitoring and reconciliation experience."
+  },
+  {
+    slug: "frontend-developers", title: "frontend developers", specialty: "Frontend",
+    skills: ["React","TypeScript","Next.js","Angular","CSS","Accessibility"],
+    brief: "Show us the screens your customers use most and the devices they rely on. We can target developers who have owned similar interactions and performance constraints.",
+    project: "Making a dense dashboard usable on a phone",
+    delivery: "Look for practical decisions around information hierarchy, touch targets, keyboard navigation and slow network states.",
+    question: "How do you keep filters useful while results are loading?",
+    evidence: "Ask about cancelling stale requests, preserving input focus and announcing changes to screen readers.",
+    choice: "For a product refresh, prioritise component systems. For a slow storefront, ask for browser profiling and real-device performance work."
+  },
+  {
+    slug: "mobile-developers", title: "mobile developers", specialty: "Mobile",
+    skills: ["Swift","Kotlin","Flutter","React Native","Android","iOS"],
+    brief: "Share your supported devices, app release schedule and native integrations. We’ll narrow the search around the parts of your product that depend on the operating system.",
+    project: "Capturing field visits without a reliable signal",
+    delivery: "Look for local persistence, careful battery use and synchronisation that survives a restart midway through an upload.",
+    question: "What if two devices edit the same record offline?",
+    evidence: "Ask how the app identifies conflicts, protects unsent work and tells users which changes still need attention.",
+    choice: "Prioritise native experience for Bluetooth, background services or camera workloads. Cross-platform depth matters for shared product flows."
+  },
+  {
+    slug: "qa-automation-engineers", title: "QA automation engineers", specialty: "QA automation",
+    skills: ["Playwright","Selenium","API testing","Appium","CI/CD","TypeScript"],
+    brief: "Tell us which releases cause the most uncertainty. We’ll look for engineers who can cover the risky paths and make failures easy to diagnose.",
+    project: "Making checkout tests reliable before a release",
+    delivery: "Ask for examples of test data isolation, stable selectors and API fixtures that keep the browser suite focused.",
+    question: "A test fails only in CI. How would you investigate it?",
+    evidence: "Listen for trace capture, replay under the same conditions and a way to separate product failures from timing issues.",
+    choice: "For web releases, prioritise browser and API automation. For native apps, include device coverage and store-release checks."
+  },
+  {
+    slug: "data-analysts", title: "data analysts", specialty: "Analytics & BI",
+    skills: ["SQL","Power BI","Tableau","DAX","Excel","Looker"],
+    brief: "Which number does your team debate every Monday? We’ll look for analysts who can agree definitions with the business and trace discrepancies back to source data.",
+    project: "Giving sales and finance one renewal report",
+    delivery: "Look for fluency with joins, date ranges, changing account owners and the difference between a booking and recognised revenue.",
+    question: "Why do two reports show different renewal rates?",
+    evidence: "Ask for a reconciliation at account level and a clear explanation of the cohort, exclusions and reporting date.",
+    choice: "For a metrics layer, weight SQL and modelling. For an executive dashboard, test visual clarity and communication with business owners."
+  },
+  {
+    slug: "java-developers", title: "Java developers", specialty: "Java & Spring",
+    skills: ["Java","Spring Boot","Hibernate","JVM","Kafka","Microservices"],
+    brief: "Share the JDK version, service boundaries and performance issues your team is handling. We can target modernisation, backend delivery or production tuning.",
+    project: "Upgrading a high-traffic Spring application",
+    delivery: "Ask how the team identified incompatible libraries, tested integrations and compared latency before and after the upgrade.",
+    question: "Where would you look if response times doubled after migration?",
+    evidence: "Expect a baseline, request traces and evidence from thread pools, database calls and garbage collection before tuning.",
+    choice: "For a framework upgrade, look for compatibility testing. For throughput problems, prioritise JVM profiling and concurrency experience."
   }
 ];
 

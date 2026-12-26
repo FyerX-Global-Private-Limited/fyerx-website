@@ -5,6 +5,19 @@ import { directory, profileLabel, type Profile } from "@/lib/network/store";
 import { Shortlist } from "./Shortlist";
 import s from "./network.module.css";
 
+function Portrait({profile}:{profile:Profile}) {
+  if (profile.id.startsWith("demo-")) {
+    const index = Number(profile.id.slice(5));
+    const sheet = ["portraits","profilesB","profilesC"][Math.floor(index/20)];
+    return <span aria-hidden="true" style={{
+      backgroundImage:"url(/network/"+sheet+".webp)",backgroundSize:"500% auto",
+      backgroundPosition:(index%5)*25+"% "+(index<20 ? 3.125+Math.floor(index/5)*31.25 : Math.floor(index%20/5)*100/3)+"%"
+    }}/>;
+  }
+  if (profile.hasPhoto) return <Image unoptimized src={"/network/photo/"+profile.id} alt="" width={64} height={64} loading="lazy"/>;
+  return <span>{profile.name.split(" ").map(n=>n[0]).join("")}</span>;
+}
+
 export function Cards({profiles}:{profiles:Profile[]}) {
   if (!profiles.length) return <div className={s.empty}>
     <h3>No matching profiles on display</h3>
@@ -14,8 +27,7 @@ export function Cards({profiles}:{profiles:Profile[]}) {
   return <div className={s.grid}>
     {profiles.map(p=><article key={p.id}>
       <div className={s.person}>
-        {p.hasPhoto ? <Image unoptimized src={"/network/photo/"+p.id} alt="" width={58} height={58} loading="lazy"/> :
-          <span>{p.name.split(" ").map(n=>n[0]).join("")}</span>}
+        <Portrait profile={p}/>
         <div><h3>{p.name}</h3>{profileLabel(p)}</div>
       </div>
       <div className={s.meta}><span><MapPin size={15}/>{p.city}</span><span><Clock3 size={15}/>{p.years} yrs</span></div>

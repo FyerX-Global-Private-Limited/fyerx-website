@@ -1,6 +1,9 @@
 import Link from "next/link";
-import { Search, ArrowRight } from "lucide-react";
-import { directory, type Filters } from "@/lib/network/store";
+import Image from "next/image";
+import { Specialties } from "./Specialties";
+import { isNetworkPreview, listings } from "@/lib/network/preview";
+import { Search, ArrowRight, CodeXml, Database, Cloud } from "lucide-react";
+import { type Filters } from "@/lib/network/store";
 import { roles } from "@/lib/network/roles";
 import { Cards } from "./Cards";
 import { Shortlist } from "./Shortlist";
@@ -12,7 +15,7 @@ export async function generateMetadata({searchParams}:Props) {
   return {
     title:"Browse technology talent in India | FyerX Network",
     description:"Search by skills, experience and availability. Shortlist specialists for India hiring and offshore projects and request introductions through FyerX.",
-    alternates:{canonical:"/network"},robots:{index:!Object.keys(await searchParams).length,follow:true}
+    alternates:{canonical:"/network"},robots:{index:!(await isNetworkPreview()) && !Object.keys(await searchParams).length,follow:true}
   };
 }
 
@@ -27,21 +30,31 @@ export default async function Network({searchParams}:Props) {
       if (key!=="page") query.set(key,filters[key]);
     }
   }
-  const {profiles,total,page} = directory(filters);
+  const {profiles,total,page,demo} = await listings(filters);
   const pages = Math.ceil(total/12);
   return <div key={query.toString()} className={s.network}>
-    <form id="filter" action="/network" method="get"/>
+    <form id="filter" action="/network#directory" method="get"/>
       <header className={s.hero}>
         <div className={s.wrap}>
-          <div className={s.kicker}>FYERX &nbsp; / &nbsp; TALENT NETWORK</div>
-          <h1>Find tech talent<br/><em>in India.</em></h1>
-          <p>Search by platform, project experience and start date. Send your shortlist to FyerX for local hiring or an offshore team.</p>
-          <div className={s.search}><Search aria-hidden="true"/><input form="filter" aria-label="Search skills or roles" type="search" name="q" maxLength={120} defaultValue={filters.q} placeholder="Role or skill"/>
-            <button form="filter" className={s.primary}>Search <ArrowRight size={17}/></button></div>
+          <div className={s.intro}>
+            <div className={s.kicker}>FyerX Talent Network</div>
+            <h1>Find your next<br/><em>tech hire in India.</em></h1>
+            <p>Compare project experience, skills and availability. Pick the people you’d like to meet and FyerX will arrange introductions.</p>
+            <div className={s.search}><Search aria-hidden="true"/><input form="filter" aria-label="Search skills or roles" type="search" name="q" maxLength={120} defaultValue={filters.q} placeholder="Search roles or skills"/>
+              <button form="filter" className={s.primary}>Search <ArrowRight size={17}/></button></div>
+            <div className={s.popular}>Popular {["SAP","ServiceNow","Python","React"].map(skill=><a key={skill} href={"/network?q="+skill+"#directory"}>{skill}</a>)}</div>
+          </div>
+          <div className={s.art} aria-hidden="true">
+            <div className={s.orbit}/>
+            <Image unoptimized priority src="/network/team.webp" width={1200} height={800} alt=""/>
+            <span><CodeXml/> Full stack</span><span><Database/> Data & AI</span><span><Cloud/> Cloud</span>
+          </div>
         </div>
       </header>
-      <div className={s.wrap}>
+      <Specialties items={roles.map(({slug,specialty,skills})=>({slug,specialty,skills}))}/>
+      <div id="directory" className={s.wrap}>
         <div className={s.line}><h2>Talent directory <small>({total})</small></h2><Shortlist/></div>
+        {demo && <div className={s.notice}>Staging preview · All profiles and portraits are fictional.</div>}
         <div className={s.filters}>
           <label>Specialty<select form="filter" name="role" defaultValue={filters.role}><option value="">All specialties</option>
             {roles.map(r=><option key={r.slug} value={r.slug}>{r.specialty}</option>)}</select></label>
@@ -51,18 +64,18 @@ export default async function Network({searchParams}:Props) {
           <label>Availability<select form="filter" name="availability" defaultValue={filters.availability}><option value="">Any start date</option>
             {["Immediate","Within 30 days","31–60 days","Over 60 days","Ask FyerX"].map(a=><option key={a}>{a}</option>)}</select></label>
           <button form="filter" className={s.primary}>Apply filters</button>
-          <Link prefetch={false} href="/network">Reset</Link>
+          <Link prefetch={false} href="/network#directory">Reset</Link>
         </div>
       </div>
 
     <div className={s.wrap} style={{paddingTop:0}}>
       <Cards profiles={profiles}/>
       {pages>1 && <nav className={s.line}>
-        {page>1 && <Link prefetch={false} href={"?"+query+"&page="+(page-1)}>← Previous</Link>}
+        {page>1 && <Link prefetch={false} href={"?"+query+"&page="+(page-1)+"#directory"}>← Previous</Link>}
         Page {page} of {pages}
-        {page<pages && <Link prefetch={false} href={"?"+query+"&page="+(page+1)}>Next →</Link>}
+        {page<pages && <Link prefetch={false} href={"?"+query+"&page="+(page+1)+"#directory"}>Next →</Link>}
       </nav>}
-      <h2>Hiring guides by role</h2>
+      <h2 className={s.sectionTitle}>Hiring guides by role</h2>
       <div className={s.links}>{roles.map(r=><Link prefetch={false} key={r.slug} href={"/hire/"+r.slug}>Hire {r.title} <ArrowRight size={17}/></Link>)}</div>
     </div>
   </div>;

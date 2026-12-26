@@ -67,7 +67,7 @@ export function Shortlist({item}:{item?:Item}) {
       {!list.length && !message && <p>Use Shortlist on any profile to select up to ten people in this tab.</p>}
       {list.map(entry=><div key={entry.id} className={styles.line}>{entry.label}
         <button aria-label={"Remove "+entry.label} disabled={busy} onClick={()=>remove(entry.id)}><X size={18}/></button></div>)}
-      {list.length>0 && <form onSubmit={e=>{
+      {list.some(entry=>entry.id.startsWith("demo-")) ? <p>Preview only. These fictional profiles can be shortlisted for review. Enquiries are disabled for sample profiles.</p> : list.length>0 && <form onSubmit={e=>{
         e.preventDefault();
         void submit(new FormData(e.currentTarget,(e.nativeEvent as SubmitEvent).submitter));
       }}>

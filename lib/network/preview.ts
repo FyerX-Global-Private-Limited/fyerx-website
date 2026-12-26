@@ -1,0 +1,65 @@
+import { headers } from "next/headers";
+import { directory, type Filters } from "./store";
+import { roles } from "./roles";
+
+export async function isNetworkPreview() {
+  const host = (await headers()).get("host")?.split(":")[0];
+  return host === "tempered-dodgerblue-narwhal-60.hostingersite.com" ||
+    (process.env.NODE_ENV === "development" && process.env.NETWORK_DEMO === "1");
+}
+
+const names = [
+  "Ananya R.","Rohan K.","Aditi N.","Karthik S.","Meera V.","Arjun M.","Sana P.","Vikram J.","Priya G.","Aditya B.",
+  "Kavya D.","Nikhil A.","Isha T.","Aman L.","Tara S.","Varun N.","Nisha K.","Rahul R.","Sneha P.","Dev V.",
+  "Manoj B.","Divya V.","Sanjay P.","Neha A.","Harish D.","Deepa S.","Gautam R.","Shalini K.","Anil N.","Ritika B.",
+  "Suraj T.","Asha R.","Ravi M.","Maya P.","Siddharth S.","Radhika L.","Vivek D.","Parul N.","Ajay G.","Anjali J.",
+  "Zoya M.","Arun C.","Riya K.","Akash D.","Shreya V.","Sameer S.","Diya N.","Pranav P.","Anika T.","Vishal B.",
+  "Vedika G.","Kabir A.","Preeti L.","Anand N.","Avantika R.","Harsh K.","Reema J.","Tejas V.","Naina M.","Sahil P."
+];
+const cities = ["Bengaluru","Pune","Chennai","Hyderabad","Mumbai","Coimbatore","Noida","Gurugram"];
+const start = ["Within 30 days","Immediate","31–60 days","Over 60 days","Ask FyerX"];
+const projects: Record<string,string[]> = {
+  "servicenow-developers":["Built employee onboarding flows across HR and IT with automated access requests.","Reconciled duplicate devices in a CMDB after two discovery sources merged.","Connected the service catalogue to identity provisioning with retry controls."],
+  "sap-consultants":["Led FI reconciliation during an ECC to S/4HANA cutover for a manufacturing group.","Mapped invoice exceptions across purchasing and accounts payable.","Adapted ABAP reports and tested custom code against the new ledger."],
+  "salesforce-developers":["Built a Lightning workspace for service agents handling subscription renewals.","Designed an Apex integration to synchronise invoices and opportunities.","Consolidated lead routing rules for regional sales teams in Sales Cloud."],
+  "data-engineers":["Built Spark pipelines to reconcile store sales with online orders before daily reporting.","Migrated billing workloads to Snowflake with incremental dbt models.","Designed Airflow backfills for late events without duplicating transactions."],
+  "data-scientists":["Modelled customer churn and tested retention offers against a holdout group.","Built demand forecasts for seasonal products across regional warehouses.","Designed experiments to measure the impact of new product recommendations."],
+  "machine-learning-engineers":["Deployed a low-latency product ranking model with a fallback for peak traffic.","Built model monitoring for fraud scores across payment channels.","Automated training and evaluation for a multilingual classifier."],
+  "nlp-engineers":["Built a multilingual knowledge search tool with document-level permissions.","Trained a model to extract line items from supplier invoices.","Created a benchmark for support answers in English, Tamil and Hindi."],
+  "full-stack-developers":["Built a React checkout and a Node.js API that recovers interrupted payments.","Delivered a scheduling dashboard with live appointment updates.","Shipped a customer portal with organisation-level access controls."],
+  "backend-developers":["Designed idempotent payment APIs for mobile checkout retries.","Rebuilt a stock reservation service with PostgreSQL and Kafka.","Introduced distributed tracing to investigate slow fulfilment requests."],
+  "generative-ai-engineers":["Built a retrieval assistant that cites passages from internal policy manuals.","Added human approval to an AI workflow that updates service tickets.","Evaluated model quality and cost across multilingual contact centre transcripts."],
+  "cloud-architects":["Designed an AWS landing zone for a multi-account finance platform.","Rehearsed an Azure migration with database recovery checkpoints.","Mapped team ownership and spending limits across shared cloud services."],
+  "devops-engineers":["Introduced progressive releases and automatic rollback for Kubernetes services.","Built reusable Terraform modules for isolated test environments.","Reworked on-call alerts around customer-visible service failures."],
+  "cybersecurity-engineers":["Built detection rules for unusual sign-ins and reviewed exceptions with support.","Automated quarterly reviews of cloud access permissions.","Investigated endpoint alerts and documented an incident response playbook."],
+  "workday-consultants":["Configured approval paths for international transfers and payroll changes.","Built a Workday Studio feed for employee benefits.","Created headcount reports with role-based access for regional HR leads."],
+  "oracle-consultants":["Connected supplier invoice feeds to Oracle Fusion Financials.","Designed OTBI dashboards for month-end close.","Built reconciliation checks for ledger data moving through OIC."],
+  "frontend-developers":["Redesigned a trading dashboard for keyboard and small-screen navigation.","Built a shared React component library for several customer portals.","Improved product search rendering on low-bandwidth devices."],
+  "mobile-developers":["Built offline visit capture and conflict resolution for field agents.","Shipped a Flutter payments flow across Android and iOS.","Integrated Bluetooth devices with a native Android inventory app."],
+  "qa-automation-engineers":["Created Playwright tests for refunds and payment retries.","Introduced API contract checks into the release pipeline.","Built a cross-device regression suite for a mobile booking app."],
+  "data-analysts":["Reconciled renewal metrics across CRM and finance data in Power BI.","Built SQL cohorts to measure repeat purchasing by region.","Created Tableau dashboards for warehouse capacity planning."],
+  "java-developers":["Migrated a Spring Boot order service to a newer JDK with staged releases.","Tuned connection pooling for a high-volume booking system.","Developed a Kafka consumer for delayed settlement events."]
+};
+
+export async function listings(filters: Filters, size = 12) {
+  if (!await isNetworkPreview()) return {...directory(filters,false,size), demo:false};
+  const samples = names.map((name,i)=>{
+    const role = roles[i % roles.length];
+    const variant = Math.floor(i/roles.length);
+    const skills = [...role.skills.slice(variant),...role.skills.slice(0,variant)];
+    return {
+      id:"demo-"+i, name, role:role.slug, city:cities[(i+variant)%cities.length],
+      years:4+(i*7+variant)%10, availability:start[(i+variant)%start.length],
+      skills:skills.slice(0,5).join(", "), project:projects[role.slug][variant], hasPhoto:0
+    };
+  });
+  const terms = filters.q?.toLowerCase().trim().split(/[,\s]+/) || [];
+  const matches = samples.filter(p=>{
+    const text = [p.role.replaceAll("-"," "),p.skills,p.project,roles.find(r=>r.slug===p.role)?.specialty].join(" ").toLowerCase();
+    return (!filters.role || p.role===filters.role) && (!filters.availability || p.availability===filters.availability)
+      && p.years >= (Number(filters.years)||0) && p.city.toLowerCase().includes(filters.city?.trim().toLowerCase()||"")
+      && terms.every(term=>text.includes(term));
+  });
+  const page = Math.max(1,Math.min(Math.ceil(matches.length/size),Math.floor(Number(filters.page))||1));
+  return {profiles:matches.slice((page-1)*size,page*size),total:matches.length,page,demo:true};
+}
