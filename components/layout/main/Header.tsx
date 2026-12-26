@@ -362,6 +362,7 @@ function CategoryMenu({
 // ── Main header ────────────────────────────────────────────────────────────────
 export default function MainHeader() {
   const pathname = usePathname();
+  const studio = pathname === "/network" || pathname === "/hire/data-scientists";
   const network = pathname === "/network" || pathname.startsWith("/hire/");
   const [openMenu, setOpenMenu]   = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -404,7 +405,7 @@ export default function MainHeader() {
 
           {/* Logo */}
           <Link href="/" onClick={closeAll} className="flex shrink-0 items-center">
-            <FyerxLogo network={network} />
+            <FyerxLogo network={network && !studio} />
           </Link>
 
           {/* Nav + CTAs */}
@@ -455,7 +456,7 @@ export default function MainHeader() {
             {/* Desktop CTA — Get Started */}
             <div className={`ml-auto hidden shrink-0 items-center ${network ? "lg:flex" : "md:flex"}`}>
               <PrimaryCtaLink
-                color={network ? "#20287a" : undefined} href={network ? "/contact?form=talent" : "/contact"}
+                color={studio ? "#151515" : network ? "#20287a" : undefined} href={network ? "/contact?form=talent" : "/contact"}
                 onClick={closeAll}
                 onMouseEnter={() => setOpenMenu(null)}
                 variant="nav"
@@ -600,7 +601,7 @@ export default function MainHeader() {
             ))}
 
             <div className="mt-3 pt-3">
-              <PrimaryCtaLink color={network ? "#20287a" : undefined} href={network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
+              <PrimaryCtaLink color={studio ? "#151515" : network ? "#20287a" : undefined} href={network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
                 Get Started
               </PrimaryCtaLink>
             </div>

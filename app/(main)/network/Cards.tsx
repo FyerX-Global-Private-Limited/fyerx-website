@@ -6,7 +6,7 @@ import { directory, profileLabel, type Profile } from "@/lib/network/store";
 import { Shortlist } from "./Shortlist";
 import s from "./network.module.css";
 
-function Portrait({profile}:{profile:Profile}) {
+export function Portrait({profile}:{profile:Profile}) {
   if (profile.id.startsWith("demo-")) {
     const index = Number(profile.id.slice(5));
     if(index>=60) return <span aria-hidden="true" style={{
@@ -23,7 +23,7 @@ function Portrait({profile}:{profile:Profile}) {
   return <span>{profile.name.split(" ").map(n=>n[0]).join("")}</span>;
 }
 
-export function Cards({profiles}:{profiles:Profile[]}) {
+export function Cards({profiles,compact=false}:{profiles:Profile[];compact?:boolean}) {
   if (!profiles.length) return <div className={s.empty}>
     <h3>No matching profiles on display</h3>
     <p>Tell us which skills you need and when the project starts. Our recruiters can check availability beyond the public directory.</p>
@@ -36,10 +36,12 @@ export function Cards({profiles}:{profiles:Profile[]}) {
         <div><h3>{p.name}</h3>{profileLabel(p)}</div>
       </div>
       <div className={s.meta}><span><MapPin size={15}/>{p.city}</span><span><Clock3 size={15}/>{p.years} yrs</span></div>
+      {compact && <strong className={s.work}>Project highlight</strong>}
       <p>{p.project}</p>
-      <div className={s.tags}>{p.skills.split(",").map((skill,i)=><span key={i}>{skill.trim()}</span>)}</div>
+      <div className={s.tags}>{(compact?[...new Set(p.skills.split(",").map(skill=>skill.trim()))].slice(0,3):p.skills.split(",")).map((skill,i)=><span key={i}>{skill.trim()}</span>)}</div>
       <details className={s.more}>
         <summary>View profile</summary>
+        {compact && <p>{[...new Set(p.skills.split(",").map(skill=>skill.trim()))].join(" · ")}</p>}
         <strong>{p.name} · {profileLabel(p)}</strong>
         <p>{p.years} years of experience · {p.city} · {p.availability}</p>
         <b>Suggested interview question</b>

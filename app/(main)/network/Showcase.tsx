@@ -1,3 +1,4 @@
+import {Library,Paths,Results} from "./Explore";
 import Link from "next/link";
 import Image from "next/image";
 import {ArrowRight, Search} from "lucide-react";
@@ -83,16 +84,16 @@ export function Highlights(){
     <section className={s.white}><div className={s.wrap}>
       <Rail title="Trending now" wide>{campaigns.map(([label,title,slug,index])=>
         <a key={slug} className={s.poster} href={"/hire/"+slug}>
-          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Explore roles →</b>
+          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Explore role →</b>
         </a>)}</Rail>
     </div></section>
     <section className={s.wash}><div className={s.wrap}>
-      <Rail title="Who are you looking to hire?" groups={categories}>
-        {roles.map(role=><a className={s.tile} key={role.slug} href={"/hire/"+role.slug}>
+      <Rail title="Explore by specialty" groups={categories}>
+        {roles.map(role=><div className={s.tile} key={role.slug}>
           <small>{role.specialty}</small><strong>Hire {role.title}</strong>
-          <span>{role.project}</span><b>{role.skills.slice(0,3).join(" · ")}</b>
-          <small>View hiring guide →</small>
-        </a>)}
+          <span>{role.project}</span><b>{role.skills.slice(0,3).join(" · ")}</b><small><Link prefetch={false} href={"/network?role="+role.slug+"#directory"}>Browse profiles ↗</Link></small>
+          <Link href={"/hire/"+role.slug}>View hiring guide →</Link>
+        </div>)}
       </Rail>
     </div></section>
   </>;
@@ -140,44 +141,23 @@ const careerPaths=[
 
 export function Resources({demo}:{demo:boolean}){
   return <>
-    <section className={s.white}><div className={s.wrap}>
-      <Rail title="Hiring stories from FyerX" wide>{studies.map(study=>
-        <a className={s.tile} key={study.slug} href={"/talent/case-studies/"+study.slug}>
-          <small>{study.clientName}</small><strong>{study.title}</strong>
-          <span>{study.results[0]}</span><small>Read case study →</small>
-        </a>)}</Rail>
-    </div></section>
+    <Results items={studies.map(({title,clientName,slug,summary,metrics})=>({title,clientName,slug,summary,metrics}))}/>
     <div className={s.band}><div className={s.wrap}><h2>Looking for your next job?</h2>
       <a className={s.primary} href="https://careers.fyerx.com">Browse openings <ArrowRight size={18}/></a></div></div>
-    {careerPaths.map(({title,paths})=><section className={s.wash} key={title}>
-      <div className={s.wrap}>
-        <Rail title={title+" · Role guides"} groups={paths.map(path=>path[0])}>
-          {paths.map(([area,job,task])=><a className={s.tile} href="https://careers.fyerx.com" key={job}>
-            <small>{area}</small><strong>{job}</strong><b>What to show in an interview</b>
-            <span>{task}</span><small>Check current openings ↗</small>
-          </a>)}
-        </Rail>
-      </div>
-    </section>)}
-    {resources.map(({title,items},index)=><section key={title} className={index===2?s.white:s.wash}>
-      <div className={s.wrap}>
-        {index===3&&<div className={s.feature}>
-          <div><h2>Turn your project into a résumé highlight</h2><p>Describe the work you owned and what changed. Download the outline to use in your CV.</p><ResumeTool/></div><Art index={1}/>
-        </div>}
-        <Rail title={title} wide={items.length===3}>{items.map(([label,name,url],i)=>
-          <a className={s.tile} href={url} key={name} rel="noopener" target="_blank">
-            <Art index={(index*2+i)%6}/><small>{label}</small><strong>{name}</strong><small>{index===3?"View schedule":"Explore programme"} ↗</small>
-          </a>)}</Rail>
-      </div>
-    </section>)}
+    <Paths options={careerPaths}/>
+    <Library groups={resources}/>
     <section className={s.wrap}>
       <div className={s.feature}>
-        <div><h2>Building an offshore team in India?</h2><p>Share your time zone, project milestones and the roles you need first.</p><Link className={s.primary} href="/contact?form=talent">Talk to FyerX →</Link></div>
-        <Art index={5}/>
+        <div><h2>Turn your project into a résumé highlight</h2><p>Describe the work you owned and what changed. Download the outline to use in your CV.</p><ResumeTool/></div><Art index={1}/>
       </div>
     </section>
     <Stories demo={demo}/>
-    <Companies/>
-    <div className={s.band}><div className={s.wrap}><h2>Meet your next hire</h2><a className={s.primary} href="#directory">Browse the network ↑</a></div></div>
+    <section className={s.wrap}>
+      <div className={s.offshore}>
+        <div><h2>Building an offshore team in India?</h2><p>Share your time zone, project milestones and the roles you need first.</p><Link className={s.primary} href="/contact?form=talent">Talk to FyerX →</Link></div>
+        <Image src="/network/team.webp" width={600} height={400} alt="" unoptimized/>
+      </div>
+    </section>
+
   </>;
 }

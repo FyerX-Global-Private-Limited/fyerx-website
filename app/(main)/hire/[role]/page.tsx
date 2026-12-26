@@ -1,3 +1,4 @@
+import {SkillMap} from "../../network/Explore";
 import {Companies, SearchBand, Stories, Reading} from "../../network/Showcase";
 import {Rail} from "../../network/Rail";
 import {BadgeCheck, Briefcase, CalendarDays, Clock, FileSearch, Globe, MessagesSquare as Conversation, Users} from "lucide-react";
@@ -58,20 +59,21 @@ export default async function Hire({params}:Props) {
   });
   const study=examples[0];
   const technologies=[...new Set([...role.skills,...role.technologies])];
-  return <div className={s.network}>
+  const pilot=role.slug==="data-scientists";
+  return <div className={pilot?[s.network,s.studio,s.pilot].join(" "):s.network}>
     <header className={s.roleHero}>
       <div className={s.wrap}>
         <div className={s.intro}>
           <Link href="/network" className={s.kicker}>FyerX Talent Network ↗</Link>
           <h1>Hire {displayTitle} <em>in India</em></h1>
-          <p>{role.brief}</p>
+          <p>{pilot?"Find people who can forecast demand, test a product change or put a model into production. Compare their projects and choose who to interview.":role.brief}</p>
           <div className={s.actions}>
             <Link className={s.primary} href="/contact?form=talent">Discuss your role <ArrowRight size={17}/></Link>
             <a href="#profiles">Browse profiles ↓</a>
           </div>
         </div>
         <div className={s.interview}>
-          <div className={s.callTop}>●　Technical interview <small>FyerX Talent</small></div>
+          {pilot ? <div className={s.chart} aria-hidden="true">{[28,46,33,55,71,58,86,98].map(height=><i key={height} style={{height:height+"%"}}/>)}</div> : <div className={s.callTop}>●　Technical interview <small>FyerX Talent</small></div>}
           <Image priority unoptimized src="/network/expert.webp" width={1000} height={667} alt=""/>
           <div className={s.review}><b>Interview focus</b>{role.skills.slice(0,3).map(skill=><div key={skill}><BadgeCheck size={14}/>{skill}</div>)}</div>
           <span><CodeXml/>{role.skills[0]}</span>
@@ -88,17 +90,17 @@ export default async function Hire({params}:Props) {
     <section className={s.profiles} id="profiles">
       <div className={s.line}><h2>Recently added {role.title}</h2><Shortlist/></div>
       {demo && <div className={s.notice}>Staging preview · All profiles and portraits are fictional.</div>}
-      <Cards profiles={profiles}/>
+      <Cards profiles={profiles} compact={pilot}/>
       <Link className={s.primary} href={directory}>See more profiles <ArrowRight size={17}/></Link>
     </section>
     <SearchBand/>
-    <section className={s.catalog}>
+    {pilot?<SkillMap/>:<section className={s.catalog}>
       <h2>Hire {role.title} by technology</h2>
       <div>{technologies.map((skill,index)=>
         <a key={skill} href={"/network?q="+encodeURIComponent(skill)+"#directory"}>
           <small>{String(index+1).padStart(2,"0")}</small>{skill}<ArrowRight size={16}/>
         </a>)}</div>
-    </section>
+    </section>}
     <section className={s.white}><div className={s.wrap}>
       <h2>Hire {role.title} in four steps</h2>
       <div className={s.steps}>{steps.map(([Icon,title,copy])=>
