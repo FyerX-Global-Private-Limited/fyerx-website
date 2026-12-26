@@ -1,3 +1,4 @@
+import d from "./details.module.css";
 import {Library,Paths,Results} from "./Explore";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,6 +9,26 @@ import {blogCards} from "@/lib/editorial/store";
 import {roles} from "@/lib/network/roles";
 import {Rail,ResumeTool} from "./Rail";
 import s from "./network.module.css";
+
+const partners=[
+  ["FyerX delivery clients",["Microland","Solenis","CGI","Aspire"]],
+  ["Roles via TekWissen",["Ford","Dell","Accenture"]],
+  ["Roles via CBREX",["Tavant","Disney"]]
+] as const;
+
+export function StaffingLogos(){
+  return <section className={d.marks} aria-label="Companies by recruitment channel">
+    {partners.map(([title,names],index)=><div key={title}>
+      <span>{title}</span>
+      <div>{names.map(name=>{
+        // The legacy Solenis and Kanini asset filenames are reversed.
+        const asset=name==="Solenis"?"kanini":name.toLowerCase();
+        const file=index===0?"/images/talent/comp-logo-"+asset+".svg":"/network/"+name.toLowerCase()+(index===1?".svg":".png");
+        return <strong key={name}><Image unoptimized width={96} height={46} src={file} alt={name==="Accenture"?"":name}/>{name==="Accenture"&&name}</strong>;
+      })}</div>
+    </div>)}
+  </section>;
+}
 
 export function Companies(){
   const logos=TRUSTBAR_LOGOS.filter(item=>item.img);

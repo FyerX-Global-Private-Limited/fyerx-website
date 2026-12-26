@@ -9,9 +9,11 @@ import s from "./network.module.css";
 export function Portrait({profile}:{profile:Profile}) {
   if (profile.id.startsWith("demo-")) {
     const index = Number(profile.id.slice(5));
+    // The last two rows on the demo sheet are shorter than the first four.
+    const rowCenters=[2,24,46,66,84.5,100];
     if(index>=60) return <span aria-hidden="true" style={{
-      backgroundImage:"url(/network/wall.webp)",backgroundSize:"1000% 600%",
-      backgroundPosition:(index%10)*100/9+"% "+Math.floor((index-60)/10)*20+"%"
+      backgroundImage:"url(/network/wall.webp)",backgroundSize:"1000% auto",
+      backgroundPosition:(index%10)*100/9+"% "+rowCenters[Math.floor((index-60)/10)]+"%"
     }}/>;
     const sheet = ["portraits","profilesB","profilesC"][Math.floor(index/20)];
     return <span aria-hidden="true" style={{

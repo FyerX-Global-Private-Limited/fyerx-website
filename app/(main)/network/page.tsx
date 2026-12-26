@@ -1,4 +1,4 @@
-import {Companies, Highlights, Resources} from "./Showcase";
+import {StaffingLogos, Highlights, Resources} from "./Showcase";
 import Link from "next/link";
 import { Portrait } from "./Cards";
 import { isNetworkPreview, listings } from "@/lib/network/preview";
@@ -49,7 +49,7 @@ export default async function Network({searchParams}:Props) {
             <div className={s.popular}>Popular {["SAP","ServiceNow","Python","React"].map(skill=><a key={skill} href={"/network?q="+skill+"#directory"}>{skill}</a>)}</div>
           </div>
       </header>
-      <Companies/>
+      <StaffingLogos/>
       <div id="directory" className={s.wrap}>
         <div className={s.line}><h2>Meet the talent <small>({total})</small></h2><Shortlist/></div>
         {demo && <div className={s.notice}>Staging preview · All profiles and portraits are fictional.</div>}
