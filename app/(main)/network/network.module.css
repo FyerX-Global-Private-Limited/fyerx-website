@@ -306,7 +306,7 @@
 .accordion details { border:1px solid #e4e9f6; padding:18px 22px; background:#f8faff; border-radius:12px; margin:10px 0; }
 .accordion summary { display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:17px; }
 .accordion summary:after { content:"+"; color:#314ac9; }
-.accordion details[open] summary:after { content:"-"; }
+.accordion details[open] summary:after { content:"−"; }
 .accordion p { max-width:80ch; }
 @media(max-width:1000px) {
  .row,.wide { grid-auto-columns:calc(50% - 9px); }

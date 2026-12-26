@@ -18,7 +18,7 @@ const names = [
   "Raj H.", "Ira I.", "Nitin J.", "Anu K.", "Ved L.", "Anya M.", "Neil N.", "Ritu O.", "Yash P.", "Jaya Q.", "Pooja R.", "Rahul S.", "Tanvi T.", "Shyam U.", "Mala V.", "Kiran W.", "Aparna X.", "Jai A.", "Uma B.", "Ajit C.", "Nila D.", "Lalit E.", "Seema F.", "Kartik G.", "Lata H.", "Rohit I.", "Aarti J.", "Naveen K.", "Shruti L.", "Milan M.", "Vikas N.", "Leela O.", "Ajay P.", "Simran Q.", "Ishan R.", "Rekha S.", "Anand T.", "Priti U.", "Vivek V.", "Smita W.", "Radha X.", "Deepak A.", "Garima B.", "Ravi C.", "Payal D.", "Mahesh E.", "Kriti F.", "Hari G.", "Suja H.", "Amit I.", "Sid J.", "Saloni K.", "Pradeep L.", "Neetu M.", "Rishi N.", "Swati O.", "Jay P.", "Kaira Q.", "Vinay R.", "Neha S."
 ];
 const cities = ["Bengaluru","Pune","Chennai","Hyderabad","Mumbai","Coimbatore","Noida","Gurugram"];
-const start = ["Within 30 days","Immediate","31-60 days","Over 60 days","Ask FyerX"];
+const start = ["Within 30 days","Immediate","31–60 days","Over 60 days","Ask FyerX"];
 const projects: Record<string,string[]> = {
   "servicenow-developers":["Built employee onboarding flows across HR and IT with automated access requests.","Reconciled duplicate devices in a CMDB after two discovery sources merged.","Connected the service catalogue to identity provisioning with retry controls.",
     "Automated laptop returns.", "Reconciled duplicate server records.", "Built a field support portal."],

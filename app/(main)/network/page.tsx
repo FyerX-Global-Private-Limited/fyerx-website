@@ -35,13 +35,13 @@ export default async function Network({searchParams}:Props) {
   const pages = Math.ceil(total/12);
   return <div key={query.toString()} className={s.network}>
     <form id="filter" action="/network#directory" method="get"/>
-      <div className={s.ribbon}>Hiring for a project in India? <Link href="/contact?form=talent">Share a role </Link></div>
+      <div className={s.ribbon}>Hiring for a project in India? <Link href="/contact?form=talent">Share a role →</Link></div>
       <header className={s.hero}>
         <div className={s.wrap}>
           <div className={s.intro}>
             <div className={s.kicker}>FyerX Talent Network</div>
             <h1>Find your next<br/><em>tech hire in India.</em></h1>
-            <p>Compare project experience, skills and availability. Pick the people you'd like to meet and FyerX will arrange introductions.</p>
+            <p>Compare project experience, skills and availability. Pick the people you’d like to meet and FyerX will arrange introductions.</p>
             <div className={s.search}><Search aria-hidden="true"/><input form="filter" aria-label="Search skills or roles" type="search" name="q" maxLength={120} defaultValue={filters.q} placeholder="Search roles or skills"/>
               <button form="filter" className={s.primary}>Search <ArrowRight size={17}/></button></div>
             <div className={s.popular}>Popular {["SAP","ServiceNow","Python","React"].map(skill=><a key={skill} href={"/network?q="+skill+"#directory"}>{skill}</a>)}</div>
@@ -58,7 +58,7 @@ export default async function Network({searchParams}:Props) {
       <Specialties items={roles.map(({slug,specialty,skills})=>({slug,specialty,skills}))}/>
       <div id="directory" className={s.wrap}>
         <div className={s.line}><h2>Talent directory <small>({total})</small></h2><Shortlist/></div>
-        {demo && <div className={s.notice}>Staging preview � All profiles and portraits are fictional.</div>}
+        {demo && <div className={s.notice}>Staging preview · All profiles and portraits are fictional.</div>}
         <div className={s.filters}>
           <label>Specialty<select form="filter" name="role" defaultValue={filters.role}><option value="">All specialties</option>
             {roles.map(r=><option key={r.slug} value={r.slug}>{r.specialty}</option>)}</select></label>
@@ -66,7 +66,7 @@ export default async function Network({searchParams}:Props) {
             {[2,3,5,8,10,12].map(y=><option key={y} value={y}>{y}+ years</option>)}</select></label>
           <label>City<input form="filter" name="city" maxLength={80} placeholder="Any city" defaultValue={filters.city}/></label>
           <label>Availability<select form="filter" name="availability" defaultValue={filters.availability}><option value="">Any start date</option>
-            {["Immediate","Within 30 days","31-60 days","Over 60 days","Ask FyerX"].map(a=><option key={a}>{a}</option>)}</select></label>
+            {["Immediate","Within 30 days","31–60 days","Over 60 days","Ask FyerX"].map(a=><option key={a}>{a}</option>)}</select></label>
           <button form="filter" className={s.primary}>Apply filters</button>
           <Link prefetch={false} href="/network#directory">Reset</Link>
         </div>
@@ -75,9 +75,9 @@ export default async function Network({searchParams}:Props) {
     <div className={s.wrap} style={{paddingTop:0}}>
       <Cards profiles={profiles}/>
       {pages>1 && <nav className={s.line}>
-        {page>1 && <Link prefetch={false} href={"?"+query+"&page="+(page-1)+"#directory"}> Previous</Link>}
+        {page>1 && <Link prefetch={false} href={"?"+query+"&page="+(page-1)+"#directory"}>← Previous</Link>}
         Page {page} of {pages}
-        {page<pages && <Link prefetch={false} href={"?"+query+"&page="+(page+1)+"#directory"}>Next </Link>}
+        {page<pages && <Link prefetch={false} href={"?"+query+"&page="+(page+1)+"#directory"}>Next →</Link>}
       </nav>}
       </div>
     <Resources demo={demo}/>

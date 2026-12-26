@@ -40,14 +40,14 @@ export function Cards({profiles}:{profiles:Profile[]}) {
       <div className={s.tags}>{p.skills.split(",").map((skill,i)=><span key={i}>{skill.trim()}</span>)}</div>
       <details className={s.more}>
         <summary>View profile</summary>
-        <strong>{p.name} � {profileLabel(p)}</strong>
-        <p>{p.years} years of experience � {p.city} � {p.availability}</p>
+        <strong>{p.name} · {profileLabel(p)}</strong>
+        <p>{p.years} years of experience · {p.city} · {p.availability}</p>
         <b>Suggested interview question</b>
         <p>{findRole(p.role)?.question}</p>
-        <Link prefetch={false} href={"/hire/"+p.role}>View hiring guide ?</Link>
+        <Link prefetch={false} href={"/hire/"+p.role}>View hiring guide ↗</Link>
       </details>
       <div className={s.line}><small>{p.availability}</small>
-        <Shortlist item={{id:p.id,label:p.name+" � "+profileLabel(p)}}/>
+        <Shortlist item={{id:p.id,label:p.name+" · "+profileLabel(p)}}/>
       </div>
     </article>)}
   </div>;
@@ -57,7 +57,7 @@ export function FeaturedTalent() {
   const {profiles} = directory({},true,3);
   if (!profiles.length) return null;
   return <section className={s.network}><div className={s.wrap}>
-    <div className={s.line}><h2>Meet the FyerX talent network</h2><Link prefetch={false} href="/network">Explore all profiles ?</Link></div>
+    <div className={s.line}><h2>Meet the FyerX talent network</h2><Link prefetch={false} href="/network">Explore all profiles ↗</Link></div>
     <Cards profiles={profiles}/>
   </div></section>;
 }

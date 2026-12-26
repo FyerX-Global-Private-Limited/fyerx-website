@@ -43,12 +43,12 @@ export function Rail({title, children, wide=false, groups=[]}:{
 export function ResumeTool(){
   const prompts=["Target role","Tools you used","What you built","How you measured the result"];
   const [fields,setFields]=useState(["","","",""]);
-  const draft=fields.map((value,i)=>prompts[i]+" - "+value).join("\n");
+  const draft=fields.map((value,i)=>prompts[i]+" — "+value).join("\n");
   return <details className={s.tool}>
-    <summary>Build a r�sum� outline</summary>
+    <summary>Build a résumé outline</summary>
     {prompts.map((prompt,i)=><label key={prompt}>{prompt}
       <input value={fields[i]} onChange={event=>setFields(fields.map((v,j)=>i===j?event.target.value:v))}/>
     </label>)}
-    <a download="project-outline.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(draft)}>Download outline </a>
+    <a download="project-outline.txt" href={"data:text/plain;charset=utf-8,"+encodeURIComponent(draft)}>Download outline ↓</a>
   </details>;
 }

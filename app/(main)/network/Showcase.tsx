@@ -35,12 +35,12 @@ export function Stories({demo}:{demo:boolean}){
   ];
   return <section className={s.wrap}>
     <h2>{demo?"What hiring teams say":"Hiring outcomes"}</h2>
-    {demo&&<p className={s.notice}>Illustrative feedback for design review � Fictional examples</p>}
+    {demo&&<p className={s.notice}>Illustrative feedback for design review · Fictional examples</p>}
     <div className={s.voices}>{voices.map(([label,quote],i)=>
       <div key={label}><Image src={"/updatedtalentimage/section11-"+(i+1)+".webp"} unoptimized width={400} height={200} alt=""/>
         <div><strong>{demo?label:studies[i].categoryLabel}</strong>
-          <p>{demo?"""+quote+""":studies[i].results[0]}</p>
-          <a href={"/talent/case-studies/"+studies[i].slug}>Explore a hiring story ?</a>
+          <p>{demo?"“"+quote+"”":studies[i].results[0]}</p>
+          <a href={"/talent/case-studies/"+studies[i].slug}>Explore a hiring story ↗</a>
         </div>
       </div>)}</div>
   </section>;
@@ -59,7 +59,7 @@ export function Reading(){
     {(posts.length?posts:articles).map(({slug,title,cover},i)=>
       <a className={s.tile} key={slug} target="_blank" rel="noopener" href={(posts.length?"":"https://fyerx.com")+"/blog/"+slug}>
         {cover?<Image src={cover} alt="" width={360} height={180} unoptimized/>:<Art index={[3,2,1,5][i]}/>}
-        <strong>{title}</strong><small>Read article ?</small>
+        <strong>{title}</strong><small>Read article ↗</small>
       </a>)}
   </Rail></section>;
 }
@@ -83,15 +83,15 @@ export function Highlights(){
     <section className={s.white}><div className={s.wrap}>
       <Rail title="Trending now" wide>{campaigns.map(([label,title,slug,index])=>
         <a key={slug} className={s.poster} href={"/hire/"+slug}>
-          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Explore roles </b>
+          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Explore roles →</b>
         </a>)}</Rail>
     </div></section>
     <section className={s.wash}><div className={s.wrap}>
       <Rail title="Who are you looking to hire?" groups={categories}>
         {roles.map(role=><a className={s.tile} key={role.slug} href={"/hire/"+role.slug}>
           <small>{role.specialty}</small><strong>Hire {role.title}</strong>
-          <span>{role.project}</span><b>{role.skills.slice(0,3).join(" � ")}</b>
-          <small>View hiring guide </small>
+          <span>{role.project}</span><b>{role.skills.slice(0,3).join(" · ")}</b>
+          <small>View hiring guide →</small>
         </a>)}
       </Rail>
     </div></section>
@@ -144,17 +144,17 @@ export function Resources({demo}:{demo:boolean}){
       <Rail title="Hiring stories from FyerX" wide>{studies.map(study=>
         <a className={s.tile} key={study.slug} href={"/talent/case-studies/"+study.slug}>
           <small>{study.clientName}</small><strong>{study.title}</strong>
-          <span>{study.results[0]}</span><small>Read case study </small>
+          <span>{study.results[0]}</span><small>Read case study →</small>
         </a>)}</Rail>
     </div></section>
     <div className={s.band}><div className={s.wrap}><h2>Looking for your next job?</h2>
       <a className={s.primary} href="https://careers.fyerx.com">Browse openings <ArrowRight size={18}/></a></div></div>
     {careerPaths.map(({title,paths})=><section className={s.wash} key={title}>
       <div className={s.wrap}>
-        <Rail title={title+" � Role guides"} groups={paths.map(path=>path[0])}>
+        <Rail title={title+" · Role guides"} groups={paths.map(path=>path[0])}>
           {paths.map(([area,job,task])=><a className={s.tile} href="https://careers.fyerx.com" key={job}>
             <small>{area}</small><strong>{job}</strong><b>What to show in an interview</b>
-            <span>{task}</span><small>Check current openings ?</small>
+            <span>{task}</span><small>Check current openings ↗</small>
           </a>)}
         </Rail>
       </div>
@@ -162,22 +162,22 @@ export function Resources({demo}:{demo:boolean}){
     {resources.map(({title,items},index)=><section key={title} className={index===2?s.white:s.wash}>
       <div className={s.wrap}>
         {index===3&&<div className={s.feature}>
-          <div><h2>Turn your project into a r�sum� highlight</h2><p>Describe the work you owned and what changed. Download the outline to use in your CV.</p><ResumeTool/></div><Art index={1}/>
+          <div><h2>Turn your project into a résumé highlight</h2><p>Describe the work you owned and what changed. Download the outline to use in your CV.</p><ResumeTool/></div><Art index={1}/>
         </div>}
         <Rail title={title} wide={items.length===3}>{items.map(([label,name,url],i)=>
           <a className={s.tile} href={url} key={name} rel="noopener" target="_blank">
-            <Art index={(index*2+i)%6}/><small>{label}</small><strong>{name}</strong><small>{index===3?"View schedule":"Explore programme"} ?</small>
+            <Art index={(index*2+i)%6}/><small>{label}</small><strong>{name}</strong><small>{index===3?"View schedule":"Explore programme"} ↗</small>
           </a>)}</Rail>
       </div>
     </section>)}
     <section className={s.wrap}>
       <div className={s.feature}>
-        <div><h2>Building an offshore team in India?</h2><p>Share your time zone, project milestones and the roles you need first.</p><Link className={s.primary} href="/contact?form=talent">Talk to FyerX </Link></div>
+        <div><h2>Building an offshore team in India?</h2><p>Share your time zone, project milestones and the roles you need first.</p><Link className={s.primary} href="/contact?form=talent">Talk to FyerX →</Link></div>
         <Art index={5}/>
       </div>
     </section>
     <Stories demo={demo}/>
     <Companies/>
-    <div className={s.band}><div className={s.wrap}><h2>Meet your next hire</h2><a className={s.primary} href="#directory">Browse the network </a></div></div>
+    <div className={s.band}><div className={s.wrap}><h2>Meet your next hire</h2><a className={s.primary} href="#directory">Browse the network ↑</a></div></div>
   </>;
 }
