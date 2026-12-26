@@ -3,6 +3,7 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {ArrowUpRight, ArrowRight} from "lucide-react";
 import {offerings, type Offering} from "@/data/offshore";
+import {usOffers,usPaths} from "@/data/us-offers";
 import {SITE_URL} from "@/data/seo-metadata";
 import {isNetworkPreview} from "@/lib/network/preview";
 import {findRole} from "@/lib/network/roles";
@@ -96,7 +97,7 @@ export function Landing({path}:{path:string}){
       <div><small>Example assignment</small><h2>{page.scenario}</h2>{page.context&&<p>{page.context}</p>}</div>
       <div><small>What to agree first</small><p>{page.action}</p>
         <details><summary>{page.question}</summary><p>{page.answer}</p></details>
-        {(page.zone==="America/New_York"||page.role==="servicenow-developers")&&<Link href="/us/offshore-it-staffing/servicenow">ServiceNow staffing for US teams ↗</Link>}
+        {(path===usPaths.staffing||page.role==="servicenow-developers")&&<Link href="/us/offshore-it-staffing/servicenow">ServiceNow staffing for US teams ↗</Link>}
       </div>
     </section>}
     {page.zone&&page.city&&<section className={c.section}><TimePlanner zone={page.zone} city={page.city}/></section>}
@@ -121,6 +122,11 @@ export function Landing({path}:{path:string}){
         {page.tool&&<Link href="/network#directory">Browse the talent network <ArrowUpRight/></Link>}
       </div>
     </section>
+    {path===usPaths.staffing&&<section className={c.section}>
+      <h2>Working with a US consultancy</h2>
+      <div className={c.index}>{usOffers["offshore-it-staffing"].faqs.map(({title,detail})=>
+        <details key={title}><summary>{title}</summary><p>{detail}</p></details>)}</div>
+    </section>}
     <Directory page={page}/>
     <div className={c.end}><h2>What do you need to deliver?</h2><Link className={c.button} href={contact}>Share your brief <ArrowRight/></Link></div>
   </div>
