@@ -1,3 +1,4 @@
+import { FeaturedTalent } from "./(main)/network/Cards";
 import type { Metadata } from "next";
 import MainHeader from "@/components/layout/main/Header";
 import MainFooter from "@/components/layout/main/Footer";
@@ -40,6 +41,7 @@ export default function Home() {
         <MainCapabilityAreas />
         <TrackRecord />
         <AiHiring />
+        <FeaturedTalent />
         <Leadership />
         {/* <Trust /> */}
         <SecurityControl />

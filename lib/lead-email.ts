@@ -155,3 +155,11 @@ export async function sendLeadNotificationEmail(lead: LeadPayload, id: number): 
     mailLog(`Failed to send lead #${id} from ${formatFrom(config.from)}: ${message}`, true);
   }
 }
+
+export async function sendNetworkMail(subject: string, text: string, recipient?: string) {
+  const config = getZeptoMailConfig();
+  if (!config) throw new Error("Mail settings unavailable");
+  await getTransporter(config).sendMail({
+    from: formatFrom(config.from), to: recipient || config.to, subject, text,
+  });
+}
