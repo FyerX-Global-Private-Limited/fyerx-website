@@ -1,25 +1,25 @@
-import { FeaturedTalent } from "./(main)/network/Cards";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight, BookOpenText } from "lucide-react";
 import MainHeader from "@/components/layout/main/Header";
-import MainFooter from "@/components/layout/main/Footer";
-import Hero from "@/components/sections/main/Hero";
-import WhoWeAre from "@/components/sections/main/WhoWeAre";
-import Capabilities from "@/components/sections/main/Capabilities";
-import MainCapabilityAreas from "@/components/sections/main/MainCapabilityAreas";
-import HowWeWork from "@/components/sections/main/HowWeWork";
-import TrackRecord from "@/components/sections/main/TrackRecord";
-import Leadership from "@/components/sections/main/Leadership";
+import SiteFooter from "@/components/layout/shared/SiteFooter";
 import LatestBlogs from "@/components/sections/LatestBlogs";
 import TestimonialsCTA from "@/components/sections/main/TestimonialsCTA";
-import AiHiring from "@/components/sections/main/aihiring";
-import SecurityControl from "@/components/sections/main/securitycontrol";
-import Trust from "@/components/sections/main/trust";
+import { StaffingLogos } from "./(main)/network/Showcase";
 import { metadataForPath } from "@/lib/seo";
+import { Hero, Projects, Consulting } from "./HomeStudio";
+import s from "./home.module.css";
 
 const homepageMetadata = metadataForPath("/");
+const title = "AI & Enterprise IT Services | Technology Consulting | FyerX";
+const description = "FyerX builds AI workflows, integrates ServiceNow, SAP and Salesforce, and connects global teams with technology consultants in India.";
 
 export const metadata: Metadata = {
   ...homepageMetadata,
+  title: { absolute: title },
+  description,
+  openGraph: { ...homepageMetadata.openGraph, title, description, images: ["/fx-consultants.webp"] },
+  twitter: { ...homepageMetadata.twitter, title, description, images: ["/fx-consultants.webp"] },
   verification: {
     ...homepageMetadata.verification,
     other: {
@@ -33,25 +33,24 @@ export default function Home() {
   return (
     <>
       <MainHeader />
-      <main className="home-main home-main--home flex-1">
+      <main className={s.home}>
         <Hero />
-        <WhoWeAre />
-        <HowWeWork />
-        <Capabilities />
-        <MainCapabilityAreas />
-        <TrackRecord />
-        <AiHiring />
-        <FeaturedTalent />
-        <Leadership />
-        {/* <Trust /> */}
-        <SecurityControl />
-        <div className="home-article-feeds min-w-0">
-          <LatestBlogs />
-          <LatestBlogs featured />
+        <div className={s.logos}><StaffingLogos /></div>
+        <Projects />
+        <Consulting />
+        <div className={s.insights}>
+          <div className={s.wrap}>
+            <div className={s.row}>
+              <h2><BookOpenText aria-hidden="true" /> FyerX insights</h2>
+              <Link href="/blog">All articles <ArrowUpRight /></Link>
+            </div>
+            <LatestBlogs topic="technology" />
+            <LatestBlogs topic="talent" />
+          </div>
         </div>
-        <TestimonialsCTA />
+        <div className={s.contact}><TestimonialsCTA /></div>
       </main>
-      <MainFooter />
+      <div className={s.footer}><SiteFooter variant="main" home /></div>
     </>
   );
 }

@@ -110,17 +110,15 @@ export default function TestimonialsCTA() {
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
       <div className="section-shell section-shell--wide max-sm:max-w-none max-sm:px-3">
-        <div className="section-inset rounded-2xl border border-[#E6E9EF] bg-[#b0064817] sm:rounded-[24px]">
+        <div className="section-inset rounded-2xl border border-[#E6E9EF] bg-[#f6f5f3] sm:rounded-[24px]">
         <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 sm:gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-[var(--section-content-gap)]">
           <div className="flex min-w-0 flex-1 flex-col">
             <h2 className="section-heading max-w-none lg:max-w-[470px]">
-              Ready to see what FyerX can do for{" "}
-              <span className="brand-gradient-text">your business?</span>
+              What would you like to build?
             </h2>
 
             <p className="section-subheading max-w-none lg:max-w-[400px]">
-              Share your goals with our team to explore the right approach and
-              pricing for your business.
+              Tell us where work slows down or which specialist you need. Include your current systems, timeline and team location.
             </p>
 
             <div className="mt-8 w-full max-w-none lg:max-w-[520px]">
@@ -236,10 +234,8 @@ export default function TestimonialsCTA() {
                 <div className="relative">
                   <select name="helpWith" required defaultValue="" className={selectBase}>
                     <option value="" disabled>What can we help with?*</option>
-                    <option value="marketing">Marketing</option>
                     <option value="talent-staffing">Talent &amp; Staffing</option>
-                    <option value="technology">Technology</option>
-                    <option value="learning-training">Learning &amp; Training</option>
+                    <option value="technology">AI and IT services</option>
                     <option value="general">General Business Enquiry</option>
                     <option value="other">Other</option>
                   </select>
@@ -273,7 +269,7 @@ export default function TestimonialsCTA() {
                   </p>
                 )}
 
-                <PrimaryCtaButton
+                <PrimaryCtaButton color="#151515"
                   type="submit"
                   icon={null}
                   disabled={submitting}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -14,13 +15,15 @@ import {
 export type MobileMenuCategory = {
   label: string;
   subtitle?: string;
-  avatar: string;
+  avatar?: string;
+  tile?: LucideIcon;
+  prompt?: string;
   icon?: MenuIconName;
   tint?: string;
   iconColor?: string;
   /** Raster icon for category thumb (overrides glyph when set). */
   image?: string;
-  items: { label: string; href: string; icon: MenuIconName; image?: string }[];
+  items: { label: string; href: string; icon: MenuIconName | LucideIcon; offshore?: string; image?: string }[];
 };
 
 /** Labels that should wrap instead of overflowing the mega-menu column. */
@@ -80,6 +83,15 @@ export function CategoryThumb({
   cat: MobileMenuCategory;
   size?: number;
 }) {
+  if (cat.tile) {
+    const Tile = cat.tile;
+    return (
+      <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-xl shadow-[inset_0_-2px_4px_#00000008]"
+        style={{ width: size, height: size, background: "linear-gradient(145deg, white -55%, " + cat.tint + " 78%)", color: cat.iconColor }}>
+        <Tile size={size * 0.59} fill="rgba(255,255,255,.42)" strokeWidth={1.9} />
+      </span>
+    );
+  }
   if (cat.image) {
     return (
       <Image
@@ -105,6 +117,7 @@ export function CategoryThumb({
     );
   }
 
+  if (!cat.avatar) return null;
   return (
     <Image
       src={cat.avatar}
@@ -115,6 +128,24 @@ export function CategoryThumb({
       style={{ width: size, height: size }}
     />
   );
+}
+
+export function useGuideLinks(category?: MobileMenuCategory) {
+  const [market, setMarket] = useState("india");
+  const picker = category?.items.some(item => item.offshore) && (
+    <select aria-label="Hiring guide market" value={market} onChange={event => setMarket(event.target.value)}
+      className="rounded-lg border border-[#dddbe4] bg-white px-2 py-1.5 text-[13px] font-medium text-[#730031]">
+      <option value="india">India hiring</option>
+      <option value="global">Offshore hiring</option>
+      <option value="us">US offshore hiring</option>
+    </select>
+  );
+  const items = category?.items.map(item => {
+    if (!item.offshore || market === "india") return item;
+    const prefix = market === "us" ? "/us/offshore-it-staffing/" : "/offshore-staffing/";
+    return { ...item, href: prefix + item.offshore };
+  }) ?? [];
+  return { picker, items };
 }
 
 export function MobileMegaMenuSection({
@@ -145,6 +176,8 @@ export function MobileMegaMenuSection({
   onClose: () => void;
 }) {
   const [openCategory, setOpenCategory] = useState<number | null>(null);
+
+  const { picker, items } = useGuideLinks(openCategory === null ? undefined : categories[openCategory]);
 
   useEffect(() => {
     if (!expanded) setOpenCategory(null);
@@ -211,8 +244,10 @@ export function MobileMegaMenuSection({
                 </button>
 
                 {isOpen && (
+                  <div>
+                  {picker && <div className="my-2 ml-6">{picker}</div>}
                   <ul className="ml-3 mt-1 flex flex-col gap-0.5 border-l border-[#eef0f4] pl-3">
-                    {cat.items.map((item) => (
+                    {items.map((item) => (
                       <li key={item.label}>
                         <Link
                           href={item.href}
@@ -225,6 +260,7 @@ export function MobileMegaMenuSection({
                       </li>
                     ))}
                   </ul>
+                  </div>
                 )}
               </div>
             );

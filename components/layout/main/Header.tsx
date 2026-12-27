@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -18,6 +19,8 @@ import {
 import {
   CategoryThumb,
   MobileMegaMenuSection,
+  type MobileMenuCategory,
+  useGuideLinks,
 } from "@/components/layout/shared/MobileMegaMenuSection";
 import { talentNavigation } from "@/lib/hire-menu";
 import { TALENT_ACCENT, TALENT_PRIMARY } from "@/lib/talent-brand";
@@ -130,16 +133,7 @@ const simpleLinks = [
   { label: "Blog", href: "/blog" },
 ];
 
-type MenuCategory = {
-  label: string;
-  subtitle?: string;
-  avatar: string;
-  icon?: IconName;
-  tint?: string;
-  iconColor?: string;
-  image?: string;
-  items: { label: string; href: string; icon: IconName; image?: string }[];
-};
+type MenuCategory = MobileMenuCategory;
 
 const marketingCategories: MenuCategory[] = MARKETING_MENU_CATEGORIES;
 const technologyCategories: MenuCategory[] = TECHNOLOGY_MENU_CATEGORIES;
@@ -158,6 +152,7 @@ function CategoryMenu({
   headingSubtitle,
   detailHeading = "Service Details",
   headingIcon = "megaphone",
+  headingSymbol: HeadingSymbol,
   headingImage,
   platformStyle = false,
   hoverColor = "#5c4fe0",
@@ -173,6 +168,7 @@ function CategoryMenu({
   headingSubtitle?: string;
   detailHeading?: string;
   headingIcon?: IconName;
+  headingSymbol?: LucideIcon;
   headingImage?: string;
   platformStyle?: boolean;
   hoverColor?: string;
@@ -184,6 +180,7 @@ function CategoryMenu({
 }) {
   const [active, setActive] = useState(0);
   const category = categories[active];
+  const { picker, items } = useGuideLinks(category);
 
   if (platformStyle) {
     return (
@@ -198,7 +195,7 @@ function CategoryMenu({
             {heading && (
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5 text-[#9a9ea8]">
-                  {headingImage ? (
+                  {HeadingSymbol ? <HeadingSymbol size={18} color={hoverColor} aria-hidden="true" /> : headingImage ? (
                     <Image src={encodePublicSrc(headingImage)} alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px] object-contain" />
                   ) : (
                     <MenuGlyphBold name={headingIcon} color="#8b8fa3" size={18} />
@@ -229,7 +226,7 @@ function CategoryMenu({
                 <button
                   key={cat.label}
                   type="button"
-                  onPointerEnter={detailHeading !== "Service Details" ? event => {
+                  onPointerEnter={cat.tile ? event => {
                     if (event.pointerType === "mouse") setActive(i);
                   } : undefined}
                   onClick={() => setActive(i)}
@@ -264,13 +261,13 @@ function CategoryMenu({
           {/* Right — Service Details */}
           <div className="min-w-0 flex-1 pl-5 lg:pl-8" style={{ ["--menu-hover" as string]: hoverColor }}>
             <p className="mb-0 text-[13px] font-normal uppercase leading-[1.5] tracking-[0.06em] text-[#7c7b7b]">
-              {detailHeading}
+              {category.prompt ?? detailHeading}
             </p>
-            <p className="mb-5 mt-3 text-[13px] leading-snug text-[#676879] [overflow-wrap:anywhere]">
-              {category.label}
-            </p>
+            <div className="mb-5 mt-3 text-[13px] leading-snug text-[#676879]">
+              {picker || category.label}
+            </div>
             <ul className="grid grid-cols-1 content-start items-center gap-x-5 gap-y-2 xl:grid-cols-2">
-              {category.items.map((item) => (
+              {items.map((item) => (
                 <li key={item.label} className="min-w-0">
                   <Link
                     href={item.href}
@@ -455,7 +452,7 @@ export default function MainHeader() {
                   {item.label}
                 </Link>
               ))}
-              {talentNavigation.map(({label, heading, headingSubtitle, headingImage, menu}) => {
+              {talentNavigation.map(({label, heading, headingSubtitle, headingSymbol, menu}) => {
                 const expanded = openMenu === label;
                 const active = label === "Network" ? isActive("/network") : network && !isActive("/network");
                 return (
@@ -492,7 +489,7 @@ export default function MainHeader() {
                       <div id={label + "-panel"} onMouseEnter={cancelClose}
                         className="absolute top-full right-16 left-16 z-50 [@media(max-height:540px)]:max-h-[calc(100dvh-60px)] [@media(max-height:540px)]:overflow-y-auto">
                         <CategoryMenu {...menu} platformStyle onClose={closeAll}
-                          heading={heading} headingImage={headingImage} headingSubtitle={headingSubtitle}
+                          heading={heading} headingSymbol={headingSymbol} headingSubtitle={headingSubtitle}
                           detailHeading={label === "Hire" ? "Hiring options" : "Explore profiles"} />
                       </div>
                     )}
@@ -504,7 +501,7 @@ export default function MainHeader() {
             {/* Desktop CTA — Get Started */}
             <div className={`ml-auto hidden shrink-0 items-center xl:flex`}>
               <PrimaryCtaLink
-                color={network ? "#151515" : undefined} href={network ? "/contact?form=talent" : "/contact"}
+                color={network || pathname === "/" ? "#151515" : undefined} href={pathname === "/" ? "#contact" : network ? "/contact?form=talent" : "/contact"}
                 onClick={closeAll}
                 onMouseEnter={() => setOpenMenu(null)}
                 variant="nav"
@@ -657,7 +654,7 @@ export default function MainHeader() {
               />
             ))}
             <div className="mt-3 pt-3">
-              <PrimaryCtaLink color={network ? "#151515" : undefined} href={network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
+              <PrimaryCtaLink color={network || pathname === "/" ? "#151515" : undefined} href={pathname === "/" ? "#contact" : network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
                 Get Started
               </PrimaryCtaLink>
             </div>
