@@ -247,10 +247,25 @@
 .insights {background:#f6f5f2;padding:var(--space) 0}
 .row {justify-content:space-between;flex-wrap:wrap}
 .row h2 svg {width:1em;height:1em;fill:#ffbd89}
-.insights section {background:transparent;padding:42px 0 0}
-.insights section h2 {font-size:26px;letter-spacing:-.04em;margin-bottom:24px}
-.insights section h2 span {color:inherit}
-.insights article {background:white;overflow:hidden;border-radius:18px}
+.reading {margin-top:38px}
+.reading a {
+  display:grid;
+  grid-template-columns:minmax(120px,20%) 1fr auto;
+  align-items:center;
+  gap:24px;
+  border-top:1px solid #d9d7d1;
+  padding:26px 0;
+  transition:padding .25s;
+}
+.reading a:hover {padding-left:10px}
+.reading a span {font-size:13px;display:flex;align-items:center;gap:10px}
+.reading span:before {content:"";width:12px;height:12px;background:#976ae7;border-radius:50%}
+.reading a:nth-child(even) span:before {background:#fa8953}
+.reading a h3 {font-size:clamp(20px,1.75vw,28px);line-height:1.35;letter-spacing:-.035em;text-wrap:pretty}
+@media(max-width:640px){
+  .reading a {grid-template-columns:1fr auto;gap:12px}
+  .reading span {grid-column:1/-1}
+}
 .contact {padding:var(--space) 0}
 .contact section {scroll-margin-top:72px;padding-block:0}
 .contact section>div {width: min(1240px,92%);margin:auto}

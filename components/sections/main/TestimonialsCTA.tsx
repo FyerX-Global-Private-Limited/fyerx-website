@@ -8,7 +8,7 @@ import { DEFAULT_PHONE_COUNTRY, PhoneInput } from "@/components/ui/PhoneInput";
 import { validatePhone, validateWorkEmail } from "@/lib/form-validation";
 import { readFormString } from "@/lib/submit-lead";
 import { useSubmitLead } from "@/lib/use-submit-lead";
-import { TRUSTBAR_LOGOS } from "@/lib/trustbar-logos";
+import { CodeXml, UsersRound, CalendarClock } from "lucide-react";
 import { ContactFormAvatars } from "@/components/ui/ContactFormAvatars";
 import { RecaptchaLegalNote } from "@/components/RecaptchaLegalNote";
 import { trackEvent } from "@/lib/analytics";
@@ -118,40 +118,14 @@ export default function TestimonialsCTA() {
             </h2>
 
             <p className="section-subheading max-w-none lg:max-w-[400px]">
-              Tell us where work slows down or which specialist you need. Include your current systems, timeline and team location.
+              Tell us which systems you use, where your team is based and what needs to happen by your next release.
             </p>
 
-            <div className="mt-8 w-full max-w-none lg:max-w-[520px]">
-              <p className="text-sm font-medium text-[#676879]">
-                Organisations that have partnered with us
-              </p>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                {TRUSTBAR_LOGOS.map((logo) => (
-                  <div
-                    key={logo.name}
-                    className="flex h-14 items-center justify-center rounded-xl border border-[#E6E9EF] bg-white px-3 py-2 sm:h-16 sm:px-4"
-                  >
-                    {logo.badge ? (
-                      <span className="text-center text-xs font-semibold leading-tight text-[#323338] sm:text-sm">
-                        {logo.name}
-                      </span>
-                    ) : (
-                      <img
-                        src={logo.img}
-                        alt={logo.name}
-                        className="max-h-7 w-full object-contain sm:max-h-8"
-                        loading="lazy"
-                        style={
-                          logo.scale
-                            ? { transform: `scale(${logo.scale})`, transformOrigin: "center" }
-                            : undefined
-                        }
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <ul className="mt-8 grid gap-5 text-[15px] text-[#242424]">
+              <li className="flex items-center gap-3"><CodeXml className="size-10 rounded-xl bg-[#d9caff] p-2" /> Scope an AI project or integration</li>
+              <li className="flex items-center gap-3"><UsersRound className="size-10 rounded-xl bg-[#ffcaad] p-2" /> Find a specialist for your team</li>
+              <li className="flex items-center gap-3"><CalendarClock className="size-10 rounded-xl bg-[#bfeadf] p-2" /> Plan an offshore delivery team</li>
+            </ul>
           </div>
 
           <div className="relative mt-8 w-full sm:mt-10 lg:mt-0 lg:w-[462px] lg:shrink-0">
@@ -245,12 +219,9 @@ export default function TestimonialsCTA() {
                 <div className="relative">
                   <select name="priority" required defaultValue="" className={selectBase}>
                     <option value="" disabled>What is your priority?*</option>
-                    <option value="generate-demand">Generate demand</option>
-                    <option value="build-brand">Build a brand</option>
                     <option value="hire-talent">Hire talent</option>
                     <option value="modernise-technology">Modernise technology</option>
                     <option value="digital-product">Build a digital product</option>
-                    <option value="upskill-team">Upskill a team</option>
                     <option value="partnership">Explore a partnership</option>
                     <option value="other">Other</option>
                   </select>
