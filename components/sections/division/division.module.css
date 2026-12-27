@@ -85,11 +85,6 @@
 .calc label {display:block;margin-top:24px;font-weight:550}
 .calc b {float:right;font-variant-numeric:tabular-nums}
 .calc input {display:block;width:100%;margin-top:8px;accent-color:#121212;cursor:pointer}
-.result {background:#fff;border-radius:50% 50% 10px 10px;text-align:center;padding:24% 8% 13%;box-shadow:0 28px 90px #7d421514}
-.result output {display:block;font:530 clamp(60px,7.6vw,120px)/1.2 var(--font-inter-tight);letter-spacing:-.05em}
-.result p {font-size:18px}
-.result>div {height:18px;margin:36px 0 14px;background:#eee;border-radius:20px;overflow:hidden}
-.result i {display:block;height:100%;background:linear-gradient(90deg,#fc9626,#ff4884,#7b48dc);transition:width .3s}
 .flow h2+p {max-width:650px}
 .flow ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;counter-reset:count}
 .flow li {border-top:1px solid #15151a;padding:0 12% 0 0;counter-increment:count}
@@ -138,7 +133,7 @@
 .readiness label {display:flex;align-items:center;gap:16px;cursor:pointer;padding:16px 0;font-size:17px;border-bottom:1px solid #ddd}
 .readiness label input {flex:none;width:22px;height:22px;accent-color:#5741cc}
 .gauge {background:#121216;color:white;padding:8%;border-radius:16px}
-.gauge>div {margin:0 auto 35px;display:grid;place-items:center;width:185px;height:185px;border-radius:50%}
+.gauge>div:first-child {margin:0 auto 35px;display:grid;place-items:center;width:185px;height:185px;border-radius:50%}
 .gauge strong {display:grid;place-items:center;width:160px;height:160px;border-radius:50%;background:#121216;font-size:42px}
 .gauge p {font-size:19px;margin-top:12px}
 .directoryGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 5%;margin-top:58px}
@@ -167,7 +162,7 @@
 @keyframes signal {to {background-position:-200% 0}}
 @media(prefers-reduced-motion:no-preference) {
   @supports(animation-timeline:view()) {
-    .division :is(.editorial,.campaign,.search,.flow li,.priorities a,.directoryGrid>div,.gauge,.result) {
+    .division :is(.editorial,.campaign,.search,.flow li,.priorities a,.directoryGrid>div,.gauge) {
       animation:rise linear backwards;
       animation-timeline:view();
       animation-range:entry 0% entry 26%;
@@ -188,7 +183,7 @@
   .portraits,.techHero>img {width:min(100%,490px);margin:auto}
   .editorial>img {max-height:410px}
   .editorial .actions {justify-content:start}
-  .result {border-radius:24px;padding:10%}
+
   .tabs button {font-size:14px;padding:11px 14px}
   .flow ol,.trace {grid-template-columns:1fr}
   .flow li {border-top:none;border-left:1px solid;padding:0 0 35px 40px;margin-left:20px}
@@ -225,3 +220,22 @@
 @media(prefers-reduced-motion:reduce) {
   .division *,.division *:after {animation:none!important;transition:none!important}
 }
+
+.traceResult {display:grid;align-items:center;grid-template-columns:2fr 1fr 1fr;gap:22px}
+.traceResult>div {color:#16131f;border-radius:20px;background:linear-gradient(130deg,#dac9ff,#a49afe);padding:24px;align-self:stretch;animation:rise .6s .4s both}
+.traceResult>div:last-child {background:linear-gradient(130deg,#ffdcad,#ff98af);animation-delay:.6s}
+.traceResult strong {display:block;font:520 clamp(45px,5vw,80px)/1.1 var(--font-inter-tight)}
+.checkProgress {display:flex;gap:6px;margin-bottom:22px}
+.checkProgress i {height:9px;flex:1;border-radius:20px;background:#47444f;transition:background .4s,transform .45s}
+.checkProgress i[data-ready=true] {background:#91e7d5;transform:translateY(-4px)}
+.division .flow li:nth-child(1):before {background:#d5bbff;color:#151119}
+.division .flow li:nth-child(2):before {background:#ffad89;color:#151119}
+.division .flow li:nth-child(3):before {background:#80e0da;color:#151119}
+.division h1 em {background:linear-gradient(108deg,var(--ink),#be285a,#7641dc,var(--ink));background-size:260%;background-clip:text;color:transparent;animation:glide 9s ease-in-out infinite alternate}
+@keyframes glide {to {background-position:100% 50%}}
+@media(max-width:850px) {
+  .traceResult {grid-template-columns:1fr 1fr;gap:12px}
+  .traceResult p {grid-column:1/-1}
+  .traceResult>div {padding:16px}
+}
+@media(forced-colors:active) {.division h1 em {color:CanvasText}}

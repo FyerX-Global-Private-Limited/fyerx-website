@@ -35,7 +35,11 @@ export function Trace() {
               <strong>{current.steps[i]}</strong>
             </li>)}
         </ol>
-        <p className={s.explain}>{current.note}</p>
+        <div className={s.traceResult}>
+          <p className={s.explain}>{current.note}</p>
+          <div><strong>{index===1 ? 0 : 1}</strong> SAP orders created</div>
+          <div><strong>{index===1 ? 1 : 0}</strong> Manual corrections needed</div>
+        </div>
       </div>
       <a className={s.more} href="/technology/services/enterprise-platforms/enterprise-automation-integration">Enterprise integration <ArrowUpRight /></a>
     </div>
@@ -64,7 +68,8 @@ export function Readiness() {
     </div>
     <div className={s.gauge} aria-live="polite">
       <div style={{background: "conic-gradient(#8158fd " + count * 90 + "deg, #ffffff45 0deg)"}}><strong>{count} / 4</strong></div>
-      <small>Next step</small><p>{next ? next[1] : "Run a limited pilot with a small review group. Compare quality, time and cost with the existing process."}</p>
+      <div className={s.checkProgress}>{checks.map(([question],i)=><i key={question} data-ready={done[i]} />)}</div>
+      <small>{count === 4 ? "Checks complete" : (4-count) + " remaining"} · Next step</small><p>{next ? next[1] : "Run a limited pilot with a small review group. Compare quality, time and cost with the existing process."}</p>
       <a className={s.more} href="/technology/services/data-ai/ai-enablement">AI engineering <ArrowUpRight /></a>
     </div>
   </section>;

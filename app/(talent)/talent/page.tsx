@@ -1,3 +1,4 @@
+import { HiringTimeline, Fields } from "@/components/sections/division/Signals";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { PublicImage as Image } from "@/components/ui/PublicImage";
@@ -24,7 +25,7 @@ export default function TalentPage() {
       <div>
         <div className={s.eyebrow}>IT staffing and technology recruitment</div>
         <h1>Who will own your next <em>release?</em></h1>
-        <p>Hire enterprise consultants, software engineers and project teams in India. FyerX screens for the work each person has delivered, from SAP cutovers to cloud migrations.</p>
+        <p>Hire enterprise consultants, software engineers and project teams in India. FyerX screens for the work each person has delivered, from securing cloud accounts to testing AI assistants and moving finance teams to SAP.</p>
         <Actions primary="Share a role" secondary="Browse talent" href="/network" />
       </div>
       <div className={s.portraits} aria-hidden="true">
@@ -47,13 +48,14 @@ export default function TalentPage() {
         <Link className={s.more} href="/offshore-staffing/team-builder">Build your own team <ArrowRight /></Link>
       </div>
     </section>
+    <Fields page="talent" />
     <Interview />
     <section className={s.wrap + " " + s.editorial}>
-      <Image src="/updatedtalentimage/section9.webp" width={440} height={371} alt="Hiring pipeline from role scoping to interviews" unoptimized />
+      <HiringTimeline />
       <div>
         <div className={s.eyebrow}>Recruitment process outsourcing</div>
         <h2>Find the delay in your hiring process.</h2>
-        <p>A full pipeline can hide a slow decision. We track how long candidates spend at each stage and separate sourcing gaps from interview delays, compensation mismatches and offer withdrawals.</p>
+        <p>Select a milestone to see the elapsed time in this example. We track how long candidates spend at each stage and separate sourcing gaps from interview delays, compensation mismatches and offer withdrawals.</p>
         <Link className={s.more} href="/talent/services/rpo/end-to-end-rpo">Explore RPO <ArrowRight /></Link>
       </div>
     </section>

@@ -199,3 +199,27 @@
 @media(prefers-reduced-motion:reduce) {
   .home *, .home *:before {animation: none!important; transition: none!important}
 }
+
+.home .peek {display:block;position:absolute;bottom:7%;right:7%;width:clamp(246px,21vw,335px);padding:24px;border-radius:23px;background:#ffffffef;backdrop-filter:blur(15px);box-shadow:0 15px 55px #2710432b;font-size:14px;animation:arrive .85s both}
+.peek span,.peek strong {display:block}
+.peek strong {font-size:clamp(40px,3.7vw,64px);letter-spacing:-.06em;line-height:1.2;margin-top:12px}
+.peek em {font-style:normal;font-size:.52em;letter-spacing:-.03em;color:#625f68}
+.peek div {display:flex;gap:3px;margin:18px 0}
+.peek i {background:#6942ee;height:24px;flex:1;border-radius:6px;transform-origin:bottom;animation:bar .6s ease-out both}
+.peek i:nth-last-child(-n+3) {background:#ff8954}
+.peek b {display:flex;justify-content:space-between}
+@keyframes bar {from {transform:scaleY(.04)}}
+.home .lead h1 {animation:arrive .75s both}
+.home .services {grid-template-columns:1fr;gap:0}
+.home .services a {display:grid;grid-template-columns:auto 33% 1fr auto;gap:3%;align-items:center;transition:background .4s,padding .4s}
+.home .services a svg:first-child {margin:0}
+.home .services a svg:last-child {position:static}
+.home .services a p {margin:0}
+.home .services a:hover {padding-inline:2%;background:linear-gradient(100deg,#ece7ff,#ffede4)}
+@media(max-width:850px) {
+  .home .peek {order:-1;position:relative;inset:auto;margin:-42px auto 20px;width:88%;padding:18px}
+  .peek strong {margin-top:4px;font-size:34px}
+  .peek div {margin:12px 0}
+  .home .services a {grid-template-columns:auto 1fr auto;gap:18px 12px}
+  .home .services a p {grid-row:2;grid-column:1/-1}
+}

@@ -1,11 +1,12 @@
 "use client";
 
+import { ServiceMark } from "@/components/ui/ServiceMark";
+
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PrimaryCtaLink } from "@/components/ui/PrimaryCta";
-import { encodePublicSrc } from "@/lib/public-src";
 import {
   MenuCategoryThumb,
   MenuDetailIcon,
@@ -92,19 +93,7 @@ export function CategoryThumb({
       </span>
     );
   }
-  if (cat.image) {
-    return (
-      <Image
-        src={encodePublicSrc(cat.image)}
-        alt=""
-        width={size}
-        height={size}
-        unoptimized
-        className="shrink-0 self-center rounded-[10px] object-contain object-center"
-        style={{ width: size, height: size }}
-      />
-    );
-  }
+  if (cat.image) return <ServiceMark label={cat.label} size={size} />;
 
   if (cat.icon && cat.tint) {
     return (
@@ -254,7 +243,7 @@ export function MobileMegaMenuSection({
                           onClick={onClose}
                           className="flex items-center gap-2 py-2 text-[0.8125rem] leading-snug text-[#323338] transition-colors hover:text-[var(--menu-hover)]"
                         >
-                          <MenuDetailIcon name={item.icon} src={item.image} />
+                          {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
                           <span>{item.label}</span>
                         </Link>
                       </li>

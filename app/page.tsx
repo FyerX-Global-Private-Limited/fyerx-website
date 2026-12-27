@@ -1,3 +1,4 @@
+import { InvoiceFlow, Fields } from "@/components/sections/division/Signals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, BrainCircuit, Workflow, Database, Boxes, CloudCog, Route, Plus } from "lucide-react";
@@ -86,7 +87,7 @@ function Services() {
   return <section className={s.wrap + " " + s.block} id="services">
     <div className={s.label}>Technology services</div>
     <div className={s.split}>
-      <h2>Engineering across the enterprise</h2>
+      <h2>What we build</h2>
       <div>
         <p>A single customer order can pass through a storefront, a warehouse, a finance system and a support queue. FyerX designs the connections between them and builds the software each team uses.</p>
         <Link href="/technology">All technology services <ArrowRight /></Link>
@@ -128,7 +129,7 @@ function Consulting() {
         <Image src="/enterprise-strategy.webp" alt="Technology leaders discussing an architecture plan" width={1150} height={767} unoptimized />
         <div>
           <p>FyerX is based in Bengaluru. We help teams in India, the US, the UK and Europe hire engineers and consultants for enterprise programmes.</p>
-          <p>For an SAP cutover, we look for the modules a consultant owned, the reconciliation checks they ran and the decisions they made on launch day. For offshore roles we also agree on working hours and handovers.</p>
+          <p>We match people to the decisions they’ll own. For an AI rollout, that might mean testing model answers, maintaining data pipelines or controlling cloud access. For an SAP migration, it might mean reconciling every opening balance.</p>
           <Link className={s.cta} href="/network">Explore the talent network <ArrowRight /></Link>
         </div>
       </div>
@@ -177,10 +178,12 @@ export default async function Home() {
     <main className={s.home}>
       <Opening>
         <div className={s.logos}><StaffingLogos /></div>
+        <InvoiceFlow />
         <Services />
       </Opening>
       <Delivery />
       <Blueprints />
+      <Fields page="home" />
       <Consulting />
       <section className={s.tools}>
         <div className={s.wrap}>

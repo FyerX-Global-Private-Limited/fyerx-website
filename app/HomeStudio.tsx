@@ -9,8 +9,8 @@ import s from "./home.module.css";
 const features = [
   {
     label: "Enterprise AI",
-    title: <>From AI pilots<br />to production.</>,
-    copy: "FyerX builds AI applications, connects them to enterprise platforms and runs the cloud infrastructure behind them.",
+    title: <>Enterprise AI<br />that works.</>,
+    copy: "FyerX builds AI into the systems your teams use every day, from checking invoices to resolving support requests.",
     image: "hero", action: "Explore our services", href: "#services"
   },
   {
@@ -51,6 +51,13 @@ function Hero({ showLogistics }: { showLogistics: () => void }) {
           <a href={item.href} onClick={index === 1 ? showLogistics : undefined} className={s.cta}>{item.action}<ArrowRight /></a>
         </div>
       </div>
+      {index === 0 && <a className={s.peek} href="#invoice">
+        <span>Invoice routing example</span>
+        <strong>850 <em>/ 1,000</em></strong>
+        Matched automatically
+        <div aria-hidden="true">{Array.from({length:20},(_,i)=><i key={i} style={{animationDelay:i*0.045+"s"}} />)}</div>
+        <b>Try your numbers <ArrowRight /></b>
+      </a>}
     </div>
     <div className={s.wrap + " " + s.controls}>
       {features.map((feature, i) => <button key={feature.label} aria-pressed={i === index} onClick={() => select(i)}>

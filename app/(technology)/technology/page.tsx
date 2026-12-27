@@ -1,3 +1,4 @@
+import { Fields } from "@/components/sections/division/Signals";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { PublicImage as Image } from "@/components/ui/PublicImage";
@@ -58,6 +59,7 @@ export default function TechnologyPage() {
         </Link>)}</div>
       </div>
     </section>
+    <Fields page="technology" />
     <Readiness />
     <section id="approach" className={s.flow}>
       <div className={s.wrap}>

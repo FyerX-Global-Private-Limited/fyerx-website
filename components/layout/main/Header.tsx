@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceMark } from "@/components/ui/ServiceMark";
+
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -25,7 +27,6 @@ import {
 import { talentNavigation } from "@/lib/hire-menu";
 import { TALENT_ACCENT, TALENT_PRIMARY } from "@/lib/talent-brand";
 import { TECH_ACCENT, TECH_PRIMARY } from "@/lib/technology-brand";
-import { encodePublicSrc } from "@/lib/public-src";
 import { MARKETING_MENU_CATEGORIES, MARKETING_MENU_HEADING_ICON } from "@/lib/marketing-menu";
 import { TALENT_MENU_CATEGORIES, TALENT_MENU_HEADING_ICON } from "@/lib/talent-menu";
 import { TECHNOLOGY_MENU_CATEGORIES, TECHNOLOGY_MENU_HEADING_ICON } from "@/lib/technology-menu";
@@ -196,7 +197,7 @@ function CategoryMenu({
               <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5 text-[#9a9ea8]">
                   {HeadingSymbol ? <HeadingSymbol size={18} color={hoverColor} aria-hidden="true" /> : headingImage ? (
-                    <Image src={encodePublicSrc(headingImage)} alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px] object-contain" />
+                    <ServiceMark label={heading} size={22} />
                   ) : (
                     <MenuGlyphBold name={headingIcon} color="#8b8fa3" size={18} />
                   )}
@@ -275,7 +276,7 @@ function CategoryMenu({
                     className="flex min-w-0 items-center gap-3 py-1.5 text-[14px] font-normal leading-snug text-[#323338] transition-colors duration-100 hover:text-[var(--menu-hover)]"
                   >
                     <span className="shrink-0">
-                      <MenuDetailIcon name={item.icon} src={item.image} />
+                      {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
                     </span>
                     <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
                   </Link>
@@ -349,7 +350,7 @@ function CategoryMenu({
                   className="flex items-center gap-2 py-0.5 text-[14px] font-medium text-[#323338]
                              transition-colors duration-100 hover:text-[#5c4fe0]"
                 >
-                  <MenuDetailIcon name={item.icon} src={item.image} />
+                  {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
                   {item.label}
                 </Link>
               </li>

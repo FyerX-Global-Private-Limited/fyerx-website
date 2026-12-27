@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceMark } from "@/components/ui/ServiceMark";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,8 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { PrimaryCtaLink } from "@/components/ui/PrimaryCta";
 import { MenuDetailIcon } from "@/components/ui/MenuGlyph";
 import { TALENT_ACCENT, TALENT_LOGO, TALENT_PRIMARY } from "@/lib/talent-brand";
-import { TALENT_MENU_CATEGORIES, TALENT_MENU_HEADING_ICON } from "@/lib/talent-menu";
-import { encodePublicSrc } from "@/lib/public-src";
+import { TALENT_MENU_CATEGORIES } from "@/lib/talent-menu";
 import {
   CategoryThumb,
   menuLabelNowrapClass,
@@ -123,7 +124,7 @@ function TalentMenu({ onClose }: { onClose: () => void }) {
         <div className="w-[52%] min-w-[480px] shrink-0 pr-8" style={{ ["--menu-hover" as string]: TALENT_MENU_HOVER }}>
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 text-[#9a9ea8]">
-              <Image src={encodePublicSrc(TALENT_MENU_HEADING_ICON)} alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px] object-contain" />
+              <ServiceMark label="TALENT SOLUTIONS" size={22} />
               <span className="mb-0 text-[13px] font-normal uppercase leading-[1.5] tracking-[0.06em] text-[#7c7b7b]">
                 Talent Solutions
               </span>
@@ -192,7 +193,7 @@ function TalentMenu({ onClose }: { onClose: () => void }) {
                   className="flex items-center gap-3 py-1.5 text-[14px] font-normal leading-[1.35] text-[#323338] transition-colors duration-100 hover:text-[var(--menu-hover)]"
                 >
                   <span className="shrink-0 text-[#8b8fa3]">
-                    <MenuDetailIcon name={item.icon} src={item.image} />
+                    {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
                   </span>
                   <span className={menuLabelNowrapClass(item.label)}>{item.label}</span>
                 </Link>

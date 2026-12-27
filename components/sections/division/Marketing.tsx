@@ -1,5 +1,6 @@
 "use client";
 
+import { Demand } from "./Signals";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PublicImage as Image } from "@/components/ui/PublicImage";
@@ -45,12 +46,7 @@ export function Pipeline() {
         <label>Visitors who enquire <b>{rate}%</b><input type="range" min="1" max="20" value={rate} onChange={e => setRate(+e.target.value)} /></label>
         <label>Enquiries that qualify <b>{fit}%</b><input type="range" min="0" max="100" step="5" value={fit} onChange={e => setFit(+e.target.value)} /></label>
       </div>
-      <div className={s.result} aria-live="polite">
-        <small>Estimated qualified leads</small><output>{Math.round(qualified).toLocaleString("en-IN")}</output>
-        <p>from {leads.toLocaleString("en-IN")} enquiries per month</p>
-        <div aria-hidden="true"><i style={{width: fit + "%"}} /></div>
-        <span>{fit}% of enquiries meet your criteria</span>
-      </div>
+      <Demand visits={visits} leads={leads} qualified={qualified} fit={fit} />
     </div>
   </section>;
 }
