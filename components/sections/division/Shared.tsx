@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { headers } from "next/headers";
-import { ArrowUpRight, ArrowRight, Plus } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Plus, MessagesSquare, Route, CalendarCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { metadataForPath } from "@/lib/seo";
 import { serviceDirectory, type ServiceDivision } from "@/lib/service-directory";
@@ -70,6 +70,12 @@ export function Closing({ division, questions, heading, brief, children }: EndPr
           <div className={s.eyebrow}>Contact FyerX {division}</div>
           <h2>{brief}</h2>
           {children}
+          <div className={s.next}>
+            <b>After your enquiry</b>
+            <div><MessagesSquare />{division==="talent"?"Review the role and start date":division==="technology"?"Map the systems involved":"Review the audience and offer"}</div>
+            <div><Route />{division==="talent"?"Confirm sourcing and screening criteria":division==="technology"?"Identify dependencies and delivery risks":"Agree on channels and success measures"}</div>
+            <div><CalendarCheck />Agree on a first working session</div>
+          </div>
         </div>
         <div className={s.form}>
           <ContactEnquiryForm formKey={division} title={"Talk to FyerX " + division[0].toUpperCase() + division.slice(1)}

@@ -10,7 +10,6 @@ import { readFormString } from "@/lib/submit-lead";
 import { useSubmitLead } from "@/lib/use-submit-lead";
 import { CodeXml, UsersRound, CalendarClock } from "lucide-react";
 import { ContactFormAvatars } from "@/components/ui/ContactFormAvatars";
-import { RecaptchaLegalNote } from "@/components/RecaptchaLegalNote";
 import { trackEvent } from "@/lib/analytics";
 
 const inputBase =
@@ -110,15 +109,15 @@ export default function TestimonialsCTA() {
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
       <div className="section-shell section-shell--wide max-sm:max-w-none max-sm:px-3">
-        <div className="section-inset rounded-2xl border border-[#E6E9EF] bg-[#f6f5f3] sm:rounded-[24px]">
-        <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 sm:gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-[var(--section-content-gap)]">
+        <div className="enquiry-surface section-inset rounded-2xl border border-[#E6E9EF] bg-[#f6f5f3] sm:rounded-[24px]">
+        <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--section-content-gap)]">
           <div className="flex min-w-0 flex-1 flex-col">
             <h2 className="section-heading max-w-none lg:max-w-[470px]">
-              What would you like to build?
+              Let’s talk about <em>your project.</em>
             </h2>
 
             <p className="section-subheading max-w-none lg:max-w-[400px]">
-              Tell us which systems you use, where your team is based and what needs to happen by your next release.
+              Share your goals and timeline. We’ll connect you with the right engineering or staffing lead.
             </p>
 
             <ul className="mt-8 grid gap-5 text-[15px] text-[#242424]">
@@ -126,14 +125,17 @@ export default function TestimonialsCTA() {
               <li className="flex items-center gap-3"><UsersRound className="size-10 rounded-xl bg-[#ffcaad] p-2" /> Find a specialist for your team</li>
               <li className="flex items-center gap-3"><CalendarClock className="size-10 rounded-xl bg-[#bfeadf] p-2" /> Plan an offshore delivery team</li>
             </ul>
+            <div className="mt-8 border-t border-current/20 pt-5 text-sm leading-relaxed">
+              <b>After your enquiry</b><br />We’ll connect you with a delivery lead or recruiter to review your requirements and agree on next steps.
+            </div>
           </div>
 
           <div className="relative mt-8 w-full sm:mt-10 lg:mt-0 lg:w-[462px] lg:shrink-0">
             <ContactFormAvatars />
 
-            <div className="w-full rounded-[16px] bg-white px-4 py-6 shadow-[0px_6px_20px_rgba(29,37,45,0.05)] sm:px-9 sm:py-7">
+            <div className="enquiry-panel w-full rounded-[16px] bg-white px-4 py-6 shadow-[0px_6px_20px_rgba(29,37,45,0.05)] sm:px-9 sm:py-7">
               <h3 className="text-center text-[16px] font-semibold text-[#181b34]">
-                Contact our team
+                Start a conversation
               </h3>
 
               <form
@@ -249,12 +251,11 @@ export default function TestimonialsCTA() {
                   {submitting ? "Submitting..." : <>Send Enquiry &rarr;</>}
                 </PrimaryCtaButton>
 
-                <p className="mx-auto mt-1.5 max-w-[300px] text-center text-[10.5px] leading-[1.6] text-[#333333]">
+                <p className="enquiry-consent">
                   By submitting this form, you accept FyerX&rsquo;s{" "}
                   <a href="/privacy-policy" className="underline">Privacy Policy</a>{" "}
                   and consent to be contacted regarding your enquiry.
                 </p>
-                <RecaptchaLegalNote />
               </form>
             </div>
           </div>

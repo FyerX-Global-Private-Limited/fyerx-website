@@ -13,7 +13,7 @@ import { insightTopics } from "@/data/blog-topics";
 import TestimonialsCTA from "@/components/sections/main/TestimonialsCTA";
 import { StaffingLogos } from "./(main)/network/Showcase";
 import { metadataForPath } from "@/lib/seo";
-import { Opening, Delivery, BlueprintLibrary } from "./HomeStudio";
+import { Opening, Delivery, BlueprintLibrary, StartingPoint, Systems, Handover } from "./HomeStudio";
 import Image from "next/image";
 import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
 import s from "./home.module.css";
@@ -178,13 +178,16 @@ export default async function Home() {
     <main className={s.home}>
       <Opening>
         <div className={s.logos}><StaffingLogos /></div>
+        <StartingPoint />
         <InvoiceFlow />
         <Services />
       </Opening>
+      <Systems />
       <Delivery />
       <Blueprints />
       <Fields page="home" />
       <Consulting />
+      <Handover />
       <section className={s.tools}>
         <div className={s.wrap}>
           <h2>Plan an offshore team</h2>

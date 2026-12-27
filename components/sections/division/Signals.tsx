@@ -111,11 +111,33 @@ const themes = [
   }
 ];
 
+function PriorityVisual({ active }: { active: number }) {
+  const { icon: Icon, label, color } = themes[active];
+  return <div key={label} className={s.forecast} aria-live="polite">
+    <div className={s.top}><Icon />{label}<span>Example</span></div>
+    {active === 0 ? <>
+      <b>Can we accept a return after 30 days?</b>
+      <div className={s.reply}>The standard window has closed. Check the order for an extended return period.</div>
+      <div className={s.source}><Files /> Returns policy · Section 3</div>
+    </> : active === 1 ? <>
+      <b>Orders and returns</b>
+      <div className={s.columns} aria-hidden="true">{[42,65,51,78,66,83,92].map((height,i) =>
+        <i key={i} style={{height:height+"%",animationDelay:i*.06+"s",background:color}} />)}</div>
+      <div className={s.source}>Orders 1,200 − returns 48</div>
+      <strong>1,152 net orders</strong>
+    </> : <>
+      <b>Role change · Finance to Sales</b>
+      {["Finance access removed","Sales access granted","Audit log updated"].map(item =>
+        <div key={item} className={s.source}><Check color="#00746e" />{item}</div>)}
+    </>}
+  </div>;
+}
+
 export function Fields({page}:{page:"home"|"technology"|"talent"}) {
   const [active,choose] = useState(0);
   const theme = themes[active];
   const [title,copy] = theme[page];
-  return <section className={s.fields} data-page={page}>
+  return <section id="priorities-in-focus" className={s.fields} data-page={page}>
     <div className={s.inner}>
       <div className={s.kicker}>{page === "talent" ? "Technical screening" : page === "home" ? "Technology priorities" : "Engineering decisions"}</div>
       <h2>{{home:"Where to invest next",talent:"What to ask your next specialist",technology:"Three tests for real-world systems"}[page]}</h2>
@@ -127,15 +149,7 @@ export function Fields({page}:{page:"home"|"technology"|"talent"}) {
         <div key={active} aria-live="polite"><h3>{title}</h3><p>{copy}</p>
           <a href={page==="talent"?"/network":page==="technology"?"#priorities":"/technology"}>{page==="talent"?"Explore talent":page==="technology"?"Explore services":"See technology services"} <ArrowUpRight /></a>
         </div>
-        {page==="home" ? <div className={s.forecast}>
-          <b>Projected US employment growth</b>
-          <span>2024–2034</span>
-          <div>Data scientists <b>+33.5%</b></div>
-          <div className={s.track}><i style={{width:"83.75%"}} /></div>
-          <div>Information security analysts <b>+28.5%</b></div>
-          <div className={s.track}><i style={{width:"71.25%"}} /></div>
-          <a href="https://www.bls.gov/ted/2026/artificial-intelligence-information-technology-and-employment-2024-34.htm">US Bureau of Labor Statistics <ArrowUpRight /></a>
-        </div> : <div className={s.orbit} aria-hidden="true"><theme.icon /></div>}
+        {page==="home" ? <PriorityVisual active={active} /> : <div key={theme.label} className={s.orbit} aria-hidden="true"><theme.icon /></div>}
       </div>
     </div>
   </section>;

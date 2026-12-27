@@ -130,7 +130,7 @@ export const offerings: Offering[] = [
     "role": "servicenow-developers",
     "description": "Take ITSM requests from a shared queue to a working service catalogue. Scope flows, integrations and access rules before you interview an offshore ServiceNow developer.",
     "scenario": "A request crosses HR and IT",
-    "action": "Ask the platform owner to mark which steps require approval in the client’s time zone. Give the India team a test instance and a sample request that fails halfway through.",
+    "action": "Ask the platform owner to mark which steps require approval in the client’s time zone. Give the India team a test instance and a test request that fails halfway through.",
     "question": "What belongs in the handover?",
     "answer": "Include the update set, flow dependencies, access rules and a runbook for failed requests. Ask the receiving administrator to replay a failure in the test instance.",
     "image": 8
@@ -197,7 +197,7 @@ export const offerings: Offering[] = [
     "scenario": "A billing service moves between environments",
     "action": "Identify the last safe rollback point. Pair a local billing owner with an architect in India who can prepare rehearsals, dependency maps and recovery checks.",
     "question": "Can architecture work start without production access?",
-    "answer": "An inventory, architecture diagram and sample deployment plan can support discovery. Agree on the minimum access for each later milestone with your security owner.",
+    "answer": "An inventory, architecture diagram and draft deployment plan can support discovery. Agree on the minimum access for each later milestone with your security owner.",
     "image": 13
   },
   {
@@ -416,7 +416,7 @@ export const offerings: Offering[] = [
     "accent": "teams in India",
     "description": "Hire data scientists in India to test pricing, forecast demand or spot churn. Start with the decision that will change when the model goes live.",
     "scenario": "A retention team can call 500 accounts each week",
-    "action": "Define a comparison group and decide what a saved account is worth. Reserve a sample of eligible accounts to measure whether calling actually changes behaviour.",
+    "action": "Define a comparison group and decide what a saved account is worth. Reserve a selection of eligible accounts to measure whether calling actually changes behaviour.",
     "question": "How will the team report impact?",
     "answer": "Ask for the additional customers retained per 500 calls, the cost per save and the uncertainty around both figures.",
     "image": 52
@@ -520,7 +520,7 @@ export const offerings: Offering[] = [
     "accent": "for US teams",
     "description": "A New Jersey service desk starts its day with unresolved tickets from three queues. Have an India-based developer trace assignment rules and test the fallback queue before Eastern support opens.",
     "scenario": "A US service desk needs overnight incident routing",
-    "action": "Export a sample of misrouted tickets and ask which rule ran first, what it changed and how to replay the case safely.",
+    "action": "Export a selection of misrouted tickets and ask which rule ran first, what it changed and how to replay the case safely.",
     "question": "Who approves production changes?",
     "answer": "Keep change approval with the US platform owner. Rehearse the update in a test instance and attach the rollback steps to the change record.",
     "image": 60,
@@ -702,7 +702,7 @@ export const offerings: Offering[] = [
     "accent": "for US teams",
     "description": "Build an offshore NLP team to classify multilingual US customer messages. Define when a message must reach a bilingual specialist.",
     "scenario": "A US support desk needs English and Spanish routing",
-    "action": "Sample short, mixed-language and ambiguous tickets. Compare errors for urgent requests separately from routine enquiries.",
+    "action": "Review short, mixed-language and ambiguous tickets. Compare errors for urgent requests separately from routine enquiries.",
     "question": "Who should review the labels?",
     "answer": "Pair a language reviewer with the queue owner. Resolve disagreements in a shared guide and keep a separate set for evaluation.",
     "image": 73,

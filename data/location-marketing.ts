@@ -9,10 +9,10 @@ export const marketingLocations: LocationService[] = [
       bangalore: {
         intro: "FyerX helps Bangalore businesses turn search and paid media into qualified enquiries. We bring SEO, performance marketing, content and landing pages together so you can see which campaigns generate leads.",
         heading: "Choose the lead you actually want",
-        detail: "A Bengaluru software firm selling annual contracts needs demos with the right accounts. A local service business needs calls from people it can actually serve. We plan the campaigns separately, give each its own landing page, and set up measurement around the next step that sales or operations can confirm.",
+        detail: "A Bengaluru software firm selling annual contracts needs product walkthroughs with the right accounts. A local service business needs calls from people it can actually serve. We plan the campaigns separately, give each its own landing page, and set up measurement around the next step that sales or operations can confirm.",
         brief: "Bring your current website, target customers, service area and two examples of good enquiries. We can use these to decide whether to start with search visibility, paid acquisition or fixes to the site.",
         question: "Can you run local SEO and B2B campaigns together?",
-        answer: "Yes, when the offers and audiences are distinct. We can give each a separate landing page, budget and reporting goal so booked appointments and B2B demos stay easy to evaluate."
+        answer: "Yes, when the offers and audiences are distinct. We can give each a separate landing page, budget and reporting goal so booked appointments and B2B product walkthroughs stay easy to evaluate."
       },
       chennai: {
         intro: "For Chennai businesses with both consumer and trade enquiries, FyerX can give each buyer a clearer route from search or an ad to a call, consultation or quote.",
@@ -37,9 +37,9 @@ export const marketingLocations: LocationService[] = [
     offer: "Paid media with measurable outcomes", related: "digital-marketing-agency", proof: "adro",
     markets: {
       bangalore: {
-        intro: "FyerX plans and manages paid search and paid social for Bangalore teams that need to see what ad spend contributes to trials, demos or revenue.",
+        intro: "FyerX plans and manages paid search and paid social for Bangalore teams that need to see what ad spend contributes to trials, product walkthroughs or revenue.",
         heading: "Trace ad spend to pipeline",
-        detail: "If your company has separate trial and enterprise demo journeys, we can set up different conversion goals and budgets. We review CRM feedback alongside campaign data before increasing spend on a channel with cheap leads but few sales conversations.",
+        detail: "If your company has separate trial and enterprise product walkthrough journeys, we can set up different conversion goals and budgets. We review CRM feedback alongside campaign data before increasing spend on a channel with cheap leads but few sales conversations.",
         brief: "Share recent spend, campaign access, conversion definitions and how your team currently records opportunities. Include any product lines or markets that need separate reporting.",
         question: "Can you audit an existing Google Ads or Meta account?",
         answer: "Yes. We can review search terms, audience overlap, landing pages and conversion tracking, then prioritise fixes before recommending any budget change."
@@ -184,28 +184,28 @@ export const marketingLocations: LocationService[] = [
   },
   {
     slug: "saas-marketing-agency", name: "SaaS Marketing Agency",
-    offer: "Improve trials, demos and product adoption", related: "b2b-marketing-agency",
+    offer: "Improve trials, product walkthroughs and product adoption", related: "b2b-marketing-agency",
     markets: {
       bangalore: {
         intro: "FyerX works with Bangalore SaaS teams on website messaging, demand programmes and conversion paths for products with multiple ways to buy.",
         heading: "Separate self-serve from enterprise evaluation",
         detail: "A self-serve product page can answer setup and pricing questions while an enterprise page can explain integration, deployment and buying requirements. We can map acquisition and activation events separately so sales-assist and product-led efforts are evaluated fairly.",
         brief: "Bring your pricing, current acquisition mix, activation event and the point where a buyer typically needs someone from sales.",
-        question: "Can you work with both trial and demo goals?",
+        question: "Can you work with both trial and product walkthrough goals?",
         answer: "Yes. We agree what success looks like for each route, then set up messaging and campaign measurement around their distinct buying journeys."
       },
       chennai: {
         intro: "FyerX helps Chennai software teams explain the value of a specialised SaaS product to operators, decision-makers and channel partners.",
         heading: "Show the product in the buyer’s workflow",
-        detail: "For a vertical SaaS platform, a use-case page can show how operators start a task, where approvals happen and what the buyer can measure after adoption. We can turn that flow into demos, onboarding messages and material for partner-led sales.",
+        detail: "For a vertical SaaS platform, a use-case page can show how operators start a task, where approvals happen and what the buyer can measure after adoption. We can turn that flow into product walkthroughs, onboarding messages and material for partner-led sales.",
         brief: "Bring the workflow that users adopt first, common objections and any approved customer evidence about the process after implementation.",
         question: "Can you support a SaaS business selling through implementation partners?",
-        answer: "Yes. We can prepare partner-facing material and joint campaign assets, and help define how partner-sourced demos should be identified in reporting."
+        answer: "Yes. We can prepare partner-facing material and joint campaign assets, and help define how partner-sourced product walkthroughs should be identified in reporting."
       },
       coimbatore: {
         intro: "FyerX helps Coimbatore software teams turn a specialised product into a clear proposition for regional customers and buyers in new markets.",
         heading: "Explain the move from spreadsheets or legacy tools",
-        detail: "For operations software, buyers may worry about importing data, training staff and handling go-live. We can use those questions to structure use-case pages, demo content and nurture messages for prospects who need reassurance before signing up.",
+        detail: "For operations software, buyers may worry about importing data, training staff and handling go-live. We can use those questions to structure use-case pages, product walkthrough content and nurture messages for prospects who need reassurance before signing up.",
         brief: "Bring the setup steps, target customer profile and examples of what users typically replace when they adopt your product.",
         question: "Can you help a product with a small customer base?",
         answer: "Yes. A focused launch can start with a narrowly defined buyer and use case, testing the message and early conversion before expanding spend."
@@ -219,7 +219,7 @@ export const marketingLocations: LocationService[] = [
       bangalore: {
         intro: "FyerX helps Bangalore teams connect marketing campaigns to their customer records so good enquiries reach the right owner with enough context for follow-up.",
         heading: "Set rules for trial and enterprise follow-up",
-        detail: "An enterprise demo may require account assignment and timely sales outreach. A trial user may benefit from event-based onboarding. We map the two workflows, agree exception handling and test each route with sample records before switching automation on.",
+        detail: "An enterprise product walkthrough may require account assignment and timely sales outreach. A trial user may benefit from event-based onboarding. We map the two workflows, agree exception handling and test each route with test records before switching automation on.",
         brief: "Bring your CRM stages, form sources, assignment rules and examples of duplicated or lost leads.",
         question: "Can you improve automation without changing our CRM?",
         answer: "Often, yes. We review native CRM capabilities and available integrations first, then identify where changes to fields, routing or follow-up rules can help."

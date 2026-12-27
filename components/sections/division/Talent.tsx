@@ -54,3 +54,34 @@ export function Interview() {
     </div>
   </section>;
 }
+
+const evidence = [
+  ["Ownership","Which part did you personally ship?","A named change, the decision the candidate made and who approved it."],
+  ["Troubleshooting","What failed the first time?","A specific symptom, how they isolated the cause and what stopped a repeat."],
+  ["Handover","Who could run it without you?","A release checklist, an escalation route and an example of another engineer using both."]
+];
+
+export function Scorecard() {
+  const [selected,set] = useState(0);
+  const [,question,answer] = evidence[selected];
+  return <section className={s.evidence}><div className={s.wrap}>
+    <div><div className={s.eyebrow}>Shortlist review</div><h2>Compare the work behind each title</h2>
+      <p>Use the same questions for each candidate. Have interviewers record their evidence independently before discussing a recommendation.</p>
+      <div className={s.tabs}>{evidence.map(([name],i)=><button key={name} aria-pressed={selected===i} onClick={()=>set(i)}>{name}</button>)}</div>
+    </div>
+    <article key={selected}><small>Ask the candidate</small><h3>{question}</h3><small>Listen for</small><p>{answer}</p></article>
+  </div></section>;
+}
+
+export function OfferCheck() {
+  const tasks = ["The candidate has confirmed interest and notice period.","The manager has approved the rate or salary range.","Location, working hours and start date match.","Both sides know who owns the next decision."];
+  const [done,set] = useState(tasks.map(()=>false));
+  return <section className={s.wrap+" "+s.editorial}>
+    <div><div className={s.eyebrow}>Offer preparation</div><h2>What could delay the start?</h2>
+      <div className={s.progress} aria-live="polite">{done.filter(Boolean).length} of 4 confirmed
+        <div>{done.map((value,i)=><i key={i} data-done={value}/>)}</div>
+      </div>
+    </div>
+    <div className={s.tasks}>{tasks.map((text,i)=><label key={text}><input type="checkbox" checked={done[i]} onChange={()=>set(done.map((value,j)=>j===i?!value:value))}/>{text}</label>)}</div>
+  </section>;
+}

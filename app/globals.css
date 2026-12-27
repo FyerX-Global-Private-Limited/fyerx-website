@@ -425,7 +425,7 @@ button:disabled,
   color: transparent;
 }
 
-/* Hide the default reCAPTCHA badge; disclosure is shown next to each form. */
+/* Forms with an inline disclosure use the compact presentation. */
 .grecaptcha-badge {
   visibility: hidden !important;
 }
@@ -452,4 +452,39 @@ button:disabled,
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
+}
+
+body:has(.enquiry-consent) .grecaptcha-badge { visibility:visible!important }
+main form .enquiry-consent {margin:0 auto;max-width:36ch;text-align:center;font-size:11px;line-height:1.45;letter-spacing:0;color:#595866;font-weight:400}
+main form .enquiry-consent a {font-size:inherit;font-weight:600}
+main .enquiry-surface {
+  padding:clamp(40px,6vw,96px) clamp(15px,5vw,84px);
+  background:radial-gradient(ellipse at 7% 105%,#ffbc96,transparent 42%),radial-gradient(ellipse at 93% 10%,#acede7,transparent 46%),linear-gradient(125deg,#f3efff,#d6c5ff);
+  border:0;border-radius:clamp(22px,3vw,44px)
+}
+main .enquiry-surface h2 {font-size:clamp(36px,4.4vw,72px);line-height:1.04;margin-bottom:24px}
+main .enquiry-surface em {display:block;font-family:Georgia,serif;font-weight:400;color:#57299c}
+main .enquiry-surface li svg {flex:none;box-shadow:0 3px 12px #38245e12}
+main :is(.enquiry-panel, #contact div:has(>form .enquiry-consent)) {
+  border-radius:24px;box-shadow:0 26px 70px #3020551a,0 4px 14px #2115310a;
+  background:linear-gradient(white,white) padding-box,linear-gradient(120deg,#fff,#ad8dff,#fff,#ff9f72) border-box;border:2px solid transparent
+}
+main #contact form:has(.enquiry-consent) :is(input:not([type=tel]),select,textarea) {min-width:0;border-radius:10px;background-color:#faf9fc;transition:box-shadow .25s,background-color .25s}
+main #contact form:has(.enquiry-consent) :is(input,select,textarea):focus {background-color:white;box-shadow:0 0 0 3px #8f6aed26}
+main #contact form:has(.enquiry-consent) button[type=submit] {width:100%;min-height:46px;border-radius:12px;justify-content:center;transition:transform .3s,box-shadow .3s}
+main #contact form:has(.enquiry-consent) button[type=submit]:hover {transform:translateY(-2px);box-shadow:0 7px 18px #30205533}
+main #contact form p[role=alert] {font-size:13px;line-height:1.4;margin:6px 0}
+@media(max-width:640px) {main #contact form:has(.enquiry-consent) :is(input,select,textarea) {font-size:16px}}
+
+.service-mark {
+  position:relative;display:inline-grid;place-items:center;flex:none;align-self:center;
+  border-radius:29%;isolation:isolate;
+}
+.service-emblem > span {position:absolute;inset:5% 7% 3% 1%;z-index:-2}
+.service-emblem > i {position:absolute;top:-2%;right:-2%;width:34%;height:34%;border-radius:50%;z-index:-1}
+@keyframes service-lift {50% {transform:translateY(-1.6px) rotate(-4deg)}}
+@keyframes service-shift {50% {transform:translate(-22%,22%) scale(.76)}}
+@media (prefers-reduced-motion:no-preference) {
+  .service-mark svg {animation:service-lift 3.8s ease-in-out infinite;animation-delay:inherit}
+  .service-emblem > i {animation:service-shift 3.8s ease-in-out infinite;animation-delay:inherit}
 }

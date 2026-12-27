@@ -55,10 +55,16 @@
 .feature {display:grid;grid-template-columns:1fr 40%;align-items:center;gap:8%;padding:6%;border-radius:32px;transition:background .55s;overflow:hidden}
 .feature>div:first-child {animation:rise .6s both}
 .fields .feature h3 {font-size:clamp(31px,3.45vw,55px);line-height:1.08}
-.forecast {padding:9%;transform:rotate(2deg);--tone:#6856ec}
-.forecast span {display:block;color:#646068;margin-bottom:24px}
-.forecast .track {margin-bottom:18px}
-.forecast a {font-size:14px}
+.forecast {padding:8%;min-width:0;transform:rotate(2deg);--tone:#564080;animation:rise .5s both}
+.forecast>b {display:block;margin:20px 0 12px;line-height:1.4}
+.reply {background:#f0ebff;border-radius:16px 16px 16px 2px;padding:14px;animation:rise .55s .15s both}
+.source {display:flex;align-items:center;gap:9px;font-size:14px;margin-block:16px;animation:rise .55s .25s both}
+.source svg {flex:none}
+.source+.source {animation-delay:.4s}
+.source+.source+.source {animation-delay:.55s}
+.columns {display:flex;gap:5%;height:95px;align-items:end}
+.columns i {flex:1;transform-origin:bottom;border-radius:6px 6px 0 0;animation:scaleBar .6s both}
+@keyframes scaleBar {from {transform:scaleY(.05)}}
 .orbit {width:58%;aspect-ratio:1;position:relative;display:grid;place-items:center;margin:auto;background:#fff;border-radius:50%;box-shadow:0 14px 50px #18042224}
 .orbit svg {width:48%;height:auto;stroke-width:1.35}
 .orbit:before,.orbit:after {content:"";position:absolute;inset:-19%;border-radius:50%;border:1px solid #15151570;border-top:8px solid #151515;animation:spin 12s linear infinite}
@@ -75,7 +81,7 @@
 @media(max-width:1100px) {
   .talent,.demand {padding-right:0;padding-bottom:156px}
   .talent .float,.demand .float {bottom:6px}
-  .forecast div b {float:none;display:block}
+
 }
 @media(max-width:850px) {
   .layout,.feature {grid-template-columns:minmax(0,1fr);gap:36px}

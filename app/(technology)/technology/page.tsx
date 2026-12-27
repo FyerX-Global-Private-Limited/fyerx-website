@@ -6,7 +6,7 @@ import { Actions, Closing, Directory, divisionMetadata } from "@/components/sect
 import s from "@/components/sections/division/division.module.css";
 import { TECH_FAQS, TECH_PRIORITY_CARDS } from "@/data/technology-home";
 import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
-import { Trace, Readiness } from "@/components/sections/division/Technology";
+import { Trace, Readiness, Architecture, Evaluation, UnitCost } from "@/components/sections/division/Technology";
 
 export const generateMetadata = () => divisionMetadata("technology");
 
@@ -59,7 +59,9 @@ export default function TechnologyPage() {
         </Link>)}</div>
       </div>
     </section>
+    <Architecture />
     <Fields page="technology" />
+    <Evaluation />
     <Readiness />
     <section id="approach" className={s.flow}>
       <div className={s.wrap}>
@@ -76,13 +78,26 @@ export default function TechnologyPage() {
       <div>
         <div className={s.eyebrow}>Delivery blueprints</div>
         <h2>What goes into a statement of work?</h2>
-        <p>Use these sample programmes to compare scope, responsibilities and expected outputs with your own brief.</p>
+        <p>Use these project blueprints to compare scope, responsibilities and expected outputs with your own brief.</p>
         {TECHNOLOGY_CASE_STUDIES.map(item => <Link className={s.file} key={item.slug} href={"/technology/case-studies/" + item.slug}>
           {item.title}<ArrowUpRight />
         </Link>)}
         <Link className={s.more} href="/technology/case-studies">All blueprints <ArrowRight /></Link>
       </div>
     </section>
+    <section className={s.recovery}>
+      <Image src="/studio-6.webp" width={1152} height={768} unoptimized alt="Cloud infrastructure in a data centre" />
+      <div className={s.wrap}><div className={s.eyebrow}>Incident recovery</div><h2>Can the team restore service without losing an order?</h2>
+        <p>During a recovery drill, pause new writes, restore the last verified backup and replay missing transactions. Check order totals with finance before reopening checkout.</p>
+        <Link className={s.more} href="/technology/services/cloud-devops/platform-engineering">Platform engineering <ArrowRight /></Link>
+      </div>
+    </section>
+    <UnitCost />
+    <section className={s.calendar}><div className={s.wrap}>
+      <div className={s.eyebrow}>Operational handover</div><h2>What your team takes over</h2>
+      <ol>{[["Architecture","A system map","Trace data flows, dependencies and permissions back to a named owner."],["Operations","A recovery guide","Give the on-call team the exact checks, escalation contacts and rollback steps for a failed release."],["Engineering","A release rehearsal","Have the receiving team deploy a change and restore the previous version while the delivery team observes."]].map(([group,title,body])=>
+        <li key={group}><b>{group}</b><h3>{title}</h3><p>{body}</p></li>)}</ol>
+    </div></section>
     <Directory title="Technology services" division="technology" />
     <Closing division="technology" questions={TECH_FAQS} heading="Planning an engagement" brief="Which system needs to change?">
       <p>Share the workflow, the platforms involved and any release constraints. We’ll identify the technical decisions that need attention first.</p>

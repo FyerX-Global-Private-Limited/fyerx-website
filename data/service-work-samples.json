@@ -13,7 +13,7 @@
   },
   "salesforce": {
     "title": "Pipeline reports count the same deal twice",
-    "input": "An inbound demo creates a lead even though the account owner already has an open opportunity.",
+    "input": "An inbound consultation request creates a lead even though the account owner already has an open opportunity.",
     "decision": "Review matching rules, lead conversion and account assignment using a small set of known duplicate records.",
     "output": "A repeatable conversion path that preserves campaign history and routes the deal to one owner."
   },
@@ -62,7 +62,7 @@
   "analytics-reporting": {
     "title": "Two reports disagree on net revenue",
     "input": "Finance recognises credits on posting date. Sales subtracts them on the customer's original order date.",
-    "decision": "Calculate both definitions against the same invoice sample. Agree which definition belongs in each decision and label the time basis explicitly.",
+    "decision": "Calculate both definitions against the same set of invoices. Agree which definition belongs in each decision and label the time basis explicitly.",
     "output": "A governed metric definition with drill-through to the underlying transactions."
   },
   "ai-enablement": {
@@ -116,7 +116,7 @@
   "vendor-platform-decisions": {
     "title": "Compare two platforms on a difficult return",
     "input": "Both vendors demonstrate order creation well. Your team also needs partial returns across two warehouses.",
-    "decision": "Give both vendors the same sample data and acceptance criteria. Record implementation dependencies, licence assumptions and support obligations.",
+    "decision": "Give both vendors the same test data and acceptance criteria. Record implementation dependencies, licence assumptions and support obligations.",
     "output": "A scored comparison whose exceptions are visible alongside the commercial terms."
   },
   "transformation-planning": {
@@ -206,7 +206,7 @@
   "hiring-assessments": {
     "title": "Calibrate a structured interview",
     "input": "Two panels disagree on candidates because one weights syntax and the other weights debugging.",
-    "decision": "Choose a representative work sample, define acceptable evidence and have both panels score the same example independently.",
+    "decision": "Choose a representative practical assessment, define acceptable evidence and have both panels score the same example independently.",
     "output": "A role-specific rubric with recorded scoring differences and agreed follow-up questions."
   },
   "background-verification": {
@@ -354,7 +354,7 @@
     "output": "A creative learning record that explains what to test next and why."
   },
   "landing-page-optimisation": {
-    "title": "Find why visitors abandon a demo form",
+    "title": "Find why visitors abandon a product walkthrough form",
     "input": "Enquiries fall on mobile even though campaign traffic and audience mix appear stable.",
     "decision": "Check field errors, keyboard behaviour, load speed and the promise above the form. Prioritise one hypothesis for a controlled change.",
     "output": "A tested revision and a record of conversion quality as well as completion rate."
@@ -362,7 +362,7 @@
   "analytics-roi-tracking": {
     "title": "Reconcile a campaign's reported return",
     "input": "An ad platform counts a sale twice while finance records a refund later in the month.",
-    "decision": "Agree revenue basis, deduplication keys and reporting windows. Reconcile sample transactions before calculating return.",
+    "decision": "Agree revenue basis, deduplication keys and reporting windows. Reconcile test transactions before calculating return.",
     "output": "A measurement sheet with reconciled revenue, spend and stated attribution assumptions."
   },
   "brand-strategy-identity": {

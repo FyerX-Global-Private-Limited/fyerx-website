@@ -117,14 +117,21 @@ const symbols: Record<string, [LucideIcon, number]> = {
 export function ServiceMark({ label, size = 28 }: { label: string; size?: number }) {
   const [Icon, tone] = symbols[label.toUpperCase()] ?? symbols[label] ?? [Layers, 0];
   const [color, light, dark] = palette[tone];
+  const large = size !== 28;
   return (
-    <span aria-hidden="true" className="inline-grid shrink-0 place-items-center self-center motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+    <span aria-hidden="true" className={large ? "service-mark service-emblem" : "service-mark"}
       style={{
-        width: size, height: size, color, borderRadius: size * 0.29,
-        background: "linear-gradient(135deg," + light + "," + dark + ")",
-        boxShadow: "inset 0 1px 1px #ffffff80, inset 0 -1px 1px #10002b0d"
+        width: size, height: size, color,
+        animationDelay: -tone * .42 + "s",
+        backgroundColor: large ? undefined : light
       }}>
-      <Icon size={Math.round(size * 0.61)} strokeWidth={1.85} fill="#ffffff52" />
+      {large && <>
+        <span style={{backgroundColor: dark, borderRadius: [
+          "50% 50% 12% 50%", "50% 50% 14% 14%", "50%", "10% 50%", "50% 10%", "20% 50% 50%"
+        ][tone]}} />
+        <i style={{backgroundColor: palette[(tone + 3) % palette.length][2]}} />
+      </>}
+      <Icon size={Math.round(size * (large ? .68 : .61))} strokeWidth={large ? 2.05 : 1.85} />
     </span>
   );
 }

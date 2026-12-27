@@ -31,7 +31,7 @@ export function Assessment({role,children}:{role:HiringRole;children:ReactNode})
           <button onClick={()=>setStep((step+1)%3)}>{step===2?"Start again":"Next · "+stages[step+1][0]} <ArrowRight size={18}/></button>
         </div>
         {science?<figure className={d.plot}>
-          <figcaption>Sample customer retention test</figcaption>
+          <figcaption>Customer retention exercise</figcaption>
           {["Contacted","Holdout"].map((label,i)=><div key={label}>
             <b>{label}</b><span>{[45,40][i]} of 500 stayed</span>
             <div className={d.dots} key={step}>{Array.from({length:50},(_,j)=>

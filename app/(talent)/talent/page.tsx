@@ -5,8 +5,8 @@ import { PublicImage as Image } from "@/components/ui/PublicImage";
 import { Actions, Closing, Directory, divisionMetadata } from "@/components/sections/division/Shared";
 import s from "@/components/sections/division/division.module.css";
 import { TALENT_CASE_STUDIES } from "@/data/talent-case-studies";
-import { StaffingLogos } from "@/app/(main)/network/Showcase";
-import { ModelFinder, Interview } from "@/components/sections/division/Talent";
+import { StaffingLogos, SearchBand } from "@/app/(main)/network/Showcase";
+import { ModelFinder, Interview, Scorecard, OfferCheck } from "@/components/sections/division/Talent";
 
 export const generateMetadata = () => divisionMetadata("talent");
 
@@ -34,6 +34,15 @@ export default function TalentPage() {
       </div>
     </section>
     <StaffingLogos />
+    <section className={s.wrap+" "+s.editorial}>
+      <div><div className={s.eyebrow}>Role definition</div><h2>Start with the first assignment</h2>
+        <p>“Senior developer” leaves room for guesswork. “Move approvals from email into ServiceNow before quarter close” gives the interviewer a workflow to explore.</p>
+        <p>We agree on what the hire must own, what the team can teach and which decisions need a manager.</p>
+        <Link href="#contact" className={s.more}>Discuss a vacancy <ArrowRight /></Link>
+      </div>
+      <figure className={s.artwork}><Image src="/studio-5.webp" width={1152} height={768} alt="Architect walking a colleague through a design" unoptimized /></figure>
+    </section>
+    <section className={s.finder} aria-label="Talent search"><SearchBand /></section>
     <ModelFinder />
     <section className={s.flow}>
       <div className={s.wrap}>
@@ -49,7 +58,19 @@ export default function TalentPage() {
       </div>
     </section>
     <Fields page="talent" />
+    <section className={s.guides}><div className={s.wrap}>
+      <div className={s.eyebrow}>Hiring guides</div><h2>Choose the right technical profile</h2>
+      <div>{[
+        ["ServiceNow developers","Workflow design and integrations","servicenow-developers"],
+        ["SAP consultants","Functional ownership and cutover","sap-consultants"],
+        ["Salesforce developers","Apex, automation and CRM data","salesforce-developers"],
+        ["Data engineers","Pipeline reliability and reconciliation","data-engineers"],
+        ["Cloud architects","Identity, resilience and cost","cloud-architects"],
+        ["Generative AI engineers","Retrieval and model evaluation","generative-ai-engineers"]
+      ].map(([role,focus,slug])=><Link href={"/hire/"+slug} key={slug}><b>{role}</b><span>{focus}</span><ArrowUpRight /></Link>)}</div>
+    </div></section>
     <Interview />
+    <Scorecard />
     <section className={s.wrap + " " + s.editorial}>
       <HiringTimeline />
       <div>
@@ -59,6 +80,7 @@ export default function TalentPage() {
         <Link className={s.more} href="/talent/services/rpo/end-to-end-rpo">Explore RPO <ArrowRight /></Link>
       </div>
     </section>
+    <OfferCheck />
     <section className={s.dark}>
       <div className={s.wrap}>
         <div className={s.eyebrow}>Staffing case studies</div>
@@ -81,6 +103,11 @@ export default function TalentPage() {
         <small>Example meeting time · January, standard time</small>
       </div>
     </section>
+    <section className={s.calendar}><div className={s.wrap}>
+      <div className={s.eyebrow}>Onboarding plan</div><h2>The first month on a platform team</h2>
+      <ol>{[["Day 1","Access and introductions","Confirm system permissions, a named reviewer and the path to report an incident."],["Week 1","A supervised change","Pair with a colleague to reproduce a defect and agree on a test before writing the fix."],["Day 30","Independent delivery","Review the first release with its owner. Check what changed for users and who will support it."]].map(([time,title,body])=>
+        <li key={time}><b>{time}</b><h3>{title}</h3><p>{body}</p></li>)}</ol>
+    </div></section>
     <Directory division="talent" title="Recruitment and staffing services" />
     <Closing division="talent" heading="Before you open a role" questions={questions} brief="Who does your team need next?">
       <p>Include the first deliverable, essential skills, location, working hours and target start date.</p>

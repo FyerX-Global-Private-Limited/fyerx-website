@@ -52,7 +52,7 @@ export const usOffers = {
     action: "Send a ServiceNow role brief",
     faqs: [
       { title: "Can you source for a specific ServiceNow module?", detail: "Yes. Share the module, seniority, and the milestones that depend on the role. We’ll confirm the search scope and availability." },
-      { title: "Can our team run the technical interview?", detail: "Yes. We can coordinate your interview or work sample and provide screening notes against the role brief." },
+      { title: "Can our team run the technical interview?", detail: "Yes. We can coordinate your interview or practical assessment and provide screening notes against the role brief." },
       { title: "Can we align with our US working hours?", detail: "Share the time zone and essential collaboration hours. Availability is confirmed role by role before you make a decision." },
     ],
     related: { href: usPaths.staffing, label: "Explore the broader offshore staffing model" },

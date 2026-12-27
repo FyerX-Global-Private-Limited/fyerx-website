@@ -149,7 +149,7 @@ const careerPaths=[
     ["Enterprise","Salesforce associate","Demonstrate an approval flow and the permissions behind it."]
   ]},
   {title:"Internships",paths:[
-    ["Data","Data science intern","Compare a simple baseline with your model on a held-out sample."],
+    ["Data","Data science intern","Compare a simple baseline with your model on a held-out dataset."],
     ["Engineering","Full stack intern","Connect a form to an API and save the result to a database."],
     ["Enterprise","ServiceNow intern","Design a service request with a manager approval step."],
     ["Cloud","DevOps intern","Run a test suite automatically when a pull request opens."],

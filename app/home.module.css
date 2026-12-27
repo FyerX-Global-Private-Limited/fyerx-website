@@ -79,9 +79,9 @@
 .services a svg:last-child, .library svg, .reading svg {position: absolute; top: 32px; right: 5px}
 .home :is(.services,.models) p {margin: 16px 0 0; font-size: 17px; font-weight: 400; color: #48484c}
 .industry {color: white; background: #101014}
-.tabs {display: flex; gap: 30px; margin: 38px 0; flex-wrap: wrap}
+.tabs {display:flex;gap:12px 26px;margin:38px 0;flex-wrap:wrap}
 .tabs button {padding: 10px 0; border-bottom: 2px solid transparent; color: #bbb}
-.tabs button[aria-pressed=true] {border-color: #ff8050; color: white}
+.tabs button[aria-pressed=true] {border-color:var(--sector);color:var(--sector)}
 .tabs svg {margin-right: 10px}
 .story {align-items: stretch; animation: arrive .6s both}
 .photo {position: relative; overflow: hidden}
@@ -89,10 +89,10 @@
 .home .story h3,.home .phase h3 {font-size: clamp(30px,3vw,48px)}
 .story p {margin: 24px 0; color: #ceced4}
 .story li {display: flex; gap: 15px; padding: 13px 0; border-top: 1px solid #434346; font-size: 17px}
-.story li svg {width: 19px; color: #ff996d; flex: none}
-.metric {border-left: 3px solid #ff996d; padding-left: 18px; margin: 26px 0; font-size: 19px}
+.story li svg {width: 19px; color:var(--sector);flex:none}
+.metric {border-left: 3px solid var(--sector); padding-left: 18px; margin: 26px 0; font-size: 19px}
 .metric small,.library small {display: block; margin-bottom: 10px}
-.metric small {color: #ffad86}
+.metric small {color:var(--sector)}
 .delivery {background: linear-gradient(115deg,#e4dcff,#f9e8ee 55%,#ffdfbe)}
 .track {display: flex; margin: 60px 0 44px}
 .track button {width: 25%; text-align: left; position: relative; font-size: clamp(17px,1.7vw,27px); padding: 10px 0}
@@ -177,7 +177,6 @@
   .split,.story,.pair,.phase,.models {grid-template-columns: 1fr; gap: 30px}
   .sticky {position: static}
   .photo {height: clamp(240px,60vw,450px)}
-  .tabs {gap: 8px 18px; margin: 25px 0}
   .pair img {height: auto}
   .track {margin: 30px 0}
   .phase {min-height: 0}
@@ -189,9 +188,6 @@
   .controls>button {font-size: 13px}
   .services,.reading {grid-template-columns: 1fr; gap: 0; margin-top: 32px}
   .services a svg:first-child {margin-bottom: 18px}
-  .tabs {display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px}
-  .tabs button {font-size: clamp(12px,3.2vw,15px)}
-  .tabs button svg {display: block; margin: 0 auto 10px}
   .track button {font-size: 15px}
   .reading a {padding-bottom: 30px}
   .faq summary {font-size: 18px}
@@ -223,3 +219,74 @@
   .home .services a {grid-template-columns:auto 1fr auto;gap:18px 12px}
   .home .services a p {grid-row:2;grid-column:1/-1}
 }
+
+.industry h2 {max-width:20ch}
+.industry .photo {border-radius:26px;display:grid;align-items:center;background:radial-gradient(ellipse at 0 100%,#fff8,transparent 66%),var(--sector);padding:7%;height:auto;min-height:300px}
+.console {background:#111119;color:white;border-radius:20px;padding:7%;box-shadow:0 18px 42px #18003338;text-align:center}
+.console>div:first-child,.key {display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:550}
+.console>div:first-child svg,.story a {color:var(--sector)}
+.ring {width:min(82%,260px);aspect-ratio:1;margin:6% auto;display:flex;flex-direction:column;justify-content:center;position:relative}
+.ring strong {font-size:clamp(32px,4.5vw,68px);letter-spacing:-.045em;line-height:1.1}
+.ring svg {position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%;fill:none;stroke:#4c4c5e;stroke-width:9}
+.ring circle+circle {stroke:var(--sector)}
+.key {font-size:14px;margin-bottom:12px}
+.key span:before {content:"";display:inline-block;border-radius:50%;width:9px;height:9px;background:var(--sector);margin-right:6px}
+.key span+span:before {background:#818194}
+.console small {color:#bbb}
+.start,.handover,.systems {padding-block:var(--space)}
+.start {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.start h2 {margin-bottom:32px}
+.start button {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dad8e0;padding:18px 0;width:100%;font-size:clamp(17px,1.6vw,24px);text-align:left}
+.start button[aria-pressed=true] {color:#6532ce;border-color:currentColor}
+.start button[aria-pressed=true] svg {transform:rotate(-90deg)}
+.start>div:last-child {padding:12% 9%;background:linear-gradient(135deg,#eee7ff,#c6adff);border-radius:90px 12px;animation:arrive .5s both}
+.start [data-choice="1"]:last-child {background:linear-gradient(135deg,#ffe9be,#ffa98d)}
+.start [data-choice="2"]:last-child {background:linear-gradient(135deg,#ceffee,#80dcdf)}
+.home .start h3 {font-size:clamp(32px,3vw,50px);margin-bottom:22px}
+.systems {background:#faf9f6}
+.systems ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:52px 0 15px}
+.systems li {position:relative;padding:0 9% 0 0;--tint:#9cdeff}
+.systems li:nth-child(2) {--tint:#ceb7ff}
+.systems li:last-child {--tint:#83e4c2}
+.systems li:before {content:"";position:absolute;top:21px;left:0;width:100%;height:3px;background:linear-gradient(90deg,#e4e0ee,var(--tint),#e4e0ee);background-size:200%;animation:send 2s linear infinite}
+.systems b {position:relative;display:inline-block;border-radius:36px;padding:10px 20px;background:var(--tint);margin-bottom:28px}
+.systems h3 {margin-bottom:14px}
+.systems li p {font-size:17px}
+.locations {display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.locations button {border:1px solid #ddd;border-radius:28px;padding:10px 18px}
+.locations button[aria-pressed=true] {background:#17171a;color:white}
+.clocks {display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6%;align-items:center;animation:arrive .55s both}
+.clocks svg {display:inline;color:#7036dc;margin-right:6px;animation:clock .9s ease-out}
+.clocks strong {display:block;font-size:clamp(46px,6vw,94px);font-weight:500;letter-spacing:-.06em;line-height:1.25}
+.clocks div:nth-child(2) strong {color:#6d38db}
+.clocks b {display:block;margin-bottom:6px}
+.clocks p {margin:0}
+@keyframes clock {from {transform:rotate(-180deg)}}
+@keyframes send {to {background-position:-200% 0}}
+@keyframes draw {from {stroke-dasharray:0 100}}
+@keyframes uncover {from {clip-path:inset(8% 8% 8% 8% round 70px)} to {clip-path:inset(0 round 26px)}}
+@media(prefers-reduced-motion:no-preference) {
+  .industry[data-entered=true] .ring circle+circle {animation:draw 1.15s ease-out both}
+  .industry[data-entered=true] .photo {animation:uncover .8s both}
+  .industry[data-entered=true] li {animation:arrive .55s .15s both}
+  .industry[data-entered=true] li:nth-child(2) {animation-delay:.28s}
+  .industry[data-entered=true] li:nth-child(3) {animation-delay:.4s}
+}
+@media(max-width:850px) {
+  .start,.systems ol {grid-template-columns:1fr;gap:26px}
+  .start>div:last-child {border-radius:40px 10px}
+  .tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .tabs button {font-size:14px;display:flex;align-items:center;text-align:left}
+  .home .tabs button svg {margin-right:6px;width:17px}
+  .clocks {grid-template-columns:1fr 1fr;gap:22px 12px}
+  .clocks p {grid-column:1/-1}
+  .systems li {padding:0}
+  .industry .photo {min-height:260px}
+}
+
+.phase {align-items:center}
+.invoiceFlow {background:#15141e;border-radius:26px;padding:clamp(22px,3vw,42px);box-shadow:0 24px 50px #29124621}
+.invoiceFlow b {display:block;font-size:clamp(20px,2vw,28px);margin-bottom:18px}
+.invoiceFlow div {display:flex;align-items:center;gap:14px;border-top:1px solid #fff3;padding:14px 0;font-weight:500}
+.invoiceFlow svg {flex:none;color:white}
+@media(prefers-reduced-motion:no-preference){.invoiceFlow div {animation:arrive .55s both}}

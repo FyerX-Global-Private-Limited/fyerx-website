@@ -64,7 +64,7 @@ export const usContent: Record<UsOfferKey, Content> = {
       highlight: "a working delivery plan",
       tabs: [
         { label: "Define the role", para: "A job title rarely tells us enough. Include the platform and modules, implementation stage, environments the specialist will use, and the first decision or deliverable they will own. We review the collaboration hours and access constraints before sourcing.", cta: "Send a role brief", href: contact },
-        { label: "Assess the shortlist", para: "We discuss comparable project responsibility and availability, then share screening notes against the agreed brief. Your technical lead can interview candidates or use an approved work sample to check the requirements that matter most.", cta: "Discuss assessment", href: contact },
+        { label: "Assess the shortlist", para: "We discuss comparable project responsibility and availability, then share screening notes against the agreed brief. Your technical lead can interview candidates or use an approved practical assessment to check the requirements that matter most.", cta: "Discuss assessment", href: contact },
         { label: "Start the engagement", para: "Agree the access owner, time approval process, first deliverable, and escalation contact. A review point gives both teams a way to adjust coverage or scope before adding headcount.", cta: "Plan a delivery pilot", href: contact },
       ],
     },
