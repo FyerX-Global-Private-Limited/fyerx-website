@@ -128,6 +128,7 @@ const simpleLinks = [
   { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
   { label: "Network", href: "/network" },
+  { label: "Hire", href: "/offshore-staffing" },
 ];
 
 type MenuCategory = {
@@ -362,7 +363,7 @@ function CategoryMenu({
 // ── Main header ────────────────────────────────────────────────────────────────
 export default function MainHeader() {
   const pathname = usePathname();
-  const network = pathname === "/network" || pathname.startsWith("/hire/");
+  const network = pathname === "/network" || pathname.startsWith("/hire/") || pathname.startsWith("/offshore-staffing") || pathname.includes("/offshore-it-staffing");
   const [openMenu, setOpenMenu]   = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<"Marketing" | "Talent" | "Technology" | null>(null);
@@ -411,7 +412,7 @@ export default function MainHeader() {
           <div className="ml-8 flex min-w-0 flex-1 items-center sm:ml-10 lg:ml-12">
 
             {/* Desktop nav */}
-            <nav className={`hidden ${network ? "lg:flex" : "md:flex"} items-center gap-1 lg:gap-1.5`}>
+            <nav className={`hidden xl:flex items-center gap-1 lg:gap-1.5`}>
 
               {/* Technology — column mega-menu */}
               <div onMouseEnter={() => open("Technology")}>
@@ -453,7 +454,7 @@ export default function MainHeader() {
             </nav>
 
             {/* Desktop CTA — Get Started */}
-            <div className={`ml-auto hidden shrink-0 items-center ${network ? "lg:flex" : "md:flex"}`}>
+            <div className={`ml-auto hidden shrink-0 items-center xl:flex`}>
               <PrimaryCtaLink
                 color={network ? "#151515" : undefined} href={network ? "/contact?form=talent" : "/contact"}
                 onClick={closeAll}
@@ -465,7 +466,7 @@ export default function MainHeader() {
             </div>
 
             {/* Mobile hamburger */}
-            <button className={`ml-auto rounded-[6px] p-1.5 text-[#323338] hover:bg-[#f5f6f8] ${network ? "lg:hidden" : "md:hidden"}`}
+            <button className={`ml-auto rounded-[6px] p-1.5 text-[#323338] hover:bg-[#f5f6f8] xl:hidden`}
               onClick={() => setMobileOpen((v) => !v)} aria-label="Toggle menu">
               {mobileOpen ? <CloseIcon /> : <HamburgerIcon />}
             </button>
@@ -534,7 +535,7 @@ export default function MainHeader() {
 
       {/* ─── Mobile drawer ─────────────────────────────────────────────── */}
       {mobileOpen && (
-        <div className={`${network ? "lg:hidden" : "md:hidden"} max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-[#e6e9ef] bg-white`}>
+        <div className={`xl:hidden max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-[#e6e9ef] bg-white`}>
           <div className="flex flex-col px-4 py-4 sm:px-6 lg:px-16">
             <MobileMegaMenuSection
               label="Technology"

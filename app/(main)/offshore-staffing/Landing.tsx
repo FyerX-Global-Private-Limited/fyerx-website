@@ -36,7 +36,7 @@ function lookup(path:string){
 export async function metadataFor(path:string){
   const page=lookup(path);
   const title=(page.city ? "Offshore IT staffing in India for "+page.label+" businesses" :
-    page.us ? page.title+" for US teams | Hire in India" : page.role ? page.title+" teams in India" : page.label+(page.tool?" for offshore IT staffing":" in India"))+" | FyerX";
+    page.us ? page.title+" for US Teams" : page.role ? page.title+" in India" : page.label+(page.tool?" for offshore IT staffing":" in India"))+" | FyerX";
   const url=SITE_URL+path;
   const images=[SITE_URL+picture(page)];
   return {
@@ -114,12 +114,12 @@ export async function Landing({path}:{path:string}){
   </>;
   const planning=<>
     {<section className={c.section} id="models">
-      <h2>Who should own the work?</h2>
+      <h2>Choose a hiring model</h2>
       <div className={c.models}>{[
-        ["Permanent placement","FTE","A long-term product owner joins your payroll. Confirm who will employ the hire in India and who signs off the offer."],
-        ["Contract to hire","C2H","A paid engagement gives both sides time to assess the fit. Agree on a review date and conversion terms up front."],
-        ["Contract staffing","C2C","A supplier provides a specialist for an agreed period. Confirm the contracting parties, rate and timesheet approvals."]
-      ].map(([name,code,copy],i)=><Link key={code} href={models[i].path}><strong>{code}</strong><span>{name}<ArrowUpRight/></span><p>{copy}</p></Link>)}</div>
+        ["Permanent placement","FTE","Hire someone directly for an ongoing role. FyerX finds and screens candidates, and your team makes the offer."],
+        ["Contract to hire","C2H","Start with a paid contract. Agree on a review date and the terms for moving into a permanent role."],
+        ["Contract staffing","C2C","Bring in a specialist through a staffing partner for a defined project. Set the rate, duration and approval process together."]
+      ].map(([name,code,copy],i)=><Link key={code} href={models[i].path}><strong>{code}<ArrowUpRight aria-hidden="true"/></strong><span>{name}</span><p>{copy}</p></Link>)}</div>
     </section>}
     <section className={c.section}>
       <h2>Plan your first assignment</h2>

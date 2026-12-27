@@ -1,3 +1,4 @@
+import {Suggestions} from "./Suggestions";
 import {StaffingLogos, Highlights, Resources} from "./Showcase";
 import Link from "next/link";
 import { Portrait } from "./Cards";
@@ -44,7 +45,7 @@ export default async function Network({searchParams}:Props) {
           <div className={s.eyebrow}><Sparkles size={16}/> FyerX Talent Network</div>
           <h1>Find your next<br/><em>tech hire</em> in India.</h1>
           <p>Explore the projects people have shipped. Shortlist the specialists you’d like to meet and we’ll arrange introductions.</p>
-          <div className={s.search}><Search aria-hidden="true"/><input form="filter" aria-label="Search skills or roles" type="search" name="q" maxLength={120} defaultValue={filters.q} placeholder="Search roles or skills"/>
+          <div className={s.search}><Search aria-hidden="true"/><Suggestions form="filter" initial={filters.q}/>
               <button form="filter" className={s.primary}>Search <ArrowRight size={17}/></button></div>
             <div className={s.popular}>Popular {["SAP","ServiceNow","Python","React"].map(skill=><a key={skill} href={"/network?q="+skill+"#directory"}>{skill}</a>)}</div>
           </div>

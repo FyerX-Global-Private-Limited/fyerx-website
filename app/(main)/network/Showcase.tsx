@@ -1,3 +1,4 @@
+import {Suggestions} from "./Suggestions";
 import d from "./details.module.css";
 import {Library,Paths,Results} from "./Explore";
 import Link from "next/link";
@@ -40,7 +41,7 @@ export function SearchBand(){
   return <div className={s.band}><div className={s.wrap}>
     <div><span className={s.faces}/><h3>Explore the FyerX talent network</h3>Search across {roles.length} technology specialities in India.</div>
     <form action="/network#directory" className={s.search}>
-      <input name="q" placeholder="Search for a role or skill" aria-label="Role or skill" maxLength={120}/>
+      <Suggestions/>
       <button aria-label="Search network" className={s.primary}><Search size={18}/></button>
     </form>
   </div></div>;

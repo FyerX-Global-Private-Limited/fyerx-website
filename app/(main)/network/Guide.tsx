@@ -1,5 +1,6 @@
 "use client";
 
+import {Suggestions} from "./Suggestions";
 import {Children, useState, type ReactNode} from "react";
 import {ArrowUpRight, ArrowRight, Search, Braces, Building2, ChartNoAxesCombined} from "lucide-react";
 import Link from "next/link";
@@ -81,7 +82,7 @@ export function Guides({roles}:{roles:{slug:string;title:string}[]}){
   const matches=roles.filter(role=>role.title.toLowerCase().includes(query.trim().toLowerCase()));
   return <section className={d.index}><div className={s.wrap}>
     <div className={s.line}><h2>Related hiring guides</h2>
-      <label className={d.indexSearch}><Search size={19}/><input aria-label="Find a hiring guide" type="search" placeholder="Find a role" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+      <label className={d.indexSearch}><Search size={19}/><Suggestions guides={roles} initial={query} onQuery={setQuery}/></label>
     </div>
     {families.map(([title,Icon],i)=>{
       const group=matches.filter(role=>families.findIndex(([, ,test])=>test.test(role.slug))===i);
