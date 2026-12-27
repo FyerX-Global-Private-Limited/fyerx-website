@@ -4,12 +4,15 @@ import { ArrowUpRight, ArrowRight, BrainCircuit, Workflow, Database, Boxes, Clou
 import MainHeader from "@/components/layout/main/Header";
 import SiteFooter from "@/components/layout/shared/SiteFooter";
 import { connection } from "next/server";
+import { headers } from "next/headers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/data/seo-metadata";
 import { blogCards } from "@/lib/editorial/store";
 import { insightTopics } from "@/data/blog-topics";
 import TestimonialsCTA from "@/components/sections/main/TestimonialsCTA";
 import { StaffingLogos } from "./(main)/network/Showcase";
 import { metadataForPath } from "@/lib/seo";
-import { Opening, Delivery } from "./HomeStudio";
+import { Opening, Delivery, BlueprintLibrary } from "./HomeStudio";
 import Image from "next/image";
 import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
 import s from "./home.module.css";
@@ -18,7 +21,7 @@ const homepageMetadata = metadataForPath("/");
 const title = "Enterprise AI, IT Services & Technology Consulting | FyerX Global";
 const description = "FyerX Global provides AI engineering, enterprise IT services, SAP, Salesforce and ServiceNow consulting, cloud modernisation and offshore teams in India.";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   ...homepageMetadata,
   title: { absolute: title },
   description,
@@ -33,8 +36,15 @@ export const metadata: Metadata = {
   },
 };
 
-async function Insights() {
-  await connection();
+export async function generateMetadata(): Promise<Metadata> {
+  const host = (await headers()).get("host")?.split(":")[0].toLowerCase();
+  if (host?.endsWith(".hostingersite.com")) {
+    return { ...metadata, robots: { index: false, follow: false } };
+  }
+  return metadata;
+}
+
+function Insights() {
   const technology = blogCards({ topic: "technology" }, 2);
   const talent = blogCards({ topic: "talent" }, 2);
   const latest = [technology[0], talent[0], technology[1], talent[1]].filter(Boolean);
@@ -103,18 +113,9 @@ const programmes = [
 function Blueprints() {
   return <section className={s.block + " " + s.wrap}>
     <div className={s.label}>Delivery blueprints</div>
-    <div className={s.split}>
-      <div className={s.sticky}>
-        <h2>Plan your next programme</h2>
-        <p>Explore sample project scopes, dependencies and deliverables before you write a brief or choose a team.</p>
-        <Link href="/technology/case-studies">Browse all blueprints <ArrowRight /></Link>
-      </div>
-      <div className={s.library}>
-        {TECHNOLOGY_CASE_STUDIES.map((item, index) => <Link key={item.slug} href={"/technology/case-studies/" + item.slug}>
-          <small>{item.title}</small><h3>{programmes[index] || item.summary}</h3><ArrowUpRight />
-        </Link>)}
-      </div>
-    </div>
+    <BlueprintLibrary items={TECHNOLOGY_CASE_STUDIES.map(({ title, slug, outputs, summary }, index) => ({
+      title, slug, outputs, question: programmes[index] || summary,
+    }))} />
   </section>;
 }
 
@@ -149,8 +150,29 @@ const questions = [
   ["What determines the cost of an offshore team?", "The mix of roles, seniority, contract length and overlap with your working day affects the estimate. Start with the responsibilities that need continuous cover, then identify the specialists needed only during a release."]
 ];
 
-export default function Home() {
+export default async function Home() {
+  await connection();
   return <>
+    <JsonLd data={{
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": SITE_URL + "/#homepage",
+      url: SITE_URL + "/",
+      name: title,
+      description,
+      isPartOf: { "@id": SITE_URL + "/#website" },
+      about: { "@id": SITE_URL + "/#organization" },
+      mainEntity: {
+        "@type": "ItemList",
+        name: "Technology services",
+        itemListElement: capabilities.map(({ name, path }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          url: SITE_URL + "/technology/services/" + path,
+        })),
+      },
+    }} />
     <MainHeader />
     <main className={s.home}>
       <Opening>

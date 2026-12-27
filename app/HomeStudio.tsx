@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, ArrowLeft, Check, Factory, Ship, Globe2 } from "lucide-react";
@@ -9,12 +10,12 @@ const features = [
   {
     label: "Enterprise AI",
     title: <>From AI pilots<br />to production.</>,
-    copy: "FyerX brings AI engineering, enterprise IT services and cloud operations together to put AI to work across your business.",
+    copy: "FyerX builds AI applications, connects them to enterprise platforms and runs the cloud infrastructure behind them.",
     image: "hero", action: "Explore our services", href: "#services"
   },
   {
     label: "Digital operations",
-    title: <>When a shipment<br />changes course.</>,
+    title: <>A shipment<br />changes course.</>,
     copy: "See how a logistics team can connect carrier updates to customer orders and catch a delivery risk before the next dispatch.",
     image: "port", action: "Explore the scenario", href: "#industry"
   },
@@ -141,4 +142,31 @@ export function Delivery() {
       </div>
     </div>
   </section>;
+}
+
+type Blueprint = { title: string; slug: string; outputs: string[]; question: string };
+
+export function BlueprintLibrary({ items }: { items: Blueprint[] }) {
+  const [active, preview] = useState(0);
+  const item = items[active];
+  return <div className={s.split}>
+    <div className={s.sticky}>
+      <h2>Plan your next programme</h2>
+      <p>Explore sample project scopes, dependencies and deliverables before you write a brief or choose a team.</p>
+      <Link href="/technology/case-studies">Browse all blueprints <ArrowRight /></Link>
+      <div className={s.stack} aria-hidden="true">
+        <div key={item.slug} style={{ background: ["#ddd7ff","#ffd0bb","#b3eeeb","#ffe3a8","#f9cadf","#c4ddff"][active] }}>
+          <small>Sample deliverables</small>
+          <strong>{item.title}</strong>
+          {item.outputs.slice(0,3).map(output => <span key={output}><Check size={17} />{output}</span>)}
+        </div>
+      </div>
+    </div>
+    <div className={s.library}>
+      {items.map(({ slug, question, title }, index) =>
+        <Link key={slug} href={"/technology/case-studies/" + slug} onMouseEnter={() => preview(index)} onFocus={() => preview(index)}>
+          <small>{title}</small><h3>{question}</h3><ArrowUpRight />
+        </Link>)}
+    </div>
+  </div>;
 }
