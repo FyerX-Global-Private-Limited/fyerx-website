@@ -31,7 +31,7 @@ export default async function Network({searchParams}:Props) {
       if (key!=="page") query.set(key,filters[key]);
     }
   }
-  const {profiles,total,page,demo} = await listings(filters);
+  const {profiles,total,page,demo,sample} = await listings(filters);
   const pages = Math.ceil(total/12);
   return <div key={query.toString()} className={[s.network,s.studio].join(" ")}>
     <form id="filter" action="/network#directory" method="get"/>
@@ -44,7 +44,7 @@ export default async function Network({searchParams}:Props) {
         <div className={s.center}>
           <div className={s.eyebrow}><Sparkles size={16}/> FyerX Talent Network</div>
           <h1>Find your next<br/><em>tech hire</em> in India.</h1>
-          <p>Explore the projects people have shipped. Shortlist the specialists you’d like to meet and we’ll arrange introductions.</p>
+          <p>{sample ? "Explore project experience, compare skills and build a shortlist. FyerX can find available specialists who match your brief." : "Explore the projects people have shipped. Shortlist the specialists you’d like to meet and we’ll arrange introductions."}</p>
           <div className={s.search}><Search aria-hidden="true"/><Suggestions form="filter" initial={filters.q}/>
               <button form="filter" className={s.primary}>Search <ArrowRight size={17}/></button></div>
             <div className={s.popular}>Popular {["SAP","ServiceNow","Python","React"].map(skill=><a key={skill} href={"/network?q="+skill+"#directory"}>{skill}</a>)}</div>
@@ -52,8 +52,7 @@ export default async function Network({searchParams}:Props) {
       </header>
       <StaffingLogos/>
       <div id="directory" className={s.wrap}>
-        <div className={s.line}><h2>Meet the talent <small>({total})</small></h2><Shortlist/></div>
-        {demo && <div className={s.notice}>Staging preview · All profiles and portraits are fictional.</div>}
+        <div className={s.line}><h2>{sample ? "Profile examples" : "Meet the talent"} <small>({total})</small></h2><Shortlist/></div>
         <div className={s.quick}>
           <Link href="/network#directory" aria-current={!filters.role&&!filters.q?"page":undefined}>All profiles</Link>
           {["data-scientists","servicenow-developers","sap-consultants","salesforce-developers","machine-learning-engineers","backend-developers"].map(slug=>

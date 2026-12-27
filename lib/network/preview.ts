@@ -63,7 +63,14 @@ const projects: Record<string,string[]> = {
 };
 
 export async function listings(filters: Filters, size = 12) {
-  if (!await isNetworkPreview()) return {...directory(filters,false,size), demo:false};
+  const demo = await isNetworkPreview();
+  if (!demo) {
+    const published = directory(filters, false, size);
+    // Keep searches within the real directory once this specialty has live profiles.
+    if (published.total || directory({role: filters.role}, false, 1).total) {
+      return {...published, demo, sample: false};
+    }
+  }
   const samples = names.map((name,i)=>{
     const role = roles[i % roles.length];
     const variant = Math.floor(i/roles.length);
@@ -71,7 +78,7 @@ export async function listings(filters: Filters, size = 12) {
     return {
       id:"demo-"+i, name, role:role.slug, city:cities[(i+variant)%cities.length],
       years:4+(i*7+variant)%10, availability:start[(i+variant)%start.length],
-      skills:[...skills.slice(0,4),...role.technologies.slice(variant*2,variant*2+2)].join(", "), project:projects[role.slug][variant], hasPhoto:0
+      skills:[...new Set([...skills.slice(0,4),...role.technologies.slice(variant*2,variant*2+2)])].join(", "), project:projects[role.slug][variant], hasPhoto:0
     };
   });
   const terms = filters.q?.toLowerCase().trim().split(/[,\s]+/) || [];
@@ -82,5 +89,5 @@ export async function listings(filters: Filters, size = 12) {
       && terms.every(term=>text.includes(term));
   });
   const page = Math.max(1,Math.min(Math.ceil(matches.length/size),Math.floor(Number(filters.page))||1));
-  return {profiles:matches.slice((page-1)*size,page*size),total:matches.length,page,demo:true};
+  return {profiles:matches.slice((page-1)*size,page*size),total:matches.length,page,demo,sample:true};
 }

@@ -158,8 +158,7 @@ export async function Landing({path}:{path:string}){
       {assignment}
       <div className={s.network+" "+s.studio}>
         {network&&<section className={s.profiles} id="profiles">
-          <div className={s.line}><h2>Meet the talent network</h2><Shortlist/></div>
-          {network.demo&&<p className={s.notice}>Staging preview · Fictional profiles</p>}
+          <div className={s.line}><h2>{network.sample ? "Profile examples" : "Meet the talent network"}</h2><Shortlist/></div>
           <Cards profiles={network.profiles} compact/>
           <Link href="/network#directory" className={s.primary}>View the full network →</Link>
         </section>}

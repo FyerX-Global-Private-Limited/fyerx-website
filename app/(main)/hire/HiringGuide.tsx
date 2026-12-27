@@ -46,7 +46,7 @@ type GuideProps = {
 export async function HiringGuide({slug,hero,assignment,planning,relatedPages}:GuideProps) {
   const role = findRole(slug);
   if (!role) notFound();
-  const {profiles,demo} = await listings({role:role.slug},6);
+  const {profiles,demo,sample} = await listings({role:role.slug},6);
   const displayTitle = role.title.replace(/(^| )([a-z])/g, letter=>letter.toUpperCase());
   const directory = "/network?role="+role.slug+"#directory";
   const related = roles.filter(r=>r.slug!==role.slug).sort((a,b)=>{
@@ -91,7 +91,7 @@ export async function HiringGuide({slug,hero,assignment,planning,relatedPages}:G
           <p>{dataScience?"Find people who can forecast demand, test a product change or put a model into production. Compare their projects and choose who to interview.":role.brief}</p>
           <div className={s.actions}>
             <Link className={s.primary} href="/contact?form=talent">Discuss your role <ArrowRight size={17}/></Link>
-            <a href="#profiles">{profiles.length?"Browse profiles ↓":"Request a shortlist ↓"}</a>
+            <a href="#profiles">{sample?"Explore profiles ↓":profiles.length?"Browse profiles ↓":"Request a shortlist ↓"}</a>
           </div>
         </div>
         <div className={s.interview}>
@@ -117,10 +117,9 @@ export async function HiringGuide({slug,hero,assignment,planning,relatedPages}:G
     </header>
     <StaffingLogos/>
     <section className={s.profiles} id="profiles">
-      <div className={s.line}><h2>{profiles.length?"Recently added ":"Find "}{role.title}</h2>{profiles.length>0&&<Shortlist/>}</div>
-      {demo && <div className={s.notice}>Staging preview · All profiles and portraits are fictional.</div>}
+      <div className={s.line}><h2>{sample?"Profile examples for ":profiles.length?"Recently added ":"Find "}{role.title}</h2>{profiles.length>0&&<Shortlist/>}</div>
       <Cards profiles={profiles} compact/>
-      {profiles.length>0&&<Link className={s.primary} href={directory}>See more profiles <ArrowRight size={17}/></Link>}
+      {profiles.length>0&&<Link className={s.primary} href={directory}>Explore the directory <ArrowRight size={17}/></Link>}
     </section>
     <SearchBand/>
     {assignment}
@@ -136,7 +135,7 @@ export async function HiringGuide({slug,hero,assignment,planning,relatedPages}:G
       <section className={d.skills}>
         <div><h2>Skills to look for in {role.title}</h2>
           <div className={d.faces}>{profiles.map(profile=><Portrait key={profile.id} profile={profile}/>)}</div>
-          {profiles.length?<a href="#profiles">Meet the {role.title} <ArrowRight size={18}/></a>:<Link href="/contact?form=talent">Request a shortlist <ArrowRight size={18}/></Link>}
+          {profiles.length?<a href="#profiles">{sample ? "Explore profiles" : "Meet the "+role.title} <ArrowRight size={18}/></a>:<Link href="/contact?form=talent">Request a shortlist <ArrowRight size={18}/></Link>}
         </div>
         <div>{technologies.map(skill=><a key={skill} href={"/network?q="+encodeURIComponent(skill)+"#directory"}>{skill}</a>)}</div>
       </section>

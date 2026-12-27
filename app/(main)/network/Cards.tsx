@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Clock3, MapPin } from "lucide-react";
 import { directory, profileLabel, type Profile } from "@/lib/network/store";
+import { listings } from "@/lib/network/preview";
 import { Shortlist } from "./Shortlist";
 import s from "./network.module.css";
 
@@ -50,18 +51,20 @@ export function Cards({profiles,compact=false}:{profiles:Profile[];compact?:bool
         <p>{findRole(p.role)?.question}</p>
         <Link prefetch={false} href={"/hire/"+p.role}>View hiring guide ↗</Link>
       </details>
-      <div className={s.line}><small>{p.availability}</small>
+      <div className={s.line}>{p.id.startsWith("demo-") ? <Link href="/contact?form=talent"><small>Find similar talent ↗</small></Link> : <small>{p.availability}</small>}
         <Shortlist item={{id:p.id,label:p.name+" · "+profileLabel(p)}}/>
       </div>
     </article>)}
   </div>;
 }
 
-export function FeaturedTalent() {
-  const {profiles} = directory({},true,3);
+export async function FeaturedTalent() {
+  const featured = directory({},true,3);
+  if (!featured.total && directory({},false,1).total) return null;
+  const profiles = featured.total ? featured.profiles : (await listings({},3)).profiles;
   if (!profiles.length) return null;
   return <section className={s.network}><div className={s.wrap}>
-    <div className={s.line}><h2>Meet the FyerX talent network</h2><Link prefetch={false} href="/network">Explore all profiles ↗</Link></div>
+    <div className={s.line}><h2>{featured.total ? "Meet the FyerX talent network" : "Profile examples"}</h2><Link prefetch={false} href="/network">Explore all profiles ↗</Link></div>
     <Cards profiles={profiles}/>
   </div></section>;
 }

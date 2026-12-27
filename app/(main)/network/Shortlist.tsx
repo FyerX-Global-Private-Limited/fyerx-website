@@ -42,18 +42,20 @@ export function Shortlist({item}:{item?:Item}) {
       {selected ? "Shortlisted" : list.length>=10 ? "List full" : "Shortlist"}
     </button>;
   }
+  const candidates = list.filter(entry=>!entry.id.startsWith("demo-"));
+  const hasExamples = candidates.length < list.length;
   async function submit(form:FormData) {
     setBusy(true);
     setMessage("");
     try {
-      form.set("ids",list.map(r=>r.id).join(","));
+      form.set("ids",candidates.map(r=>r.id).join(","));
       if (form.get("action")==="code" && executeRecaptcha) form.set("captcha",await executeRecaptcha("network_code"));
       const result = await enquire(form);
       if (result==="sent") {
         setSent(true);
         setMessage("Check your email for a six-digit code. It expires in 10 minutes.");
       } else if (result==="received") {
-        update([]);
+        update(list.filter(entry=>entry.id.startsWith("demo-")));
         setSent(false);
         setMessage("Enquiry received. FyerX will follow up by email.");
       } else setMessage(result);
@@ -65,9 +67,10 @@ export function Shortlist({item}:{item?:Item}) {
     <dialog ref={dialog} className={styles.modal}>
       <div className={styles.line}><h2>Your shortlist</h2><button aria-label="Close" onClick={()=>dialog.current?.close()}><X/></button></div>
       {!list.length && !message && <p>Use Shortlist on any profile to select up to ten people in this tab.</p>}
-      {list.map(entry=><div key={entry.id} className={styles.line}>{entry.label}
+      {list.map(entry=><div key={entry.id} className={styles.line}>{entry.label}{entry.id.startsWith("demo-") && " (example)"}
         <button aria-label={"Remove "+entry.label} disabled={busy} onClick={()=>remove(entry.id)}><X size={18}/></button></div>)}
-      {list.some(entry=>entry.id.startsWith("demo-")) ? <p>Preview only. These fictional profiles can be shortlisted for review. Enquiries are disabled for sample profiles.</p> : list.length>0 && <form onSubmit={e=>{
+      {hasExamples && <p>Use these examples to describe the experience you need. FyerX can find available candidates with similar skills.{candidates.length>0 && " Only available profiles will be included in your enquiry."}</p>}
+      {candidates.length>0 && <form onSubmit={e=>{
         e.preventDefault();
         void submit(new FormData(e.currentTarget,(e.nativeEvent as SubmitEvent).submitter));
       }}>
@@ -78,7 +81,7 @@ export function Shortlist({item}:{item?:Item}) {
         {sent && <button disabled={busy} type="button" onClick={()=>{setSent(false);setMessage("");}}>Change email or request another code</button>}
       </form>}
       <p role="status">{message}</p>
-      <Link prefetch={false} href="/contact?form=talent">Staffing Enquiry ↗</Link>
+      <Link prefetch={false} href="/contact?form=talent">{hasExamples ? "Find similar talent ↗" : "Staffing Enquiry ↗"}</Link>
     </dialog>
   </>;
 }
