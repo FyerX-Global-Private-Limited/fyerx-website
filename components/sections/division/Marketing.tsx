@@ -23,7 +23,7 @@ export function CampaignDesk() {
       <button key={name} aria-pressed={i === active} onClick={() => set(i)}>{name}</button>)}</div>
     <div className={s.spread} key={label} aria-live="polite">
       <figure className={s.artwork}>
-        <Image src={"/studio-"+active+".webp"} width={1152} height={768} alt={["Apricot headphones on a lilac plinth","Executive in conversation","Running shoe above its packaging","Printed identity and colour samples"][active]} unoptimized />
+        <Image src={"/studio-"+active+".webp"} width={1152} height={768} alt={["Apricot headphones on a lilac plinth","Executive in conversation","Running shoe above its packaging","Printed brand guidelines and colour swatches"][active]} unoptimized />
         <figcaption>{["Product launch","Account strategy","E-commerce","Visual identity"][active]}</figcaption>
       </figure>
       <div><h3>{title}</h3><p>{text}</p><small>Measure</small><strong>{measure}</strong>
