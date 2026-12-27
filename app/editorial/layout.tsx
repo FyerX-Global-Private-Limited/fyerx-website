@@ -1,3 +1,4 @@
+import { networkUser } from "@/lib/network/store";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,7 +10,7 @@ import styles from "./workspace.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Editorial workspace | FyerX Blogs",
+  title: "Editorial workspace | FyerX Workspace",
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -19,9 +20,9 @@ export default async function EditorialLayout({ children }: { children: React.Re
   return (
     <div className={styles.workspace}>
       <header className={styles.topBar}>
-        <Link href="/editorial" className={styles.logo}><span>FX</span> FyerX Blogs</Link>
+        <Link href="/editorial" className={styles.logo}><span>FX</span> FyerX Workspace</Link>
         {user && <nav aria-label="Workspace" className={styles.topNav}>
-          <DashboardNav canManageTeam={user.role === "owner"} />
+          <DashboardNav canRecruit={Boolean(await networkUser())} canManageTeam={user.role === "owner"} />
           <span className={styles.role}>{user.username} · {user.role}</span>
           <SignOut />
         </nav>}

@@ -1,0 +1,13 @@
+.area { display:grid; gap:18px; font-size:14px; overflow-wrap:anywhere; }
+.area section { background:white; padding:clamp(14px,3vw,32px); border:1px solid #eadfe6; border-radius:16px; min-width:0; }
+.area a,.area summary { font-weight:650; color:#850337; cursor:pointer; }
+.area h2 { font-size:20px; font-weight:650; margin-bottom:14px; }
+.area p { margin:12px 0; }
+.area input:not([type=checkbox]),.area textarea,.area select { display:block; margin-top:6px; border:1px solid #d1c6ce; padding:10px; width:100%; background:white; border-radius:8px; }
+.area button { background:#800038; color:white; border-radius:9px; padding:11px 16px; cursor:pointer; }
+.area button[value=withdraw] { background:white; color:#99002f; border:1px solid currentColor; }
+.area details[open] summary { margin-bottom:14px; }
+.area label { min-width:0; }
+.area form label:has(input[type=checkbox]) { display:flex; align-items:center; gap:9px; }
+.area input[type=checkbox] { flex:none; width:17px; height:17px; accent-color:#800038; }
+.area input[type=file]::file-selector-button { font-weight:650; color:#800038; cursor:pointer; margin-right:12px; }

@@ -1,0 +1,28 @@
+.list {
+  position:fixed;
+  z-index:1100;
+  background:white;
+  border:1px solid #dedce6;
+  border-radius:20px;
+  padding:7px;
+  color:#19191d;
+  font-size:16px;
+  box-shadow:0 16px 50px #241e3c26;
+  max-height:min(340px,42dvh);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.list li {
+  display:grid;
+  grid-template-columns:auto 1fr auto auto;
+  gap:12px;
+  padding:12px;
+  cursor:pointer;
+  border-radius:13px;
+  align-items:center;
+}
+.list small {color:#5c546e}
+.list li[aria-selected=true],.list li:hover {background:#f1edff}
+@media(max-width:560px){
+  .list li {font-size:14px;gap:8px;padding:11px 7px}
+}

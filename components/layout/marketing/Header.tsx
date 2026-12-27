@@ -63,6 +63,7 @@ const simpleLinks = [
   { label: "Our Work", href: "/marketing/case-studies" },
   { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
+  { label: "Network", href: "/network" },
 ];
 
 const MARKETING_CRIMSON = "#730031";

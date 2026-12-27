@@ -6,7 +6,7 @@ import disposableEmailDomains from "@/data/disposable-email-domains.json";
 
 const disposableDomains = new Set(disposableEmailDomains);
 
-function isDisposableEmail(email: string) {
+export function isDisposableEmail(email: string) {
   let domain = emailDomain(email);
   while (domain.includes(".")) {
     if (disposableDomains.has(domain)) return true;

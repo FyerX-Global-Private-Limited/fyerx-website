@@ -99,6 +99,7 @@ const simpleLinks = [
   { label: "Blueprints", href: "/technology/case-studies" },
   { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
+  { label: "Network", href: "/network" },
 ];
 
 const TECH_MENU_HOVER = TECH_PRIMARY;
