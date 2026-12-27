@@ -258,7 +258,7 @@ export default function TechnologyHeader() {
           </Link>
 
           <div className="ml-4 flex min-w-0 flex-1 items-center sm:ml-6 lg:ml-8">
-            <nav className="hidden min-w-0 md:flex items-center gap-0.5 lg:gap-1">
+            <nav className="hidden min-w-0 lg:flex items-center gap-0.5 lg:gap-1">
               <div onMouseEnter={openMenu}>
                 <button
                   type="button"
@@ -285,7 +285,7 @@ export default function TechnologyHeader() {
               ))}
             </nav>
 
-            <div className="ml-auto hidden shrink-0 items-center gap-2.5 md:flex">
+            <div className="ml-auto hidden shrink-0 items-center gap-2.5 lg:flex">
               <VisitHomeNavButton
                 color={TECH_PRIMARY}
                 hoverTextColor="#ffffff"
@@ -305,9 +305,10 @@ export default function TechnologyHeader() {
             </div>
 
             <button
-              className="ml-auto rounded-[6px] p-1.5 text-[#323338] hover:bg-[#f5f6f8] md:hidden"
+              className="ml-auto rounded-[6px] p-1.5 text-[#323338] hover:bg-[#f5f6f8] lg:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <CloseIcon /> : <HamburgerIcon />}
             </button>
@@ -316,7 +317,7 @@ export default function TechnologyHeader() {
 
         {menuOpen && (
           <div
-            className="absolute top-full right-4 left-4 z-50 sm:right-6 sm:left-6 lg:right-16 lg:left-16"
+            className="absolute hidden lg:block top-full right-4 left-4 z-50 sm:right-6 sm:left-6 lg:right-16 lg:left-16"
             onMouseEnter={cancelClose}
           >
             <ServicesMenu onClose={closeAll} />
@@ -325,7 +326,7 @@ export default function TechnologyHeader() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-[#e6e9ef] bg-white">
+        <div className="lg:hidden max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-[#e6e9ef] bg-white">
           <div className="flex flex-col px-4 py-4 sm:px-6 lg:px-16">
             <MobileMegaMenuSection
               label="Services"

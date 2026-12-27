@@ -72,7 +72,7 @@ export function Closing({ division, questions, heading, brief, children }: EndPr
           {children}
         </div>
         <div className={s.form}>
-          <ContactEnquiryForm formKey={division} title={"Talk to the FyerX " + division + " team"}
+          <ContactEnquiryForm formKey={division} title={"Talk to FyerX " + division[0].toUpperCase() + division.slice(1)}
             submitLabel="Send enquiry" className="flex min-w-0 flex-col gap-3"
             nameGridClassName="grid grid-cols-1 gap-3 sm:grid-cols-2" />
         </div>

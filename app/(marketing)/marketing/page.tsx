@@ -28,7 +28,7 @@ export default function MarketingPage() {
       <div className={s.fan}>
         {[1,0,2].map(i => {
           const work = studies[i];
-          return <Link href={"/marketing/case-studies/" + work.slug} key={work.slug}>
+          return <Link href={"/marketing/case-studies/" + work.slug} key={work.slug} aria-label={"View " + work.clientName + " campaign"}>
             <Image priority src={work.imageSrc!} width={820} height={520} alt={work.clientName} />
             <span>{work.clientName} <ArrowUpRight /></span>
           </Link>;
