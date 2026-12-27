@@ -20,6 +20,7 @@
 .float strong {color:var(--tone);font-size:clamp(32px,3.4vw,62px);line-height:1.3;letter-spacing:-.055em;animation:rise .4s both}
 .wave {position:absolute;bottom:-23px;width:130%;height:50px;animation:ripple 6s ease-in-out infinite alternate}
 .wave i {position:absolute;inset:0;border-radius:50%;border:1px solid var(--tone);opacity:.24}
+.art {padding-bottom:88px}
 .plot {display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:26px 0}
 .plot i {border-radius:6px;aspect-ratio:2;background:linear-gradient(115deg,#ac90ff,#693ce5);transition:background-color .35s,transform .35s}
 .plot i[data-alert=true] {background:#ff8b58;transform:scale(.84)}
@@ -35,7 +36,9 @@
 .rows [data-done=true] i {background:var(--tone);color:white;border-color:transparent}
 .rows sub {display:block;position:static;font-size:13px;font-weight:400;line-height:1.5;color:#555;margin-top:3px}
 .rows time {margin-left:auto;font-size:13px}
-.talent {padding-bottom:128px}
+.talent {padding-bottom:146px}
+.talent .float {max-width:205px}
+.talent .sheet {padding-right:clamp(14px,1.6vw,28px)}
 .talent .sheet {padding-bottom:38px}
 .talent .sheet>b {font-size:14px}
 .talent .float {width:40%}
@@ -44,7 +47,7 @@
 .funnel>div {margin-top:32px;font-size:17px}
 .funnel .track {height:16px}
 .funnel i {background:linear-gradient(90deg,#ffad4a,#ff5386,#8738da)}
-.demand {padding-bottom:136px}
+.demand {padding-bottom:156px}
 .fields .inner h2 {max-width:26ch}
 .selector {display:flex;gap:10px;flex-wrap:wrap;margin:35px 0 18px}
 .selector button {padding:12px 18px;display:inline-flex;align-items:center;gap:10px;border-radius:40px;border:1px solid #ccc;transition:background .4s}
@@ -70,7 +73,7 @@
   .sheet {animation-name:rise;animation-range:entry 0% entry 55%}
 }
 @media(max-width:1100px) {
-  .talent,.demand {padding-right:0;padding-bottom:130px}
+  .talent,.demand {padding-right:0;padding-bottom:156px}
   .talent .float,.demand .float {bottom:6px}
   .forecast div b {float:none;display:block}
 }
@@ -84,7 +87,7 @@
   .selector button {padding:10px 13px;font-size:14px}
 }
 @media(max-width:560px) {
-  .art,.talent,.demand {padding:8px 0 125px}
+  .art,.talent,.demand {padding:8px 0 143px}
   .art .float,.talent .float,.demand .float {width:49%;padding:14px 8px 34px;font-size:13px}
   .rows button {flex-wrap:wrap;gap:6px}
   .rows time {width:100%;padding-left:30px}

@@ -139,7 +139,7 @@
 .faq summary::-webkit-details-marker {display: none}
 .faq details[open] svg {transform: rotate(45deg)}
 .faq p {font-size: 17px; animation: arrive .4s}
-.contact section {padding-block: 0}
+.home .contact section {padding-block:0;width:100%;max-width:100%;left:auto;translate:none;transform:none}
 .contact section>div {width: min(1320px,92%); margin: auto}
 .footer {background: linear-gradient(90deg,#6249ff,#fb4c94,#ff8d24); padding-top: 5px}
 @keyframes drift {to {transform: scale(1.045)}}

@@ -37,8 +37,8 @@ export function Trace() {
         </ol>
         <div className={s.traceResult}>
           <p className={s.explain}>{current.note}</p>
-          <div><strong>{index===1 ? 0 : 1}</strong> SAP orders created</div>
-          <div><strong>{index===1 ? 1 : 0}</strong> Manual corrections needed</div>
+          <div><strong>{index===1 ? 0 : 1}</strong> Orders in SAP</div>
+          <div><strong>{index===1 ? 1 : 0}</strong> Manual corrections</div>
         </div>
       </div>
       <a className={s.more} href="/technology/services/enterprise-platforms/enterprise-automation-integration">Enterprise integration <ArrowUpRight /></a>
