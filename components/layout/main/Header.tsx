@@ -19,6 +19,7 @@ import {
   CategoryThumb,
   MobileMegaMenuSection,
 } from "@/components/layout/shared/MobileMegaMenuSection";
+import { talentNavigation } from "@/lib/hire-menu";
 import { TALENT_ACCENT, TALENT_PRIMARY } from "@/lib/talent-brand";
 import { TECH_ACCENT, TECH_PRIMARY } from "@/lib/technology-brand";
 import { encodePublicSrc } from "@/lib/public-src";
@@ -127,8 +128,6 @@ const capabilityCols: ConsultingCol[] = [
 const simpleLinks = [
   { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
-  { label: "Network", href: "/network" },
-  { label: "Hire", href: "/offshore-staffing" },
 ];
 
 type MenuCategory = {
@@ -157,6 +156,7 @@ function CategoryMenu({
   onClose,
   heading,
   headingSubtitle,
+  detailHeading = "Service Details",
   headingIcon = "megaphone",
   headingImage,
   platformStyle = false,
@@ -171,6 +171,7 @@ function CategoryMenu({
   onClose: () => void;
   heading?: string;
   headingSubtitle?: string;
+  detailHeading?: string;
   headingIcon?: IconName;
   headingImage?: string;
   platformStyle?: boolean;
@@ -228,6 +229,9 @@ function CategoryMenu({
                 <button
                   key={cat.label}
                   type="button"
+                  onPointerEnter={detailHeading !== "Service Details" ? event => {
+                    if (event.pointerType === "mouse") setActive(i);
+                  } : undefined}
                   onClick={() => setActive(i)}
                   aria-pressed={active === i}
                   className={`flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-[12px] px-2.5 py-2.5 text-left transition-colors duration-100 lg:gap-3 lg:px-3 ${
@@ -260,7 +264,7 @@ function CategoryMenu({
           {/* Right — Service Details */}
           <div className="min-w-0 flex-1 pl-5 lg:pl-8" style={{ ["--menu-hover" as string]: hoverColor }}>
             <p className="mb-0 text-[13px] font-normal uppercase leading-[1.5] tracking-[0.06em] text-[#7c7b7b]">
-              Service Details
+              {detailHeading}
             </p>
             <p className="mb-5 mt-3 text-[13px] leading-snug text-[#676879] [overflow-wrap:anywhere]">
               {category.label}
@@ -366,7 +370,7 @@ export default function MainHeader() {
   const network = pathname === "/network" || pathname.startsWith("/hire/") || pathname.startsWith("/offshore-staffing") || pathname.includes("/offshore-it-staffing");
   const [openMenu, setOpenMenu]   = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<"Marketing" | "Talent" | "Technology" | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<"Marketing" | "Talent" | "Technology" | "Network" | "Hire" | null>(null);
   const [scrolled, setScrolled]   = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -451,6 +455,50 @@ export default function MainHeader() {
                   {item.label}
                 </Link>
               ))}
+              {talentNavigation.map(({label, heading, headingSubtitle, headingImage, menu}) => {
+                const expanded = openMenu === label;
+                const active = label === "Network" ? isActive("/network") : network && !isActive("/network");
+                return (
+                  <div
+                    key={label}
+                    className="flex h-[60px] items-center"
+                    onPointerEnter={event => { if (event.pointerType === "mouse") open(label); }}
+                    onBlur={event => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) {
+                        setOpenMenu(current => current === label ? null : current);
+                      }
+                    }}
+                    onKeyDown={event => {
+                      if (event.key === "Escape") {
+                        setOpenMenu(null);
+                        event.currentTarget.querySelector("button")?.focus();
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className={navLinkClass(menu.visitHomeHref)}
+                      style={expanded || active ? {backgroundColor: menu.activeItemBg, color: menu.hoverColor} : undefined}
+                      aria-expanded={expanded}
+                      aria-controls={expanded ? label + "-panel" : undefined}
+                      onClick={event => {
+                        if (expanded && (event.detail === 0 || (event.nativeEvent as PointerEvent).pointerType === "touch")) setOpenMenu(null);
+                        else open(label);
+                      }}
+                    >
+                      {label} <ChevronDown open={expanded} />
+                    </button>
+                    {expanded && (
+                      <div id={label + "-panel"} onMouseEnter={cancelClose}
+                        className="absolute top-full right-16 left-16 z-50 [@media(max-height:540px)]:max-h-[calc(100dvh-60px)] [@media(max-height:540px)]:overflow-y-auto">
+                        <CategoryMenu {...menu} platformStyle onClose={closeAll}
+                          heading={heading} headingImage={headingImage} headingSubtitle={headingSubtitle}
+                          detailHeading={label === "Hire" ? "Hiring options" : "Explore profiles"} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </nav>
 
             {/* Desktop CTA — Get Started */}
@@ -600,6 +648,14 @@ export default function MainHeader() {
               </Link>
             ))}
 
+            {talentNavigation.map(({label, menu}) => (
+              <MobileMegaMenuSection key={label} label={label} {...menu}
+                activeClass={label === "Hire" ? "bg-[#fce8ef] text-[#730031]" : "bg-[#eee9ff] text-[#483495]"}
+                expanded={mobileExpanded === label}
+                onToggle={() => setMobileExpanded(current => current === label ? null : label)}
+                onClose={closeAll}
+              />
+            ))}
             <div className="mt-3 pt-3">
               <PrimaryCtaLink color={network ? "#151515" : undefined} href={network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
                 Get Started
