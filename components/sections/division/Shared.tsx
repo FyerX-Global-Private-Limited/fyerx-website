@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import { headers } from "next/headers";
 import { ArrowUpRight, ArrowRight, Plus, MessagesSquare, Route, CalendarCheck } from "lucide-react";
@@ -40,7 +41,7 @@ export function Directory({ division, title }: { division: ServiceDivision; titl
       <div className={s.directoryGrid}>
         {groups.map(group => <div key={group}><h3>{group}</h3>
           {links.filter(service => service.category === group).map(service =>
-            <Link key={service.path} href={service.path}>{service.label}<ArrowUpRight /></Link>)}
+            <Link key={service.path} href={service.path}><BrandLogo label={service.label} size={24} gap={6} badge/>{service.label}<ArrowUpRight /></Link>)}
         </div>)}
       </div>
     </div>

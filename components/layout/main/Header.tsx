@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ServiceMark } from "@/components/ui/ServiceMark";
 
 import type { LucideIcon } from "lucide-react";
@@ -281,7 +282,7 @@ function CategoryMenu({
                     className="flex min-w-0 items-center gap-3 py-1.5 text-[14px] font-normal leading-snug text-[#323338] transition-colors duration-100 hover:text-[var(--menu-hover)]"
                   >
                     <span className="shrink-0">
-                      {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
+                      <BrandLogo label={item.label} size={28}>{item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}</BrandLogo>
                     </span>
                     <span className="min-w-0 [overflow-wrap:anywhere]">{item.label}</span>
                   </Link>
@@ -355,7 +356,7 @@ function CategoryMenu({
                   className="flex items-center gap-2 py-0.5 text-[14px] font-medium text-[#323338]
                              transition-colors duration-100 hover:text-[#5c4fe0]"
                 >
-                  {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
+                  <BrandLogo label={item.label} size={28}>{item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}</BrandLogo>
                   {item.label}
                 </Link>
               </li>

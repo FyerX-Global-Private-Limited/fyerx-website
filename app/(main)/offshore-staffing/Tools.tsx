@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {useState} from "react";
 import type {Offering} from "@/data/offshore";
 import c from "./Landing.module.css";
@@ -57,7 +58,7 @@ export function Builder({choices}:{choices:Offering[]}){
     <div className={c.pills}>{choices.map(({label})=><button key={label} aria-pressed={selection.includes(label)} onClick={()=>{
       setMessage("");
       setSelection(selection.includes(label)?selection.filter(v=>v!==label):[...selection,label])
-    }}>{label}</button>)}</div>
+    }}><BrandLogo label={label} size={24} gap={4} badge/>{label}</button>)}</div>
     <label>Team size and first deliverable<textarea value={scope} onChange={e=>setScope(e.target.value)} placeholder="Two developers to move our service catalogue to a new instance"/></label>
     <label>Working hours and start date<input value={hours} onChange={e=>setHours(e.target.value)} placeholder="9–11 am London time from 1 March"/></label>
     <p className={c.brief}>{brief}</p>

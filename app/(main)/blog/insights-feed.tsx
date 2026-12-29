@@ -27,7 +27,9 @@ export function feedMetadata({ topic, featured, query }: Feed): Metadata {
     ? "Selected FyerX articles on talent, marketing and technology."
     : "Practical perspectives on talent, marketing and technology.";
   const { page, size, total } = blogCardPagination({ topic, featured }, query);
-  const title = featured ? "Featured Blogs | FyerX" : topic ? `${insightTopics[topic].label} | FyerX Blogs` : "FyerX Blogs";
+  const title = featured ? "Featured IT, Hiring & Marketing Articles | FyerX"
+    : topic ? `${insightTopics[topic].label} | FyerX`
+    : "IT Services, Recruitment & Marketing Blog | FyerX";
   return {
     title: page > 1 ? `${title} – Page ${page}` : title,
     description,

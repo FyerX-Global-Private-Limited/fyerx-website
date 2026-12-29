@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import type {HiringRole} from "@/lib/network/roles";
 import Image from "next/image";
 import d from "./details.module.css";
@@ -101,7 +102,7 @@ export function Library({groups}:{groups:{title:string;items:string[][]}[]}){
     <div key={active} className={d.books}>
       {groups[active].items.map(([label,name,url])=>
         <a key={name} href={url} rel="noopener" target="_blank">
-          <span><Icon size={26}/>{label}</span><strong>{name}</strong>
+          <span><BrandLogo label={label} size={28}><Icon size={26}/></BrandLogo>{label}</span><strong>{name}</strong>
           <small>{active===3?"View events":"Explore "+labels[active].toLowerCase()} <ArrowUpRight size={18}/></small>
         </a>)}
     </div>
@@ -130,7 +131,7 @@ export function SkillMap({role}:{role:HiringRole}){
         <button key={title} aria-pressed={selection===i} onClick={()=>setSelection(i)}><Symbol/>{title}<ArrowRight size={18}/></button>)}</div>
       <div key={name} data-focus={selection}>
         <Icon size={42}/><h3>{name}</h3><p>{brief}</p>
-        <div>{skills.map(skill=><a key={skill} href={"/network?q="+encodeURIComponent(skill)+"#directory"}>{skill}<ArrowUpRight size={16}/></a>)}</div>
+        <div>{skills.map(skill=><a key={skill} href={"/network?q="+encodeURIComponent(skill)+"#directory"}><BrandLogo label={skill} size={22} gap={1} badge/>{skill}<ArrowUpRight size={16}/></a>)}</div>
       </div>
     </div>
   </section>;

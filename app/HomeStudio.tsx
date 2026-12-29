@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
@@ -170,7 +171,7 @@ function Industry({ panel, setPanel }: { panel: number; setPanel: (i: number) =>
           <p>{scenario.description}</p>
           <ol>{scenario.steps.map(step => <li key={step}><Check />{step}</li>)}</ol>
           <div className={s.metric}><small>What to measure</small>{scenario.metric}</div>
-          <a href={"/technology/services/" + scenario.href}>{scenario.link}<ArrowUpRight /></a>
+          <a href={"/technology/services/" + scenario.href}><BrandLogo label={scenario.link} size={26} gap={4} badge/>{scenario.link}<ArrowUpRight /></a>
         </div>
       </div></div>
     </div>
@@ -269,7 +270,7 @@ export function Systems() {
       <div className={s.label}>Enterprise integration</div>
       <h2>One order across three systems</h2>
       <ol>{orderFlow.map(([platform,heading,detail])=><li key={platform}>
-        <b>{platform}</b><h3>{heading}</h3><p>{detail}</p>
+        <b><BrandLogo label={platform} size={34} gap={10} badge/>{platform}</b><h3>{heading}</h3><p>{detail}</p>
       </li>)}</ol>
       <Link href="/technology#order-trace">Try the order simulator <ArrowRight /></Link>
     </div>

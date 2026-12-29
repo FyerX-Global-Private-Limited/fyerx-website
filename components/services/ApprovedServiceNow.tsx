@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import "./approved-servicenow.css";
 
 export default function ApprovedServiceNow() {
@@ -14,7 +15,7 @@ export default function ApprovedServiceNow() {
         <div className="covergrid">
           <div>
             <span className="tag">
-              FyerX Technology
+              <BrandLogo label="ServiceNow" size={32} gap={8} badge/>FyerX Technology
             </span>
             <h1>
               ServiceNow consulting &amp; implementation services

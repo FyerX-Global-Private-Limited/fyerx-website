@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ClipboardCheck, MessagesSquare, Layers3 } from "lucide-react";
@@ -47,7 +48,7 @@ export function HiringHero({image,role,page,crumbs}:Props) {
       <div className={h.copy}>
         {crumbs && <nav aria-label="Breadcrumb">{crumbs.map(([name,url])=>
           <Link key={url} href={url}>{name}</Link>)}</nav>}
-        <div className={h.label}>{page?.tool ? "Hiring tools" : page ? "Offshore hiring" : "FyerX hiring guide"}</div>
+        <div className={h.label}><BrandLogo label={role?.specialty} size={38} gap={6} badge/>{page?.tool ? "Hiring tools" : page ? "Offshore hiring" : "FyerX hiring guide"}</div>
         <h1>{title} <em>{page?.accent ?? "in India"}</em></h1>
         <p>{page?.description ?? role?.brief}</p>
         <div className={h.actions}>
@@ -95,7 +96,7 @@ export function HiringHero({image,role,page,crumbs}:Props) {
     </div>
     {role && <div className={h.rail}>
       <div><b>Explore skills</b>
-        {focus.map(skill=><Link key={skill} href={"/network?q="+encodeURIComponent(skill)}>{skill}<ArrowUpRight size={16}/></Link>)}
+        {focus.map(skill=><Link key={skill} href={"/network?q="+encodeURIComponent(skill)}><BrandLogo label={skill} size={23} gap={1} badge/>{skill}<ArrowUpRight size={16}/></Link>)}
       </div>
     </div>}
   </div>;

@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {findRole} from "@/lib/network/roles";
 import Link from "next/link";
 import Image from "next/image";
@@ -41,7 +42,7 @@ export function Cards({profiles,compact=false}:{profiles:Profile[];compact?:bool
       <div className={s.meta}><span><MapPin size={15}/>{p.city}</span><span><Clock3 size={15}/>{p.years} yrs</span></div>
       {compact && <strong className={s.work}>Project highlight</strong>}
       <p>{p.project}</p>
-      <div className={s.tags}>{(compact?[...new Set(p.skills.split(",").map(skill=>skill.trim()))].slice(0,3):p.skills.split(",")).map((skill,i)=><span key={i}>{skill.trim()}</span>)}</div>
+      <div className={s.tags}>{(compact?[...new Set(p.skills.split(",").map(skill=>skill.trim()))].slice(0,3):p.skills.split(",")).map((skill,i)=><span key={i}><BrandLogo label={skill.trim()} size={15} gap={4}/>{skill.trim()}</span>)}</div>
       <details className={s.more}>
         <summary>View profile</summary>
         {compact && <p>{[...new Set(p.skills.split(",").map(skill=>skill.trim()))].join(" · ")}</p>}

@@ -189,7 +189,7 @@
   .flow li {border-top:none;border-left:1px solid;padding:0 0 35px 40px;margin-left:20px}
   .flow li:before {float:left;transform:none;margin-left:-62px;width:42px;height:42px}
   .trace li {padding:0 0 35px 90px;min-height:102px}
-  .trace svg {position:absolute;left:0;top:0}
+  .trace svg, .trace li > img {position:absolute!important;left:0;top:0}
   .trace li:not(:last-child):after {top:70px;bottom:0;left:35px;width:2px;height:auto}
   .campaign,.search {gap:20px}
 }

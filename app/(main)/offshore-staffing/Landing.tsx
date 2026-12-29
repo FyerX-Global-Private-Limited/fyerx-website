@@ -1,3 +1,5 @@
+import {staffingTitle} from "@/lib/hiring-titles";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {BuyerGuide} from "../hire/BuyerGuide";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,12 +36,8 @@ function lookup(path:string){
 
 export async function metadataFor(path:string){
   const page=lookup(path);
-  const role=page.role && findRole(page.role);
+  const title=staffingTitle(page);
   const usa=path==="/us/offshore-it-staffing";
-  const title=(usa ? "Offshore IT Staffing Services for US Companies"
-    : page.city ? "Offshore IT Staffing for "+page.label+" | Hire in India"
-    : role ? "Hire offshore "+role.title+(page.us?" for US teams":" in India")
-    : page.label+(page.tool?" for offshore IT staffing":" in India"))+" | FyerX";
   const description=usa
     ? "Hire offshore IT staff in India for US projects. Compare individual consultants and dedicated teams, plan US working hours and estimate monthly staffing costs."
     : page.description;
@@ -66,7 +64,7 @@ function Directory({page}:{page:Offering}){
       <summary>{name}</summary>
       <div>{items.map(item=><Link prefetch={false} key={item.path} href={item.path} aria-current={item===page?"page":undefined}>
         {item.city&&<Image unoptimized width={44} height={44} src={picture(item)} alt=""/>}
-        {item.label}<ArrowUpRight size={18}/></Link>)}</div>
+        <BrandLogo label={item.label} size={24} gap={2} badge/>{item.label}<ArrowUpRight size={18}/></Link>)}</div>
     </details>)}</div>
   </section>
 }

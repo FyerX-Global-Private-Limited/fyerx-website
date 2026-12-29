@@ -1,3 +1,5 @@
+import {networkTitle} from "@/lib/hiring-titles";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {ProfileGuide} from "./ProfileGuide";
 import {DirectoryHero} from "./DirectoryHero";
 import {StaffingLogos, Highlights, Resources} from "./Showcase";
@@ -14,8 +16,9 @@ import s from "./network.module.css";
 export const dynamic = "force-dynamic";
 type Props = {searchParams: Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({searchParams}:Props) {
+  const title=networkTitle(await searchParams);
   return {
-    title:"IT Talent Network in India | Compare Developer Profiles | FyerX",
+    title:{absolute:title},openGraph:{title},twitter:{title},
     description:"Search by skills, experience and availability. Shortlist specialists for India hiring and offshore projects and request introductions through FyerX.",
     alternates:{canonical:"/network"},robots:{index:!(await isNetworkPreview()) && !Object.keys(await searchParams).length,follow:true}
   };
@@ -43,7 +46,7 @@ export default async function Network({searchParams}:Props) {
         <div className={s.quick}>
           <Link href="/network#directory" aria-current={!filters.role&&!filters.q?"page":undefined}>All profiles</Link>
           {["data-scientists","servicenow-developers","sap-consultants","salesforce-developers","machine-learning-engineers","backend-developers"].map(slug=>
-            <Link prefetch={false} key={slug} aria-current={filters.role===slug?"page":undefined} href={"/network?role="+slug}>{roles.find(r=>r.slug===slug)?.specialty}</Link>)}
+            <Link prefetch={false} key={slug} aria-current={filters.role===slug?"page":undefined} href={"/network?role="+slug}><BrandLogo label={roles.find(r=>r.slug===slug)?.specialty} size={22} gap={5} badge/>{roles.find(r=>r.slug===slug)?.specialty}</Link>)}
         </div>
         <div className={s.filters}>
           <label>Specialty<select form="filter" name="role" defaultValue={filters.role}><option value="">All specialties</option>

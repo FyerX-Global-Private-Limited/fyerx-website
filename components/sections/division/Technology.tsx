@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useState } from "react";
 import { ArrowUpRight, Database, Workflow, Boxes, UserRoundCheck } from "lucide-react";
 import s from "./division.module.css";
@@ -31,7 +32,8 @@ export function Trace() {
         <ol className={s.trace}>
           {[Database,Workflow,Boxes,UserRoundCheck].map((Icon,i) =>
             <li key={i} data-alert={index > 0 && index === i}>
-              <Icon /><small>{["Salesforce", "Integration", "SAP", "Resolution"][i]}</small>
+              <BrandLogo label={["Salesforce", "", "SAP", ""][i]} size={70} badge><Icon /></BrandLogo>
+              <small>{["Salesforce", "Integration", "SAP", "Resolution"][i]}</small>
               <strong>{current.steps[i]}</strong>
             </li>)}
         </ol>
