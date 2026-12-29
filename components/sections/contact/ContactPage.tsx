@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronRight as ChevronRightIcon } from "lucide-react";
-import c from "../division/Studio.module.css";
+import Image from "next/image";
+import c from "./Contact.module.css";
 import {
   BRAND,
   ContactEnquiryForm,
@@ -108,96 +109,44 @@ const containerCls = "mx-auto w-full min-w-0 max-w-6xl";
 /* Hero                                                           */
 /* ============================================================= */
 
-function Ribbons() {
-  return (
-    <svg
-      aria-hidden="true"
-      className={c.ribbons}
-      viewBox="0 0 480 220"
-      fill="none"
-    >
-      {["#353ba7", "#046554", "#ffc900", "#990043"].map((color, i) => (
-        <path
-          key={color}
-          pathLength="1"
-          stroke={color}
-          strokeWidth="17"
-          strokeLinecap="round"
-          style={{ animationDelay: i * 90 + "ms" }}
-          d={
-            "M20 " +
-            (85 + i * 24) +
-            " C130 " +
-            (85 + i * 24) +
-            " 110 " +
-            (15 + i * 24) +
-            " 200 " +
-            (15 + i * 24) +
-            " S310 " +
-            (128 + i * 24) +
-            " 370 " +
-            (128 + i * 24) +
-            " Q420 " +
-            (128 + i * 24) +
-            " 455 " +
-            (65 + i * 24)
-          }
-        />
-      ))}
-    </svg>
-  );
-}
 const topics = {
-  technology: [
-    "Build a digital product",
-    "Software, cloud, AI and platform support",
-  ],
-  talent: [
-    "Hire a global team",
-    "Specialist recruitment and workforce planning",
-  ],
-  marketing: [
-    "Plan a campaign",
-    "Brand, search, paid media and lead generation",
-  ],
-  job: ["Explore a career", "Applications and opportunities at FyerX"],
+  technology: ["Plan a technology project", "ServiceNow, SAP, cloud and AI", "What do you want to build?", "Tell us which systems you use and what needs to change."],
+  talent: ["Hire specialists", "Contract, permanent and offshore roles", "Who do you need on your team?", "Include the role, location and the date you need someone to start."],
+  marketing: ["Plan a campaign", "Search, paid media and brand strategy", "Who are you trying to reach?", "Tell us what you sell, where your buyers are and what you want them to do."],
+  job: ["Explore careers", "Apply for a role with FyerX or our clients", "What’s your next role?", "Share your recent work, preferred location and availability."],
 };
+
 function ContactHub({ onSelect }: { onSelect: (key: FormKey) => void }) {
+  const [preview, setPreview] = useState<FormKey>("technology");
   return (
     <section className={c.hub}>
       <div>
         <small>Contact FyerX</small>
-        <h1>What are you working on?</h1>
-        <p>Choose a team to open the right enquiry form.</p>
-        <Ribbons />
+        <h1>Who would you like to <em>talk to?</em></h1>
+        <div className={c.strip} aria-hidden="true">
+          {FORM_ORDER.map(key => (
+            <div key={key} data-open={key===preview}>
+              <Image src={FORM_CONFIG[key].image.src} alt="" fill sizes="(max-width: 750px) 55vw, 360px" />
+            </div>
+          ))}
+        </div>
       </div>
-      <div>
-        {FORM_ORDER.map((key, i) => (
-          <button
-            key={key}
-            type="button"
-            style={{ animationDelay: i * 65 + "ms" }}
-            onClick={() => onSelect(key)}
-          >
-            <span
-              style={{
-                background: FORM_CONFIG[key].tint,
-                color: FORM_CONFIG[key].onTint,
-              }}
-            >
+      <div className={c.choices}>
+        {FORM_ORDER.map(key => (
+          <button key={key} type="button" onMouseEnter={()=>setPreview(key)}
+            onFocus={()=>setPreview(key)} onClick={()=>onSelect(key)}>
+            <span style={{background:FORM_CONFIG[key].tint,color:FORM_CONFIG[key].onTint}}>
               {FORM_CONFIG[key].icon}
             </span>
-            <span>
-              {topics[key][0]}
-              <em>{topics[key][1]}</em>
-            </span>
-            ↗
+            <span>{topics[key][0]}<small>{topics[key][1]}</small></span>
+            <ChevronRightIcon />
           </button>
         ))}
       </div>
     </section>
   );
 }
+
 function ContactForm({
   config,
   onBack,
@@ -205,6 +154,8 @@ function ContactForm({
   config: FormConfig;
   onBack: () => void;
 }) {
+  const [choices, setChoices] = useState<string[]>([]);
+  const latest = choices.at(-1);
   return (
     <section
       id="contact-enquiry"
@@ -213,7 +164,7 @@ function ContactForm({
       <div
         className={`${containerCls} grid grid-cols-1 overflow-hidden rounded-2xl border border-[#e6e9ef] shadow-[0_12px_40px_rgba(11,46,89,0.06)] sm:rounded-[28px] sm:shadow-[0_20px_60px_rgba(11,46,89,0.08)] lg:grid-cols-2`}
       >
-        <div className="order-1 min-w-0 p-4 sm:p-6 lg:p-8">
+        <div className={c.form}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
@@ -234,19 +185,31 @@ function ContactForm({
           </div>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-[#3d4a5c]">
-            {config.formSubheading}
+            {topics[config.key][3]}
           </p>
 
           <div className="mt-5 border-t border-[#e6e9ef]" />
 
           <ContactEnquiryForm
             formKey={config.key}
+            onChoices={setChoices}
+            submitLabel={config.key === "job" ? "Submit application" : "Send enquiry"}
             className="mt-5 flex min-w-0 flex-col gap-4"
           />
         </div>
 
-        <aside className="hidden self-center p-8 lg:block">
-          <Ribbons />
+        <aside className={c.portrait}>
+          <Image src={config.image.src} alt="" fill sizes="(min-width:1024px) 560px, 100vw" priority />
+          <div>
+            <h1>{topics[config.key][2]}</h1>
+            <div className={c.summary} key={latest ?? "team"}>
+              <span style={{background:config.tint,color:config.onTint}}>{config.icon}</span>
+              <div>
+                <small>{latest ? (config.key==="job" ? "Team interest" : "Your enquiry") : "FyerX Global"}</small>
+                <strong>{latest ?? config.tabLabel}{choices.length>1 && " +"+(choices.length-1)}</strong>
+              </div>
+            </div>
+          </div>
         </aside>
       </div>
     </section>

@@ -394,6 +394,7 @@ type ContactEnquiryFormProps = {
   title?: string;
   nameGridClassName?: string;
   submitLabel?: string;
+  onChoices?: (choices: string[]) => void;
 };
 
 export function ContactEnquiryForm({
@@ -402,6 +403,7 @@ export function ContactEnquiryForm({
   title,
   nameGridClassName = "grid grid-cols-2 gap-3",
   submitLabel,
+  onChoices,
   usOffer,
 }: ContactEnquiryFormProps) {
   const router = useRouter();
@@ -441,11 +443,10 @@ export function ContactEnquiryForm({
   }, [formKey, defaultCountry, usOffer]);
 
   const toggleOption = (opt: string) => {
-    setSelected((prev) => {
-      const next = prev.includes(opt) ? prev.filter((o) => o !== opt) : [...prev, opt];
-      if (next.length > 0) setHelpError(false);
-      return next;
-    });
+    const next = selected.includes(opt) ? selected.filter(o => o !== opt) : [...selected, opt];
+    setSelected(next);
+    onChoices?.(next);
+    if (next.length > 0) setHelpError(false);
   };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
