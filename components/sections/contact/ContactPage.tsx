@@ -178,6 +178,7 @@ function ContactForm({
         <div className={c.form}>
           <h2>{config.key==="job"?"Your application":"Your details"}</h2>
           <ContactEnquiryForm
+            nameGridClassName="grid grid-cols-1 gap-3 sm:grid-cols-2"
             formKey={config.key}
             initialMessage={locations ? "Project locations: "+locations : ""}
             onChoices={setChoices}
