@@ -153,8 +153,13 @@ export default function Atlas(){
     };
   },[active,paused]);
 
-  const time=(zone:string)=>today===undefined?"– –":new Date(today+(minutes-330)*60000)
-    .toLocaleTimeString("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit"});
+  function time(zone:string) {
+    if(today===undefined) return "– –";
+    const instant=new Date(today+(minutes-330)*60000);
+    const local=instant.toLocaleTimeString("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit"});
+    const day=instant.toLocaleDateString("en-GB",{timeZone:zone});
+    return day===new Date(today).toLocaleDateString("en-GB",{timeZone:"UTC"}) ? local : "Yesterday · "+local;
+  }
   return <section className={s.world} id="global">
     <div className={s.inner}>
       <div className={s.map}>

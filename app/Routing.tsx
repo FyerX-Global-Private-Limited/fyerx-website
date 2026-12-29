@@ -37,7 +37,7 @@ export function Routing({cloud=false}:{cloud?:boolean}){
       </div>
       {cloud ? <div className={s.release} aria-live="polite">
         <small>Projected orders per hour</small>
-        <h3>{share===100?"Cloud cutover":share===0?"Original checkout":"Split traffic"}</h3>
+        <h3>{share===100?"Cloud cutover":share===0?"Rolled back":"Split traffic"}</h3>
         {["Original checkout","Cloud checkout"].map((name,i)=>{
           const percent=i?share:100-share;
           return <div key={name} className={s.lane}>
