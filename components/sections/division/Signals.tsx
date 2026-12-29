@@ -39,42 +39,6 @@ export function HiringTimeline() {
   </div>;
 }
 
-export function InvoiceFlow() {
-  const [volume,setVolume] = useState(1000);
-  const [review,setReview] = useState(15);
-  const exceptions = volume * review / 100;
-  const matched = volume - exceptions;
-  return <section className={s.flow} id="invoice">
-    <div className={s.layout}>
-      <div>
-        <div className={s.kicker}>AI in finance operations</div>
-        <h2>Which invoices need a second look?</h2>
-        <p>AI reads each invoice. Software checks it against purchase orders and goods receipts. Finance sees the price differences, missing records and duplicate charges that need a decision.</p>
-        <label>Monthly invoices <b>{volume.toLocaleString("en-IN")}</b>
-          <input type="range" min="500" max="10000" step="500" value={volume} onChange={e=>setVolume(+e.target.value)} />
-        </label>
-        <label>Share needing review <b>{review}%</b>
-          <input type="range" min="0" max="100" step="5" value={review} onChange={e=>setReview(+e.target.value)} />
-        </label>
-        <a href="/technology/services/data-ai/ai-enablement">Explore AI engineering <ArrowUpRight /></a>
-      </div>
-      <div className={s.art}>
-        <div className={s.sheet}>
-          <div className={s.top}><Files /> Invoice routing <span>Estimate</span></div>
-          <div className={s.plot} aria-hidden="true">
-            {Array.from({length:100},(_,i) => <i key={i} data-alert={i>=100-review} style={{transitionDelay:(i%10)*18+"ms"}} />)}
-          </div>
-          <div className={s.legend} aria-live="polite">
-            <div><strong>{matched.toLocaleString("en-IN")}</strong>Matched</div>
-            <div><strong>{exceptions.toLocaleString("en-IN")}</strong>For review</div>
-          </div>
-        </div>
-        <div className={s.float}><ShieldCheck /><strong>{100-review}%</strong>Match rate<Wave /></div>
-      </div>
-    </div>
-  </section>;
-}
-
 export function Demand({visits,leads,qualified,fit}:{visits:number;leads:number;qualified:number;fit:number}) {
   return <div className={s.demand}>
     <div className={s.sheet}>

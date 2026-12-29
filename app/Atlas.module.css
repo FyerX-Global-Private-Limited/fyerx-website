@@ -1,65 +1,52 @@
-.atlas {
-  color:white;
-  background:radial-gradient(ellipse at 78% 60%,#36247d 0%,transparent 47%),
-    radial-gradient(ellipse at 91% 105%,#822454,transparent 37%),#0e0d20;
-  overflow:hidden;
+.world {
+  position:relative;
+  isolation:isolate;
+  text-align:center;
+  padding:clamp(38px,4.1vw,78px) 0 26px;
+  background:radial-gradient(ellipse at 18% 69%,#e9e5ff88,transparent 40%),radial-gradient(ellipse at 80% 65%,#ffebe691,transparent 34%),white;
 }
-.layout {
-  width:min(88%,1340px);
-  margin:auto;
-  display:grid;
-  grid-template-columns:48% 52%;
-  align-items:center;
+.world:before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(#8268b733 1px,transparent 1.4px) 0 0/38px 38px;
+  mask-image:linear-gradient(90deg,#000,transparent 32% 68%,#000);
 }
-.content {padding:clamp(54px,6vw,100px) 0 40px; position:relative; z-index:1}
-.eyebrow {
-  display:flex;
-  gap:14px;
-  align-items:center;
-  font:500 13px var(--font-geist-mono),monospace;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  margin-bottom:32px;
+.world.world h1 {font-size:clamp(46px,5.35vw,94px);line-height:1.01;letter-spacing:-.058em}
+.world em {font:italic 1.06em/1.03 Georgia,serif;background:linear-gradient(110deg,#5424bd,#ae0052 72%,#d04c18);color:transparent;background-clip:text}
+.world.world p {max-width:680px;width:88%;margin:20px auto 24px;color:#464154;line-height:1.45}
+.actions {display:flex;align-items:center;justify-content:center;gap:20px}
+.world .actions a {display:flex;gap:12px;align-items:center;padding:14px 0}
+.world .actions a:first-child {color:white;background:#181521;border-radius:40px;padding:15px 22px}
+.stage {position:relative;width:min(86vw,1150px);margin:0 auto;height:min(33vw,435px)}
+.stage canvas {width:100%;position:absolute;left:0;top:0;mask-image:linear-gradient(#000 0% 49%,transparent 80%);cursor:grab;touch-action:pan-y}
+.stage canvas:active {cursor:grabbing}
+.pin {
+  position:absolute;translate:-50% -50%;display:grid;place-items:center;
+  width:clamp(48px,4.8vw,76px);aspect-ratio:1;background:white;border:2px solid #ffffffc9;border-radius:50%;
+  box-shadow:0 6px 24px #37206326,inset 0 -3px 8px #18005e12;
+  animation:drift 5s infinite alternate ease-in-out;
+  transition:scale .35s;
 }
-.eyebrow:before {content:"";width:36px;height:10px;transform:skew(-25deg);background:linear-gradient(110deg,#9171ff,#fc4987,#ffb45f)}
-.atlas .intro h1 {font-size:min(6.35vw,98px);line-height:1.01;letter-spacing:-.055em}
-.intro em {font:italic 1.04em/1.03 Georgia,serif;letter-spacing:-.06em}
-.atlas .intro p {max-width:505px;color:#dedcea;font-size:clamp(17px,1.35vw,21px);margin:30px 0}
-.atlas .intro a {display:inline-flex;gap:23px;align-items:center;background:white;color:#151124;border-radius:40px;padding:17px 23px;transition:background .3s}
-.atlas .intro a:hover {background:#d7ccff}
-.map {position:relative;min-width:0}
-.map canvas {display:block;width:116%;margin:-6% -8%;cursor:grab;touch-action:pan-y}
-.map canvas:active {cursor:grabbing}
-.caption {display:flex;gap:9px;align-items:center;position:absolute;bottom:2%;right:0;color:#eee9ff;font-size:13px}
-.caption svg {width:18px}
-.caption button {display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff69;border-radius:50%;margin-left:6px}
-.caption button:hover {background:#ffffff30}
-.routes {grid-column:1/-1;display:flex;gap:3%}
-.routes button {
-  border-top:2px solid #ffffff35;
-  flex:1;
-  text-align:left;
-  padding:22px 0 28px;
-  font-size:clamp(16px,1.5vw,23px);
-  color:#bcb9ce;
-  transition:color .3s,border-color .3s;
+.pin img {max-width:65%;max-height:65%}
+.pin span {position:absolute;bottom:106%;padding:5px 10px;background:#171423;color:white;border-radius:9px;font-size:14px;opacity:0;transform:translateY(6px);transition:.28s}
+.pin:is(:hover,:focus-visible) {scale:1.16;z-index:2}
+.pin:is(:hover,:focus-visible) span {opacity:1;transform:none}
+.motion {position:absolute;bottom:0;right:0;display:flex;gap:8px;align-items:center;font-size:13px;color:#464154}
+.motion button {border:1px solid #c9c6d9;border-radius:50%;height:42px;width:42px}
+.times {position:relative;display:flex;justify-content:space-evenly;width:min(94%,920px);margin:20px auto 0;color:#514962;font-size:15px}
+.times b {display:block;font-weight:530;color:#251c44;font-size:clamp(22px,2.3vw,36px);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.world[data-paused=true] .pin {animation-play-state:paused}
+@keyframes drift {from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@media(max-width:760px){
+  .world.world h1 {font-size:clamp(32px,8.7vw,57px)}
+  .world.world p {font-size:16px}
+  .actions {gap:12px;font-size:13px}
+  .world .actions a:first-child {padding:12px}
+  .actions a {gap:4px}
+  .stage {width:100%;height:54vw;margin-top:16px}
+  .stage canvas {width:135%;left:-17.5%}
+  .pin {width:clamp(38px,10.5vw,53px)}
+  .times {font-size:clamp(10px,2.8vw,13px);justify-content:space-between}
+  .times b {font-size:18px}
+  .motion {font-size:12px;bottom:-10px}
 }
-.routes button:hover,.routes button[aria-pressed=true] {color:white}
-@keyframes enter {from {opacity:0;transform:translateY(16px)}}
-@media(prefers-reduced-motion:no-preference) {
-  .intro>* {animation:enter .52s both}
-  .intro p {animation-delay:.07s}
-  .intro a {animation-delay:.14s}
-}
-@media(prefers-reduced-motion:reduce) {.caption button{display:none}}
-@media(max-width:850px) {
-  .layout {display:flex;flex-direction:column;align-items:stretch}
-  .content {padding:40px 0 0}
-  .eyebrow {margin-bottom:18px}
-  .atlas .intro h1 {font-size:clamp(42px,12vw,78px)}
-  .atlas .intro p {margin:20px 0;font-size:16px}
-  .atlas .intro a {padding:14px 18px;font-size:14px;gap:12px}
-  .map {width:min(100%,440px);margin:12px auto 46px}
-  .caption {bottom:-36px;left:0;justify-content:center}
-  .routes button {font-size:14px;line-height:1.3;padding:15px 0;align-content:start}
-}
+@media(prefers-reduced-motion:reduce){.pin {animation:none}.motion button{display:none}}

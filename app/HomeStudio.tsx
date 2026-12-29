@@ -12,7 +12,7 @@ import Atlas from "./Atlas";
 export function Opening({ children }: { children: React.ReactNode }) {
   const [panel, setPanel] = useState(0);
   return <>
-    <Atlas showLogistics={() => setPanel(scenarios.findIndex(item => item.image === "port"))} />
+    <Atlas />
     {children}
     <Industry panel={panel} setPanel={setPanel} />
   </>;

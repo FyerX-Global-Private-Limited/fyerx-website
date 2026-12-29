@@ -1,3 +1,4 @@
+import { RoleBuilder, Engineering } from "@/components/sections/division/Engineering";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HiringTimeline, Fields } from "@/components/sections/division/Signals";
 import Link from "next/link";
@@ -37,15 +38,9 @@ export default function TalentPage() {
       </div>
     </section>
     <StaffingLogos />
-    <section className={s.wrap+" "+s.editorial}>
-      <div><div className={s.eyebrow}>Role definition</div><h2>Start with the first assignment</h2>
-        <p>“Senior developer” leaves room for guesswork. “Move approvals from email into ServiceNow before quarter close” gives the interviewer a workflow to explore.</p>
-        <p>We agree on what the hire must own, what the team can teach and which decisions need a manager.</p>
-        <Link href="#contact" className={s.more}>Discuss a vacancy <ArrowRight /></Link>
-      </div>
-      <figure className={s.artwork}><Image src="/studio-5.webp" width={1152} height={768} alt="Architect walking a colleague through a design" unoptimized /></figure>
-    </section>
+    <RoleBuilder />
     <TalentDesk />
+    <Engineering page="talent" />
     <Fields page="talent" />
     <section className={s.guides}><div className={s.wrap}>
       <div className={s.eyebrow}>Hiring guides</div><h2>Choose the right technical profile</h2>
