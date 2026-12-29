@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import HomeHero from "@/components/sections/main/Hero";
@@ -46,7 +47,7 @@ export function UsOverview() {
       <div id="us-services" className="scroll-mt-24">
         <WhoWeAre usCards={usHubCards} />
         <nav aria-label="Specialist staffing" className="section-shell mt-5 px-4 text-sm font-semibold">
-          <Link href={usPaths.servicenow} className="underline underline-offset-4">ServiceNow staffing</Link>
+          <Link href={usPaths.servicenow} className="underline underline-offset-4"><BrandLogo label="ServiceNow" size={24} gap={7}/>ServiceNow staffing</Link>
         </nav>
       </div>
       <HowWeWork content={usHubWork} />

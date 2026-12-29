@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {BuyerGuide} from "./BuyerGuide";
 import {offerings,type Offering} from "@/data/offshore";
 export const photo = (slug:string) => "/offshore/"+(32+roles.findIndex(r=>r.slug===slug))+".webp";
@@ -116,7 +117,7 @@ export async function HiringGuide({slug,page,hero,assignment,planning,relatedPag
         <div><h2>Skills to look for in {role.title}</h2>
           <Link href={directory}>Compare profiles in Network <ArrowRight size={18}/></Link>
         </div>
-        <div>{technologies.map(skill=><a key={skill} href={"/network?q="+encodeURIComponent(skill)+"#directory"}>{skill}</a>)}</div>
+        <div>{technologies.map(skill=><a key={skill} href={"/network?q="+encodeURIComponent(skill)+"#directory"}><BrandLogo label={skill} size={21} gap={5} badge/>{skill}</a>)}</div>
       </section>
     </div></section>
     <div className={s.band}><div className={s.wrap}><h3>Start your search for {role.title}</h3><Link className={s.primary} href="/contact?form=talent">Discuss your role →</Link></div></div>

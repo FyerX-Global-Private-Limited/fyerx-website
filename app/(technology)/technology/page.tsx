@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Fields } from "@/components/sections/division/Signals";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
@@ -55,7 +56,7 @@ export default function TechnologyPage() {
           <p>Decide where a customer, employee or order record belongs. Define which systems may update it, how quickly changes must travel and who handles a mismatch.</p>
         </div>
         <div>{platforms.map(([name, use, slug]) => <Link href={"/technology/services/enterprise-platforms/" + slug} key={slug}>
-          <h3>{name}</h3><p>{use}</p><ArrowUpRight />
+          <h3><BrandLogo label={name} size={40} gap={12} badge/>{name}</h3><p>{use}</p><ArrowUpRight />
         </Link>)}</div>
       </div>
     </section>

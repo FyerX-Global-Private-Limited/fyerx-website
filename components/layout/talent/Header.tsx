@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ServiceMark } from "@/components/ui/ServiceMark";
 
 import Image from "next/image";
@@ -193,7 +194,7 @@ function TalentMenu({ onClose }: { onClose: () => void }) {
                   className="flex items-center gap-3 py-1.5 text-[14px] font-normal leading-[1.35] text-[#323338] transition-colors duration-100 hover:text-[var(--menu-hover)]"
                 >
                   <span className="shrink-0 text-[#8b8fa3]">
-                    {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
+                    <BrandLogo label={item.label} size={28}>{item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}</BrandLogo>
                   </span>
                   <span className={menuLabelNowrapClass(item.label)}>{item.label}</span>
                 </Link>

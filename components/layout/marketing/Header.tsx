@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ServiceMark } from "@/components/ui/ServiceMark";
 
 import Image from "next/image";
@@ -152,7 +153,7 @@ function ServicesMenu({ onClose }: { onClose: () => void }) {
                   onClick={onClose}
                   className="flex items-center gap-3 py-1.5 text-[14px] font-normal leading-[1.35] text-[#323338] transition-colors duration-100 hover:text-[var(--menu-hover)]"
                 >
-                  <span className="shrink-0">{item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}</span>
+                  <span className="shrink-0"><BrandLogo label={item.label} size={28}>{item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}</BrandLogo></span>
                   <span className="min-w-0 break-words">{item.label}</span>
                 </Link>
               </li>

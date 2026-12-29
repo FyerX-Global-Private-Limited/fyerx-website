@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -152,7 +153,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
           </div>
           <figure className={styles.heroArt}>
             <img src={specialistImage || groupImages[entry.category] || coverImages[division]} alt="" fetchPriority="high" />
-            {entry.image && <div className={styles.glyph}><img src={entry.image} alt=""/></div>}
+            {entry.image && <div className={styles.glyph}><BrandLogo label={entry.label} size={48} badge><img src={entry.image} alt=""/></BrandLogo></div>}
           </figure>
         </div>
       </div>
@@ -199,7 +200,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
     </div></div></section>
     <section className={styles.related} id="related"><div className={styles.shell}>
       <h2>Related {division} services</h2><div className={styles.linkGrid}>
-      {related.map(link => <Link key={link.path} href={link.path}>{link.image && <img src={link.image} alt="" width="38" height="38" loading="lazy"/>}{link.label}</Link>)}
+      {related.map(link => <Link key={link.path} href={link.path}><BrandLogo label={link.label} size={38}>{link.image && <img src={link.image} alt="" width="38" height="38" loading="lazy"/>}</BrandLogo>{link.label}</Link>)}
       <Link href={`/${division}`}>Explore FyerX {team}</Link></div>
     </div></section>
     <section className={styles.closing}><div className={styles.shell}>

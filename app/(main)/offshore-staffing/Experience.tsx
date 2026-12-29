@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import Image from "next/image";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
@@ -55,11 +56,11 @@ export function Roles({items,us}:{items:Option[];us:boolean}){
     }}>{label}</button>)}</div>
     <div className={c.browser} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocus={event=>{if(event.target.tagName==='A')setPaused(true)}}>
       <div>{indices.map((id,i)=><button key={id} aria-pressed={active===i} onClick={()=>{setActive(i);setPaused(true)}}>
-        {items[id].label}<ArrowRight/></button>)}</div>
+        <BrandLogo label={items[id].label} size={26} gap={5} badge/>{items[id].label}<ArrowRight/></button>)}</div>
       <div className={c.slide}>
         <Image key={current.image} alt="" width={700} height={700} unoptimized src={"/offshore/"+current.image+".webp"}/>
         <button aria-label={paused?"Play role previews":"Pause role previews"} onClick={()=>setPaused(!paused)}>{paused?<Play/>:<Pause/>}</button>
-        <Link prefetch={false} href={current.path}><small>{current.label}</small><strong>{current.scenario}</strong>See hiring guide <ArrowUpRight/></Link>
+        <Link prefetch={false} href={current.path}><small><BrandLogo label={current.label} size={27} gap={6} badge/>{current.label}</small><strong>{current.scenario}</strong>See hiring guide <ArrowUpRight/></Link>
       </div>
     </div>
   </section>

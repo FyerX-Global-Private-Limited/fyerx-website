@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HiringTimeline, Fields } from "@/components/sections/division/Signals";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
@@ -67,7 +68,7 @@ export default function TalentPage() {
         ["Data engineers","Pipeline reliability and reconciliation","data-engineers"],
         ["Cloud architects","Identity, resilience and cost","cloud-architects"],
         ["Generative AI engineers","Retrieval and model evaluation","generative-ai-engineers"]
-      ].map(([role,focus,slug])=><Link href={"/hire/"+slug} key={slug}><b>{role}</b><span>{focus}</span><ArrowUpRight /></Link>)}</div>
+      ].map(([role,focus,slug])=><Link href={"/hire/"+slug} key={slug}><b><BrandLogo label={role} size={28} gap={9}/>{role}</b><span>{focus}</span><ArrowUpRight /></Link>)}</div>
     </div></section>
     <Interview />
     <Scorecard />

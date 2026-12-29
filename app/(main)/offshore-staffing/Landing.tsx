@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {BuyerGuide} from "../hire/BuyerGuide";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,7 +67,7 @@ function Directory({page}:{page:Offering}){
       <summary>{name}</summary>
       <div>{items.map(item=><Link prefetch={false} key={item.path} href={item.path} aria-current={item===page?"page":undefined}>
         {item.city&&<Image unoptimized width={44} height={44} src={picture(item)} alt=""/>}
-        {item.label}<ArrowUpRight size={18}/></Link>)}</div>
+        <BrandLogo label={item.label} size={24} gap={2} badge/>{item.label}<ArrowUpRight size={18}/></Link>)}</div>
     </details>)}</div>
   </section>
 }

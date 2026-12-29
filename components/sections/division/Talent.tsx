@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { PublicImage as Image } from "@/components/ui/PublicImage";
@@ -46,7 +47,7 @@ export function Interview() {
       <div className={s.eyebrow}>Technical screening</div>
       <h2>Go beyond the résumé</h2>
       <div className={s.tabs}>{roles.map(([role], i) =>
-        <button key={role} aria-pressed={active === i} onClick={() => choose(i)}>{role}</button>)}</div>
+        <button key={role} aria-pressed={active === i} onClick={() => choose(i)}><BrandLogo label={role} size={25} gap={6} badge/>{role}</button>)}</div>
       <article key={name} aria-live="polite">
         <div><small>Ask the candidate</small><h3>{question}</h3></div>
         <div><small>Listen for</small>{signals.map(signal => <span key={signal}><Check /> {signal}</span>)}</div>

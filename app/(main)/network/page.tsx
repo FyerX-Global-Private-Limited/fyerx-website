@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {ProfileGuide} from "./ProfileGuide";
 import {DirectoryHero} from "./DirectoryHero";
 import {StaffingLogos, Highlights, Resources} from "./Showcase";
@@ -43,7 +44,7 @@ export default async function Network({searchParams}:Props) {
         <div className={s.quick}>
           <Link href="/network#directory" aria-current={!filters.role&&!filters.q?"page":undefined}>All profiles</Link>
           {["data-scientists","servicenow-developers","sap-consultants","salesforce-developers","machine-learning-engineers","backend-developers"].map(slug=>
-            <Link prefetch={false} key={slug} aria-current={filters.role===slug?"page":undefined} href={"/network?role="+slug}>{roles.find(r=>r.slug===slug)?.specialty}</Link>)}
+            <Link prefetch={false} key={slug} aria-current={filters.role===slug?"page":undefined} href={"/network?role="+slug}><BrandLogo label={roles.find(r=>r.slug===slug)?.specialty} size={22} gap={5} badge/>{roles.find(r=>r.slug===slug)?.specialty}</Link>)}
         </div>
         <div className={s.filters}>
           <label>Specialty<select form="filter" name="role" defaultValue={filters.role}><option value="">All specialties</option>

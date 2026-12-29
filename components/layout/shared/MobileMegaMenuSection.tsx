@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { ServiceMark } from "@/components/ui/ServiceMark";
 
 import type { LucideIcon } from "lucide-react";
@@ -234,7 +235,7 @@ export function MobileMegaMenuSection({
                           onClick={onClose}
                           className="flex items-center gap-2 py-2 text-[0.8125rem] leading-snug text-[#323338] transition-colors hover:text-[var(--menu-hover)]"
                         >
-                          {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
+                          <BrandLogo label={item.label} size={23}>{item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}</BrandLogo>
                           <span>{item.label}</span>
                         </Link>
                       </li>

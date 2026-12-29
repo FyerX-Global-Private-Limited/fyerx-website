@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Demand } from "./Signals";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -103,7 +104,12 @@ export function Channels() {
     <div className={s.eyebrow}>Channel planning</div><h2>Where should the next rupee go?</h2>
     <div className={s.channelList}>{routes.map(([name],i)=>
       <button key={name} aria-pressed={choice===i} onClick={()=>set(i)}>{name}<ArrowUpRight /></button>)}</div>
-    <article key={choice}><h3>{title}</h3><p>{copy}</p><b>{metric}</b></article>
+    <article key={choice}><div>
+      <div style={{display:"flex",gap:14,marginBottom:16}}>
+        {[["YouTube","Meta Ads","LinkedIn"],["Google Ads","Google Analytics"],["HubSpot","Salesforce"]][choice].map(channel=>
+          <span key={channel} title={channel} role="img" aria-label={channel}><BrandLogo label={channel} size={34}/></span>)}
+      </div>
+      <h3>{title}</h3></div><p>{copy}</p><b>{metric}</b></article>
   </div></section>;
 }
 

@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {Spotlight} from "./Spotlight";
 import Link from "next/link";
 import { ArrowRight, MapPin, Search, UsersRound, CalendarRange, Layers3, ArrowUpRight, Clock3 } from "lucide-react";
@@ -44,7 +45,7 @@ export function DirectoryHero({filters,profiles,total,examples}:Props) {
         <div className={h.actions}>
           <a href="#directory">{total ? "View "+total+(total===1?" profile":" profiles") : "Change filters"} ↓</a>
           {mode==="browse" ? ["SAP","ServiceNow","Python","React"].map(skill=>
-            <Link key={skill} href={"/network?q="+skill}>{skill}</Link>) : <Link href="/network">Clear filters</Link>}
+            <Link key={skill} href={"/network?q="+skill}><BrandLogo label={skill} size={19} gap={4}/>{skill}</Link>) : <Link href="/network">Clear filters</Link>}
         </div>
       </div>
       {!people.length ? <div className={h.empty}><Search/>No profiles match these filters.<Link href="/network">Search all specialties ↗</Link></div>
@@ -61,7 +62,7 @@ export function DirectoryHero({filters,profiles,total,examples}:Props) {
               <div><strong>{title(p)}</strong><small>{p.city} · {p.years} years</small></div>
             </div>
             <p>{p.project}</p>
-            <div className={h.tags}>{p.skills.split(",").slice(0,4).map(skill=><span key={skill}>{skill.trim()}</span>)}</div>
+            <div className={h.tags}>{p.skills.split(",").slice(0,4).map(skill=><span key={skill}><BrandLogo label={skill.trim()} size={16} gap={4}/>{skill.trim()}</span>)}</div>
             <a href={href(p)}>{examples?"Profile example":"Profile"} · {p.name} <ArrowUpRight size={17}/></a>
           </div>)}
         </Spotlight></div>

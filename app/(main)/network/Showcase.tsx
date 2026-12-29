@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {Suggestions} from "./Suggestions";
 import d from "./details.module.css";
 import {Library,Paths,Results} from "./Explore";
@@ -103,13 +104,13 @@ export function Highlights(){
     <section className={s.white}><div className={s.wrap}>
       <Rail title="Browse by project team" wide>{campaigns.map(([label,title,slug,index])=>
         <a key={slug} className={s.poster} href={"/network?role="+slug}>
-          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Compare profiles →</b>
+          <Art index={index}/><small>{label}</small><strong><BrandLogo label={title} size={28} gap={6} badge/>{title}</strong><b>Compare profiles →</b>
         </a>)}</Rail>
     </div></section>
     <section className={s.wash}><div className={s.wrap}>
       <Rail title="Explore by specialty" groups={categories}>
         {roles.map(role=><div className={s.tile} key={role.slug}>
-          <small>{role.specialty}</small><strong>{role.title}</strong>
+          <small><BrandLogo label={role.specialty} size={26} gap={6} badge/>{role.specialty}</small><strong>{role.title}</strong>
           <span>{role.project}</span><b>{role.skills.slice(0,3).join(" · ")}</b>
           <Link href={"/network?role="+role.slug}>Compare project experience →</Link>
         </div>)}
