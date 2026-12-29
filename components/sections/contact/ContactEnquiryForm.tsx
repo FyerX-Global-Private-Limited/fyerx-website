@@ -393,6 +393,7 @@ type ContactEnquiryFormProps = {
   className?: string;
   title?: string;
   nameGridClassName?: string;
+  initialMessage?: string;
   submitLabel?: string;
   onChoices?: (choices: string[]) => void;
 };
@@ -403,6 +404,7 @@ export function ContactEnquiryForm({
   title,
   nameGridClassName = "grid grid-cols-2 gap-3",
   submitLabel,
+  initialMessage,
   onChoices,
   usOffer,
 }: ContactEnquiryFormProps) {
@@ -599,6 +601,7 @@ export function ContactEnquiryForm({
           />
         )}
 
+        {initialMessage!==undefined && <h2>{config.variant==="job"?"Role preferences":"How can we help?"}</h2>}
         {config.budgetOptions && (
           <div className="relative">
             <select name="monthlyBudget" required defaultValue="" className={selectBase}>
@@ -649,7 +652,7 @@ export function ContactEnquiryForm({
           </p>
         )}
 
-        <textarea name="message" placeholder="Type your message..." className={textareaBase} />
+        <textarea defaultValue={initialMessage} name="message" placeholder="Type your message..." className={textareaBase} />
 
         {submitError && (
           <p className="text-center text-xs text-[#730031]" role="alert">

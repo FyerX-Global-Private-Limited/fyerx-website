@@ -5,14 +5,57 @@ import { Pause, Play } from "lucide-react";
 import land from "./land.json";
 import s from "./Atlas.module.css";
 
-const cities = [
-  {name:"Bengaluru", zone:"Asia/Kolkata", lat:13, lon:77.6},
-  {name:"New York", zone:"America/New_York", lat:40.7, lon:-74},
-  {name:"London", zone:"Europe/London", lat:51.5, lon:0},
-  {name:"Frankfurt", zone:"Europe/Berlin", lat:50, lon:8.7},
-  {name:"Dubai", zone:"Asia/Dubai", lat:25, lon:55.3},
-  {name:"Singapore", zone:"Asia/Singapore", lat:1.3, lon:103.8}
+const regions = [
+  {name:"North America", places:[
+    {name:"New York",lat:40.7,lon:-74},
+    {name:"Toronto",lat:43.7,lon:-79},
+    {name:"Chicago",lat:41.9,lon:-87.6},
+    {name:"Dallas",lat:32.8,lon:-96.8},
+    {name:"San Francisco",lat:37.8,lon:-122},
+    {name:"Mexico City",lat:19.4,lon:-99}
+  ]},
+  {name:"Europe", places:[
+    {name:"London",lat:51.5,lon:0},
+    {name:"Dublin",lat:53.3,lon:-6},
+    {name:"Paris",lat:48.9,lon:2.3},
+    {name:"Frankfurt",lat:50.1,lon:8.7},
+    {name:"Amsterdam",lat:52.4,lon:4.9},
+    {name:"Stockholm",lat:59.3,lon:18}
+  ]},
+  {name:"Middle East", places:[
+    {name:"Dubai",lat:25.2,lon:55.3},
+    {name:"Abu Dhabi",lat:24.5,lon:54.4},
+    {name:"Riyadh",lat:24.7,lon:46.7},
+    {name:"Doha",lat:25.3,lon:51.5},
+    {name:"Muscat",lat:23.6,lon:58.4},
+    {name:"Manama",lat:26.2,lon:50.6}
+  ]},
+  {name:"Asia Pacific", places:[
+    {name:"Singapore",lat:1.3,lon:103.8},
+    {name:"Mumbai",lat:19,lon:72.9},
+    {name:"Hyderabad",lat:17.4,lon:78.5},
+    {name:"Manila",lat:14.6,lon:121},
+    {name:"Tokyo",lat:35.7,lon:139.7},
+    {name:"Sydney",lat:-33.9,lon:151.2}
+  ]},
+  {name:"Africa", places:[
+    {name:"Cairo",lat:30,lon:31},
+    {name:"Nairobi",lat:-1.3,lon:36.8},
+    {name:"Cape Town",lat:-33.9,lon:18.4},
+    {name:"Lagos",lat:6.5,lon:3.4},
+    {name:"Accra",lat:5.6,lon:-0.2},
+    {name:"Johannesburg",lat:-26,lon:28}
+  ]},
+  {name:"South America", places:[
+    {name:"São Paulo",lat:-23.6,lon:-46.6},
+    {name:"Bogotá",lat:4.7,lon:-74},
+    {name:"Santiago",lat:-33.4,lon:-70.7},
+    {name:"Buenos Aires",lat:-34.6,lon:-58.4},
+    {name:"Lima",lat:-12,lon:-77},
+    {name:"Montevideo",lat:-34.9,lon:-56.2}
+  ]}
 ];
+const cities=regions.flatMap(region=>region.places);
 const rad = Math.PI/180;
 function vector(lat:number,lon:number) {
   const radius = Math.cos(lat*rad);
@@ -28,9 +71,9 @@ const dots = land.flatMap(([lat,...edges])=>{
 });
 
 const hubs = cities.map(city => vector(city.lat,city.lon));
-const tilt = 28*rad;
+const tilt = 16*rad;
 
-function paint(ctx:CanvasRenderingContext2D, angle:number, clock:number, active:number) {
+function paint(ctx:CanvasRenderingContext2D, angle:number, clock:number, active:number, chosen:string[]) {
   const sin=Math.sin(angle), cos=Math.cos(angle);
   const project=(p:typeof hubs[number])=>{
     const depth=p.x*sin+p.z*cos;
@@ -64,71 +107,86 @@ function paint(ctx:CanvasRenderingContext2D, angle:number, clock:number, active:
   }
 
   const pins=hubs.map(project);
-  const start=pins[0];
-  for(let i=1;i<pins.length;i++){
-    const end=pins[i];
-    if(end.z<=0 || start.z<=0) continue;
-    const selected=i===active;
-    const peak=Math.min(start.y,end.y)-Math.min(260,Math.abs(start.x-end.x)*.46+64);
-    ctx.strokeStyle=selected?"#ffd399":"#b1baff77";
-    ctx.lineWidth=selected?3:1.6;
+  const start=pins[active];
+  pins.forEach((end,i)=>{
+    if(i===active || end.z<=0 || start.z<=0) return;
+    const selected=chosen.includes(cities[i].name);
+    const distance=Math.hypot(start.x-end.x,start.y-end.y);
+    if(!selected && (i%6!==0 || distance<65)) return;
+    const peak=Math.max(-525,Math.min(start.y,end.y)-distance*.35);
+    ctx.strokeStyle=selected?"#ffca88":"#c4c7ff99";
+    ctx.lineWidth=selected?3:1.7;
     ctx.beginPath();
     ctx.moveTo(start.x,start.y);
     ctx.quadraticCurveTo((start.x+end.x)/2,peak,end.x,end.y);
     ctx.stroke();
-    const t=(clock/3600+i*.25)%1;
-    ctx.fillStyle=selected?"#fff7d4":"#ceceff";
+    const t=(clock/3300+i*.21)%1;
+    ctx.fillStyle=selected?"#ffca88":"#fff";
     ctx.beginPath();
-    ctx.arc(start.x+(end.x-start.x)*t,start.y*(1-t)**2+2*peak*t*(1-t)+end.y*t*t,selected?7:3,0,Math.PI*2);
+    ctx.arc(start.x+(end.x-start.x)*t,start.y*(1-t)**2+2*peak*t*(1-t)+end.y*t*t,5,0,Math.PI*2);
     ctx.fill();
-  }
+  });
   pins.forEach(({x,y,z},i)=>{
     if(z<=0) return;
-    const label=i===0||i===active;
-    ctx.fillStyle=label?"#ffb870":"#d4d1ff";
+    const selected=chosen.includes(cities[i].name);
+    ctx.fillStyle=selected?"#ffae64":"#e3e4ff";
     ctx.beginPath();
-    ctx.arc(x,y,label?10:5,0,Math.PI*2);
+    ctx.arc(x,y,selected?10:5,0,Math.PI*2);
     ctx.fill();
-    if(!label) return;
-    ctx.strokeStyle="white";
-    ctx.lineWidth=3;
+    ctx.strokeStyle="#252049";
+    ctx.lineWidth=2;
     ctx.stroke();
-    ctx.font="600 32px Arial";
+  });
+  if(start.z>0){
+    ctx.font="600 34px Arial";
     ctx.textAlign="center";
-    const name=cities[i].name;
-    const w=ctx.measureText(name).width+38;
-    const left=Math.max(-550,Math.min(550-w,x-w/2));
-    const top=y+(i===0?23:-82);
+    const name=cities[active].name;
+    const w=ctx.measureText(name).width+44;
+    const left=Math.max(-550,Math.min(550-w,start.x-w/2));
+    const top=start.y-87;
     ctx.fillStyle="#090b20";
     ctx.beginPath();
-    ctx.roundRect(left,top,w,58,17);
+    ctx.roundRect(left,top,w,60,15);
     ctx.fill();
     ctx.fillStyle="white";
-    ctx.fillText(name,left+w/2,top+40);
-  });
+    ctx.fillText(name,left+w/2,top+42);
+  }
 }
 
 export default function Atlas(){
   const canvas=useRef<HTMLCanvasElement>(null);
-  const [active,select]=useState(2);
+  const [region,setRegion]=useState(1);
+  const [active,select]=useState(6);
+  const [chosen,setChosen]=useState<string[]>([]);
   const [paused,pause]=useState(false);
-  const [today,setToday]=useState<number>();
-  const [minutes,setMinutes]=useState(17*60);
-  const angle=useRef(38*rad);
+  const angle=useRef(-.4);
   const clock=useRef(0);
-  useEffect(()=>{
-    const refresh=()=>setToday(Math.floor((Date.now()+330*60000)/86400000)*86400000);
-    refresh();
-    const timer=setInterval(refresh,60000);
-    return ()=>clearInterval(timer);
-  },[]);
+  function toggle(name:string){
+    select(cities.findIndex(city=>city.name===name));
+    setChosen(items=>items.includes(name)?items.filter(item=>item!==name):[...items,name]);
+  }
   useEffect(()=>{
     const el=canvas.current!;
     const context=el.getContext("2d");
     if(!context) return;
     const reduce=matchMedia("(prefers-reduced-motion: reduce)");
     let frame=0, previous=0, visible=false;
-    const target=(cities[0].lon+cities[active].lon)*rad/2;
+    let target=cities[active].lon*rad;
+    let previousX:number|null=null;
+    function drag(e:PointerEvent){
+      if(previousX===null) return;
+      target+=(previousX-e.clientX)*4/el.clientWidth;
+      previousX=e.clientX;
+      schedule();
+    }
+    function start(e:PointerEvent){
+      previousX=e.clientX;
+      el.setPointerCapture(e.pointerId);
+    }
+    function stop(){previousX=null}
+    el.addEventListener("pointerdown",start);
+    el.addEventListener("pointermove",drag);
+    el.addEventListener("lostpointercapture",stop);
     function render(now:number){
       frame=0;
       if(!visible) return;
@@ -136,8 +194,9 @@ export default function Atlas(){
       previous=now;
       const moving=!paused&&!reduce.matches;
       if(moving) clock.current+=dt;
-      angle.current=moving?target+(angle.current-target)*Math.exp(-dt/290):target;
-      paint(context!,angle.current,clock.current,active);
+      const delta=target-angle.current;
+      angle.current+=moving?Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-dt/210)):delta;
+      paint(context!,angle.current,clock.current,active,chosen);
       if(moving) schedule();
     }
     function schedule(){
@@ -148,18 +207,14 @@ export default function Atlas(){
     reduce.addEventListener("change",schedule);
     return ()=>{
       observer.disconnect();
+      el.removeEventListener("pointerdown",start);
+      el.removeEventListener("pointermove",drag);
+      el.removeEventListener("lostpointercapture",stop);
       cancelAnimationFrame(frame);
       reduce.removeEventListener("change",schedule);
     };
-  },[active,paused]);
+  },[active,paused,chosen]);
 
-  function time(zone:string) {
-    if(today===undefined) return "– –";
-    const instant=new Date(today+(minutes-330)*60000);
-    const local=instant.toLocaleTimeString("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit"});
-    const day=instant.toLocaleDateString("en-GB",{timeZone:zone});
-    return day===new Date(today).toLocaleDateString("en-GB",{timeZone:"UTC"}) ? local : "Yesterday · "+local;
-  }
   return <section className={s.world} id="global">
     <div className={s.inner}>
       <div className={s.map}>
@@ -169,17 +224,26 @@ export default function Atlas(){
         </button>
       </div>
       <div className={s.plan}>
-        <small>Global delivery</small>
-        <h2>When can our teams meet?</h2>
-        <p>Choose a city and adjust the time in Bengaluru to plan today’s handover.</p>
-        <label>Bengaluru <b>{time(cities[0].zone)} IST</b>
-          <input type="range" min={540} max={1260} step={30} value={minutes}
-            aria-label="Bengaluru time" aria-valuetext={time(cities[0].zone)} onChange={e=>setMinutes(+e.target.value)}/>
+        <small>Global IT staffing</small>
+        <h2>Deploy specialists across the globe</h2>
+        <p>Where does your team need support? Pick project locations and we’ll plan the skills, working hours and staffing model with you.</p>
+        <label>Region
+          <select value={region} onChange={e=>{
+            const index=Number(e.target.value);
+            setRegion(index);
+            select(cities.indexOf(regions[index].places[0]));
+          }}>
+            {regions.map(({name},i)=><option key={name} value={i}>{name}</option>)}
+          </select>
         </label>
-        {cities.slice(1).map(({name,zone},i)=>
-          <button key={zone} onClick={()=>select(i+1)} aria-pressed={active===i+1}>
-            {name}<b>{time(zone)}</b>
-          </button>)}
+        <div className={s.options} key={region}>
+          {regions[region].places.map(({name})=>
+            <button key={name} aria-pressed={chosen.includes(name)} onClick={()=>toggle(name)}>{name}</button>)}
+        </div>
+        <div className={s.selection} aria-live="polite">
+          {chosen.length?chosen.map(name=><button key={name} aria-label={"Remove "+name} onClick={()=>toggle(name)}>{name} ×</button>):"Choose across regions or tell us about another location."}
+        </div>
+        <a href={"/contact?form=talent"+(chosen.length?"&locations="+encodeURIComponent(chosen.join(", ")):"")}>Discuss staffing →</a>
       </div>
     </div>
   </section>;

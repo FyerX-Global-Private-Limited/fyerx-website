@@ -7,26 +7,27 @@ import { useState, useEffect, useRef, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, ArrowLeft, Check, Factory, Ship, Globe2, Headphones, Cloud, Code2, ArrowDown, Clock } from "lucide-react";
 import s from "./home.module.css";
 
+import HeroMotion from "./HeroMotion";
 import Atlas from "./Atlas";
 
 const features = [
   {
     label: "Enterprise AI",
     title: <>Enterprise AI<br />& IT services</>,
-    copy: "FyerX builds AI applications, implements ServiceNow and connects SAP with Salesforce. Our engineers in Bengaluru can deliver your project or join your team.",
-    image: "hero", action: "Explore our services", href: "#services"
+    copy: "FyerX builds AI applications, implements ServiceNow and connects SAP with Salesforce. Our engineers can deliver your project or join your team.",
+    action: "Explore our services", href: "#services"
   },
   {
     label: "Digital operations",
     title: <>A shipment<br />changes course.</>,
     copy: "See how a logistics team can connect carrier updates to customer orders and catch a delivery risk before the next dispatch.",
-    image: "port", action: "Explore the scenario", href: "#industry"
+    action: "Explore the scenario", href: "#industry"
   },
   {
     label: "Global consulting",
     title: <>Build your team<br />in India.</>,
     copy: "Bring platform consultants and software engineers into your delivery team for a release, a migration or a long-term role.",
-    image: "strategy", action: "Compare hiring options", href: "#consulting"
+    action: "Compare hiring options", href: "#consulting"
   }
 ];
 
@@ -45,9 +46,7 @@ function Hero({ showLogistics }: { showLogistics: () => void }) {
   const item = features[index];
   return <section aria-label="FyerX highlights" className={s.hero}>
     <div className={s.stage} data-slide={index}>
-      <div className={s.scene} key={item.image}>
-        <Image src={"/enterprise-" + item.image + ".webp"} alt="" fill priority={index === 0} sizes="100vw" unoptimized />
-      </div>
+      <HeroMotion key={index} slide={index} />
       <div className={s.wrap}>
         <div key={item.label} className={s.lead} aria-live="polite">
           <h1>{item.title}</h1>
@@ -264,7 +263,7 @@ export function Handover() {
     <div className={s.locations}>{offices.map(([name],i)=>
       <button key={name} aria-pressed={i===office} onClick={()=>select(i)}>{name}</button>)}</div>
     <div className={s.clocks} aria-live="polite" key={city}>
-      <div><Clock /> Bengaluru <strong>{localTime("Asia/Kolkata")}</strong></div>
+      <div><Clock /> India <strong>{localTime("Asia/Kolkata")}</strong></div>
       <div><Clock /> {city} <strong>{localTime(zone)}</strong></div>
       <p><b>Suggested handover today</b>{brief}</p>
     </div>

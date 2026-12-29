@@ -6,13 +6,22 @@
 .plan small {color:#bcbafc}
 .world .plan h2 {font-size:clamp(38px,4vw,68px);margin:20px 0}
 .plan p {color:#cccfe4;max-width:44ch;line-height:1.55;font-size:18px}
-.plan label {display:block;margin:30px 0 16px}
-.plan input {display:block;width:100%;margin-top:18px;accent-color:#ffbd84;cursor:pointer}
-.plan button {width:100%;padding:13px 0;text-align:left;border-top:1px solid #ffffff30;color:#dadced;transition:color .25s,padding .3s}
-.plan button:hover,.plan button[aria-pressed=true]{color:#ffcb96;padding-inline:12px;background:#ffffff09}
-.plan b {float:right;font-variant-numeric:tabular-nums;font-weight:550}
+.map canvas {touch-action:pan-y;cursor:grab}
+.map canvas:active {cursor:grabbing}
+.plan label {display:flex;align-items:center;gap:16px;margin:24px 0 16px;color:#cccfe4}
+.plan select {background:#191932;border:1px solid #ffffff47;border-radius:9px;flex:1;min-width:0;color:white;padding:11px}
+.options {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.options button {border:1px solid #ffffff40;border-radius:9px;padding:12px 5px;transition:background .24s}
+.options button:hover {background:#ffffff18}
+.options button[aria-pressed=true] {background:#ffcc91;color:#181629}
+.selection {display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:#c4c3dc;margin:18px 0}
+.selection button {color:#ffdaaf;padding:4px}
+.plan a {display:inline-block;padding:14px 24px;background:white;color:#17162c;border-radius:30px;font-weight:550}
+@media(prefers-reduced-motion:no-preference){.options {animation:lift .45s both}}
+@keyframes lift {from {transform:translateY(8px);opacity:0}}
 @media(max-width:800px){
   .inner {display:flex;flex-direction:column-reverse;padding:48px 0 22px}
   .plan,.map {width:min(100%,520px)}
+  .options {grid-template-columns:repeat(2,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.map button{display:none}.plan button{transition:none}}
+@media(prefers-reduced-motion:reduce){.map button{display:none}.options button{transition:none}}

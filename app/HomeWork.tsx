@@ -108,7 +108,7 @@ export function Specialists(){
       <div className={s.copy}>
         <small>Offshore IT staffing</small>
         <h2>Who do you need <em>on the team?</em></h2>
-        <p>Our Bengaluru recruiters work with companies in India, the US, the UK and Europe. We use questions from your project to screen specialists, then confirm notice periods and working hours.</p>
+        <p>Our recruiters work with companies in India, the US, the UK and Europe. We use questions from your project to screen specialists, then confirm notice periods and working hours.</p>
         <Link href="/network">Browse the talent network <ArrowUpRight/></Link>
       </div>
       <div className={s.list}>{teams.map(([name,tool,slug,question],i)=>
