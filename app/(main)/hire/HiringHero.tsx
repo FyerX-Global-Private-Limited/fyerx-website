@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Globe2, Layers3, ScanLine } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ClipboardCheck, MessagesSquare, Layers3 } from "lucide-react";
 import type { Offering } from "@/data/offshore";
 import type { HiringRole } from "@/lib/network/roles";
+import {Spotlight} from "../network/Spotlight";
+import {Overlap} from "./Overlap";
 import h from "./HiringHero.module.css";
 
 type Props = {
@@ -24,9 +26,18 @@ function direction(role?: HiringRole, page?: Offering) {
 export function HiringHero({image,role,page,crumbs}:Props) {
   const scene = direction(role,page);
   const title = page?.title ?? "Hire " + role?.title.replace(/(^| )([a-z])/g, letter=>letter.toUpperCase());
-  const focus = role?.skills.slice(0,3) ?? ["Scope","Screening","Start date"];
+  const focus = role?.skills.slice(0,4) ?? ["Project scope","Budget","Working hours"];
+  const notes = role ? [
+    ["Assignment",role.project],
+    ["Interview question",role.question],
+    ["Evidence to look for",role.evidence]
+  ] : [
+    ["Assignment",page?.scenario ?? "Choose the roles and hours your first release needs."],
+    ["Planning question",page?.question ?? "How much of the team’s time needs to overlap with yours?"],
+    ["Next step",page?.action ?? "Compare the total cost of each team before setting a start date."]
+  ];
   const target = page?.tool ? "#planner" : role ? "#role-brief" : "/contact?form=talent";
-  const destination = role ? "/network?role="+role.slug+"#directory" : "/network#directory";
+  const destination = role ? "/network?role="+role.slug : "/network#directory";
   return <div className={h.hero} data-scene={scene}>
     <div className={h.frame}>
       <div className={h.copy}>
@@ -42,27 +53,44 @@ export function HiringHero({image,role,page,crumbs}:Props) {
           </Link>
         </div>
       </div>
-      <div className={h.art} aria-hidden="true">
+      <div className={h.art}>
         <div className={h.crop}>
           <Image priority unoptimized src={image} alt="" width={768} height={768}/>
         </div>
-        {scene==="folio" && <div className={h.stack}>
-          {focus.map(skill=><span key={skill}><Layers3 size={16}/>{skill}</span>)}
-        </div>}
-        {scene==="studio" && <>
-          <div className={h.scan}/>
-          <div className={h.console}><ScanLine size={24}/> {focus[0]}
-            <div>{[6,14,24,10,28,19,32,10,16,29,12,22,7].map((height,i)=>
-              <i key={i} style={{height,animationDelay:-i*.12+"s"}}/>)}</div>
+        {scene==="horizon" ? <>
+          <svg className={h.flight} viewBox="0 0 520 180" aria-hidden="true">
+            <path d="M16 150Q248 -86 500 150" />
+            <path d="M16 150Q248 -86 500 150" pathLength="100"/>
+          </svg>
+          <Overlap zone={page?.zone}/>
+        </> : <>
+          {scene==="studio" && <svg className={h.signal} viewBox="0 0 560 260" aria-hidden="true">
+            {Array.from({length:23},(_,i)=><path key={i}
+              d={`M-40 ${95+i*4} C115 ${300-i*6} 300 ${-160+i*14} 620 ${115+i*4}`}
+              style={{animationDelay:-i*.13+"s"}}/>)}
+          </svg>}
+          {scene==="arch" && <div className={h.fan} aria-hidden="true">
+            {Array.from({length:18},(_,i)=><i key={i} style={{rotate:i*10-85+"deg",animationDelay:-i*.12+"s"}}/>)}
+          </div>}
+          {scene==="folio" && <div className={h.sheets} aria-hidden="true"><i/><i/></div>}
+          <div className={h.caption}>
+            <Spotlight label={role ? (scene==="studio"?"Interview prep":scene==="folio"?"Role brief":"Project focus") : "Hiring plan"}>
+              {notes.map(([topic,body],i)=>{
+                const Icon = [ClipboardCheck,MessagesSquare,Layers3][i];
+                return <div key={topic} className={h.note}>
+                  <span><Icon size={16}/>{topic}</span>
+                  <strong>{body}</strong>
+                </div>;
+              })}
+            </Spotlight>
           </div>
         </>}
-        {scene==="arch" && <svg className={h.ribbon} viewBox="0 0 500 200">
-          {[0,1,2,3,4,5,6].map(i=><path key={i} d={`M-20 ${60+i*8} C135 260 315 ${15+i*22} 530 ${115-i*9}`}/>)}
-        </svg>}
-        {scene==="horizon" && <div className={h.route}>
-          <Globe2/> {page?.city ?? (page?.us || page?.path.startsWith("/us/") ? "US team" : "Your team")} <span/> India
-        </div>}
       </div>
     </div>
+    {role && <div className={h.rail}>
+      <div><b>Explore skills</b>
+        {focus.map(skill=><Link key={skill} href={"/network?q="+encodeURIComponent(skill)}>{skill}<ArrowUpRight size={16}/></Link>)}
+      </div>
+    </div>}
   </div>;
 }

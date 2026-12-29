@@ -657,3 +657,9 @@
 @media(prefers-reduced-motion:reduce) {
  .studio *,.studio *:before,.studio *:after { animation:none!important; transition:none!important; }
 }
+
+.studio .grid article:target {outline:3px solid #7551df;outline-offset:3px;scroll-margin-top:100px}
+@media(prefers-reduced-motion:no-preference) {
+  .studio .grid article:target {animation:focusProfile .55s ease-out}
+  @keyframes focusProfile {from {transform:translateY(12px);box-shadow:0 12px 0 var(--tone)}}
+}

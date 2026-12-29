@@ -35,7 +35,7 @@ export default async function Network({searchParams}:Props) {
   const pages = Math.ceil(total/12);
   return <div key={query.toString()} className={[s.network,s.studio].join(" ")}>
     <form id="filter" action="/network" method="get"/>
-    <DirectoryHero filters={filters} profiles={profiles} total={total}/>
+    <DirectoryHero examples={sample} filters={filters} profiles={profiles} total={total}/>
     {!query.toString() && <StaffingLogos/>}
       <div id="directory" className={s.wrap}>
         <div className={s.line}><h2>{sample ? "Profile examples" : "Meet the talent"} <small>({total})</small></h2><Shortlist/></div>
