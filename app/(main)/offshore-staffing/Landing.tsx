@@ -1,3 +1,4 @@
+import {BuyerGuide} from "../hire/BuyerGuide";
 import Image from "next/image";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -33,15 +34,22 @@ function lookup(path:string){
 
 export async function metadataFor(path:string){
   const page=lookup(path);
-  const title=(page.city ? "Offshore IT staffing in India for "+page.label+" businesses" :
-    page.us ? page.title+" for US Teams" : page.role ? page.title+" in India" : page.label+(page.tool?" for offshore IT staffing":" in India"))+" | FyerX";
+  const role=page.role && findRole(page.role);
+  const usa=path==="/us/offshore-it-staffing";
+  const title=(usa ? "Offshore IT Staffing Services for US Companies"
+    : page.city ? "Offshore IT Staffing for "+page.label+" | Hire in India"
+    : role ? "Hire offshore "+role.title+(page.us?" for US teams":" in India")
+    : page.label+(page.tool?" for offshore IT staffing":" in India"))+" | FyerX";
+  const description=usa
+    ? "Hire offshore IT staff in India for US projects. Compare individual consultants and dedicated teams, plan US working hours and estimate monthly staffing costs."
+    : page.description;
   const url=SITE_URL+path;
   const images=[SITE_URL+picture(page)];
   return {
-    title:{absolute:title},description:page.description,alternates:{canonical:url},
+    title:{absolute:title},description,alternates:{canonical:url},
     robots:{index:!await isNetworkPreview()},
-    openGraph:{title,description:page.description,url,images},
-    twitter:{card:"summary_large_image" as const,title,description:page.description,images}
+    openGraph:{title,description,url,images},
+    twitter:{card:"summary_large_image" as const,title,description,images}
   };
 }
 
@@ -129,11 +137,12 @@ export async function Landing({path}:{path:string}){
     <Motion key={path}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
 
-    {role?<HiringGuide slug={role.slug} hero={hero} assignment={assignment} planning={planning} relatedPages={<>{browse}{links}</>}/>:<>
+    {role?<HiringGuide page={page} slug={role.slug} hero={hero} assignment={assignment} planning={planning} relatedPages={<>{browse}{links}</>}/>:<>
       {hero}
       <div className={s.network+" "+s.studio}><StaffingLogos/></div>
     {page.tool&&<section id="planner" className={c.section}>{page.tool==="cost-calculator"?<Calculator/>:<Builder choices={skills}/>}</section>}
 
+      <BuyerGuide key={path} page={page}/>
       {browse}
       {assignment}
       <div id="profiles" className={c.section} style={{paddingBlock:18}}>

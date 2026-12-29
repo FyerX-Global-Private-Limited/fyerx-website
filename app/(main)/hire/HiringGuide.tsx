@@ -1,4 +1,5 @@
-import {offerings} from "@/data/offshore";
+import {BuyerGuide} from "./BuyerGuide";
+import {offerings,type Offering} from "@/data/offshore";
 export const photo = (slug:string) => "/offshore/"+(32+roles.findIndex(r=>r.slug===slug))+".webp";
 import {Assessment,Questions,Guides} from "../network/Guide";
 import d from "../network/details.module.css";
@@ -37,6 +38,7 @@ const steps = [
 ] as const;
 
 type GuideProps = {
+  page?:Offering;
   slug:string;
   hero?:React.ReactNode;
   assignment?:React.ReactNode;
@@ -44,7 +46,7 @@ type GuideProps = {
   relatedPages?:React.ReactNode;
 };
 
-export async function HiringGuide({slug,hero,assignment,planning,relatedPages}:GuideProps) {
+export async function HiringGuide({slug,page,hero,assignment,planning,relatedPages}:GuideProps) {
   const role = findRole(slug);
   if (!role) notFound();
   const directory = "/network?role="+role.slug+"#directory";
@@ -100,6 +102,7 @@ export async function HiringGuide({slug,hero,assignment,planning,relatedPages}:G
       {assignment}
       <RoleBrief title={role.title} skills={role.skills.slice(0,4)} project={role.project}/>
     </div>
+    <BuyerGuide key={page?.path ?? slug} page={page} role={role}/>
     <SkillMap role={role}/>
     <section className={s.white}><div className={s.wrap}>
       <h2>Hire {role.title} in four steps</h2>

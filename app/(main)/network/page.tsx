@@ -1,3 +1,4 @@
+import {ProfileGuide} from "./ProfileGuide";
 import {DirectoryHero} from "./DirectoryHero";
 import {StaffingLogos, Highlights, Resources} from "./Showcase";
 import Link from "next/link";
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 type Props = {searchParams: Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({searchParams}:Props) {
   return {
-    title:"Browse technology talent in India | FyerX Network",
+    title:"IT Talent Network in India | Compare Developer Profiles | FyerX",
     description:"Search by skills, experience and availability. Shortlist specialists for India hiring and offshore projects and request introductions through FyerX.",
     alternates:{canonical:"/network"},robots:{index:!(await isNetworkPreview()) && !Object.keys(await searchParams).length,follow:true}
   };
@@ -65,6 +66,7 @@ export default async function Network({searchParams}:Props) {
         {page<pages && <Link prefetch={false} href={"?"+query+"&page="+(page+1)+"#directory"}>Next →</Link>}
       </nav>}
       </div>
+    <ProfileGuide key={query.toString()} filters={filters}/>
     <Highlights/>
     <Resources demo={demo}/>
     <div className={s.band}><div className={s.wrap}><h2>Ready to compare profiles?</h2><a className={s.primary} href="#directory">Browse the network ↑</a></div></div>
