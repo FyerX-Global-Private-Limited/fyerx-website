@@ -60,7 +60,7 @@ export default function TalentPage() {
       <div>
         <div className={s.eyebrow}>Recruitment process outsourcing</div>
         <h2>Find the delay in your hiring process.</h2>
-        <p>Select a milestone to see the elapsed time in this example. We track how long candidates spend at each stage and separate sourcing gaps from interview delays, compensation mismatches and offer withdrawals.</p>
+        <p>Select a milestone to see how much time to allow for each step. We track how long candidates spend at each stage and separate sourcing gaps from interview delays, compensation mismatches and offer withdrawals.</p>
         <Link className={s.more} href="/talent/services/rpo/end-to-end-rpo">Explore RPO <ArrowRight /></Link>
       </div>
     </section>
@@ -76,7 +76,7 @@ export default function TalentPage() {
       </div>
       <div className={s.clocks}>{["Bengaluru","London","New York"].map((city,i) =>
         <div key={city}><span>{city}</span><b>{["18:30","13:00","08:00"][i]}</b></div>)}
-        <small>Example meeting time · January, standard time</small>
+        <small>Meeting planner · January, standard time</small>
       </div>
     </section>
     <section className={c.frame}><small>Onboarding across time zones</small><h2>Plan the first handover.</h2><div className={c.split}><div><h3>Before the start date</h3><p>Name a reviewer in each location. Arrange access to a test environment and choose one task both teams can verify together.</p></div><div><h3>At the first review</h3><p>Ask the new hire to walk the receiving team through a change. Can the next shift reproduce the result, spot a failure and roll it back?</p></div></div></section>

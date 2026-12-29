@@ -21,7 +21,7 @@ export function HiringTimeline() {
   const [step,setStep] = useState(1);
   return <div className={s.talent}>
     <div className={s.sheet}>
-      <div className={s.top}><Users /> Hiring pipeline <span>Example</span></div>
+      <div className={s.top}><Users /> Hiring pipeline <span>Planning view</span></div>
       <div className={s.rows}>
         {searches.map(([title,detail,time],i) =>
           <button key={title} aria-pressed={step === i} data-done={i <= step} onClick={() => setStep(i)}>
@@ -78,7 +78,7 @@ const themes = [
 function PriorityVisual({ active }: { active: number }) {
   const { icon: Icon, label, color } = themes[active];
   return <div key={label} className={s.forecast} aria-live="polite">
-    <div className={s.top}><Icon />{label}<span>Example</span></div>
+    <div className={s.top}><Icon />{label}<span>Planning view</span></div>
     {active === 0 ? <>
       <b>Can we accept a return after 30 days?</b>
       <div className={s.reply}>The standard window has closed. Check the order for an extended return period.</div>

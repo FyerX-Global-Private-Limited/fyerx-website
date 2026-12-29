@@ -133,7 +133,7 @@ export function Strategy() {
 const stages = [
   [
     "Search ad",
-    "A buyer requests a demo",
+    "A buyer requests a product walkthrough",
     "Save the search term, landing page and campaign with the enquiry. Match the email to existing records so one buyer counts once.",
   ],
   [
@@ -144,7 +144,7 @@ const stages = [
   [
     "CRM",
     "Sales qualifies the opportunity",
-    "Record the use case, next meeting and reasons for declining a lead. A booked demo alone doesn’t tell us whether the account fits.",
+    "Record the use case, next meeting and reasons for declining a lead. Ask which problem the buyer needs to solve before scheduling a call.",
   ],
   [
     "Media review",
@@ -161,8 +161,8 @@ export function Operations() {
   return (
     <section className={c.paper}>
       <div className={c.frame}>
-        <small>Marketing operations　 /　 Example journey</small>
-        <h2>Follow one demo request.</h2>
+        <small>Marketing operations　 /　 Lead tracking</small>
+        <h2>What happens after a buyer gets in touch?</h2>
         <div className={c.track}>
           {stages.map(([x], j) => (
             <button
@@ -220,7 +220,7 @@ export function Operations() {
                 close(4);
               }}
             >
-              <RotateCcw size={16} /> Reset example
+              <RotateCcw size={16} /> Restart journey
             </button>
           </div>
           <div className={c.result} aria-live="polite">
