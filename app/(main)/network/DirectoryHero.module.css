@@ -54,3 +54,10 @@
   .person {padding:4px 14px 4px 4px;gap:8px}
   .person b {font-size:14px}
 }
+
+.person small {display:block;font-size:12px;font-weight:450;opacity:.8;margin-top:2px}
+@media(max-width:820px) {
+  .person small {font-size:11px}
+  .hero[data-view=timing] .person {max-width:84%}
+  .hero[data-view=skills] .visual {min-height:190px}
+}

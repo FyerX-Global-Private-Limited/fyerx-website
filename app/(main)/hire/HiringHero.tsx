@@ -25,7 +25,7 @@ export function HiringHero({image,role,page,crumbs}:Props) {
   const scene = direction(role,page);
   const title = page?.title ?? "Hire " + role?.title.replace(/(^| )([a-z])/g, letter=>letter.toUpperCase());
   const focus = role?.skills.slice(0,3) ?? ["Scope","Screening","Start date"];
-  const target = page?.tool ? "#planner" : "/contact?form=talent";
+  const target = page?.tool ? "#planner" : role ? "#role-brief" : "/contact?form=talent";
   const destination = role ? "/network?role="+role.slug+"#directory" : "/network#directory";
   return <div className={h.hero} data-scene={scene}>
     <div className={h.frame}>
@@ -36,7 +36,7 @@ export function HiringHero({image,role,page,crumbs}:Props) {
         <h1>{title} <em>{page?.accent ?? "in India"}</em></h1>
         <p>{page?.description ?? role?.brief}</p>
         <div className={h.actions}>
-          <Link href={target}>{page?.tool ? "Open the planner" : role ? "Brief a recruiter" : "Discuss your hiring plan"} <ArrowRight size={18}/></Link>
+          <Link href={target}>{page?.tool ? "Open the planner" : role ? "Build a role brief" : "Discuss your hiring plan"} <ArrowRight size={18}/></Link>
           <Link href={page?.tool ? "/offshore-staffing" : destination}>
             {page?.tool ? "Compare staffing options" : "View profiles in Network"} <ArrowUpRight size={16}/>
           </Link>

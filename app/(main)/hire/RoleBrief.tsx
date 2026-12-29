@@ -23,7 +23,7 @@ export function RoleBrief({title, project, skills}:{title:string;project:string;
     }
   }
 
-  return <section className={h.brief}>
+  return <section id="role-brief" className={h.brief}>
     <div>
       <span>Role planning</span>
       <h2>How will you engage your {title}?</h2>
@@ -36,6 +36,7 @@ export function RoleBrief({title, project, skills}:{title:string;project:string;
       <textarea id="role-notes" value={notes} onChange={event=>{setNotes(event.target.value);report("");}}/>
       <div className={h.models}>
         <button onClick={copy}>{status==="Copied"?<Check size={17}/>:<Copy size={17}/>}Copy brief</button>
+        <a href="/contact?form=talent">Talk to a recruiter ↗</a>
         <small role="status">{status}</small>
       </div>
     </div>

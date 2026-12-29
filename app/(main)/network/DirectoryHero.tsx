@@ -53,9 +53,9 @@ export function DirectoryHero({filters,profiles,total}:Props) {
         {mode==="local" && <div className={h.radar}><MapPin size={44}/></div>}
         {mode==="timing" && <div className={h.dial}>{Array.from({length:30},(_,i)=>
           <i key={i} style={{transform:"rotate("+i*12+"deg)",animationDelay:i*.08+"s"}}/>)}</div>}
-        {profiles.slice(0,3).map((person,i)=><div className={h.person} key={person.id}>
+        {profiles.slice(0,3).map(person=><div className={h.person} key={person.id}>
           <div><Portrait profile={person}/></div>
-          <b>{mode==="local" ? person.city : mode==="timing" ? (filters.years ? person.years+" yrs" : person.availability) : person.skills.split(",")[0]}</b>
+          <b>{mode==="timing" ? person.city : role ? person.skills.split(",")[0] : findRole(person.role)?.specialty || person.skills.split(",")[0]}<small>{person.years} yrs</small></b>
         </div>)}
         {!profiles.length && <div className={h.empty}><Search size={42}/>Try a broader search</div>}
       </div>
