@@ -11,8 +11,8 @@ export const cityServiceScopes: Partial<Record<string, Record<CityKey, CityScope
         ["Plan around account activity", "Agree which roles matter at each target account. Use that list to decide whether an account needs a technical brief, a product walkthrough or a sales conversation."],
         ["Review accepted meetings with sales", "Record the buyer’s use case and next milestone. Review which campaigns opened qualified conversations that the account owner could advance."],
       ],
-      decision: ["Build the evaluation path first", "If buyers already book demos but stall at technical review, start with implementation, security and integration material. Reserve new acquisition spend until the path to evaluation is clear."],
-      delivery: ["What sales receives", "An account list with buying roles, approved evaluation messaging, an agreed demo handoff and a shared definition for a sales-accepted meeting."],
+      decision: ["Build the evaluation path first", "If buyers already book product walkthroughs but stall at technical review, start with implementation, security and integration material. Reserve new acquisition spend until the path to evaluation is clear."],
+      delivery: ["What sales receives", "An account list with buying roles, approved evaluation messaging, an agreed product walkthrough handoff and a shared definition for a sales-accepted meeting."],
     },
     chennai: {
       work: [
@@ -41,12 +41,12 @@ export const cityServiceScopes: Partial<Record<string, Record<CityKey, CityScope
         ["Measure edits before scaling", "Track review time and the corrections people make to drafts. Use the findings to decide where AI helps and where product or legal review takes more effort."],
       ],
       decision: ["Start with a bounded content workflow", "A release-note brief or an email draft is easier to review than an entire campaign. Define who approves the output before connecting it to customer-facing tools."],
-      delivery: ["What the pilot includes", "A documented source list, an approval step, a sample set of reviewed outputs and criteria for expanding the workflow."],
+      delivery: ["What the pilot includes", "A documented source list, an approval step, a representative set of reviewed outputs and criteria for expanding the workflow."],
     },
     chennai: {
       work: [
         ["Choose one repeatable message type", "Start with appointment instructions, service follow-ups or location-specific answers. Collect the wording that teams already use when customers ask for help."],
-        ["Validate language and operating details", "If customers use more than one language, send sample messages to the people who take calls. Ask them to check tone, branch hours, eligibility and escalation wording."],
+        ["Validate language and operating details", "If customers use more than one language, send draft messages to the people who take calls. Ask them to check tone, branch hours, eligibility and escalation wording."],
         ["Keep unusual cases with a person", "Set rules for handoff when a request involves a complaint, a refund or an unfamiliar issue. Give staff enough context to respond without asking the customer to repeat the details."],
       ],
       decision: ["Test with one team before rolling out", "Pick a location with a clear response owner and review the messages with staff over a normal service cycle. Correct policy and language mistakes before expanding."],
@@ -59,7 +59,7 @@ export const cityServiceScopes: Partial<Record<string, Record<CityKey, CityScope
         ["Protect technical review", "Send drafts containing dimensions, tolerances, warranties or certifications to a reviewer. Capture corrections so the source material can be improved."],
       ],
       decision: ["Pilot one product family", "Start with a set of products that already has reliable documentation and a technical reviewer. Compare preparation time and factual corrections before widening the scope."],
-      delivery: ["What the product team receives", "A structured product source list, sample buyer and distributor materials, and a review checklist for factual claims."],
+      delivery: ["What the product team receives", "A structured product source list, draft buyer and distributor materials, and a review checklist for factual claims."],
     },
   },
   "recruitment-company": {

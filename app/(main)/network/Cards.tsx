@@ -33,7 +33,7 @@ export function Cards({profiles,compact=false}:{profiles:Profile[];compact?:bool
     <Link prefetch={false} href="/contact?form=talent">Request a search <ArrowUpRight size={16}/></Link>
   </div>;
   return <div className={s.grid}>
-    {profiles.map(p=><article key={p.id}>
+    {profiles.map(p=><article key={p.id} id={"profile-"+p.id}>
       <div className={s.person}>
         <Portrait profile={p}/>
         <div><h3>{p.name}</h3>{profileLabel(p)}</div>

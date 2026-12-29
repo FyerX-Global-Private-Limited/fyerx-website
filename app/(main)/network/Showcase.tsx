@@ -89,29 +89,29 @@ function Art({index}:{index:number}){
 }
 
 const campaigns=[
-  ["AI engineering","Build a team for generative AI","generative-ai-engineers",0],
-  ["Enterprise systems","Find your SAP implementation team","sap-consultants",1],
-  ["Cloud delivery","Plan a cloud migration","cloud-architects",2],
-  ["Platform specialists","Scale your ServiceNow team","servicenow-developers",3],
-  ["Data platforms","Hire for your data pipeline","data-engineers",4],
-  ["Product teams","Bring in full stack developers","full-stack-developers",5]
+  ["AI engineering","Generative AI engineers","generative-ai-engineers",0],
+  ["Enterprise systems","SAP implementation consultants","sap-consultants",1],
+  ["Cloud delivery","Cloud architects","cloud-architects",2],
+  ["Platform specialists","ServiceNow developers","servicenow-developers",3],
+  ["Data platforms","Data engineers","data-engineers",4],
+  ["Product teams","Full-stack developers","full-stack-developers",5]
 ] as const;
 
 const categories=["Enterprise","Enterprise","Enterprise","Data","Data","AI","AI","Engineering","Engineering","AI","Cloud","Cloud","Security","Enterprise","Enterprise","Engineering","Engineering","Quality","Data","Engineering"];
 export function Highlights(){
   return <>
     <section className={s.white}><div className={s.wrap}>
-      <Rail title="Trending now" wide>{campaigns.map(([label,title,slug,index])=>
-        <a key={slug} className={s.poster} href={"/hire/"+slug}>
-          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Explore role →</b>
+      <Rail title="Browse by project team" wide>{campaigns.map(([label,title,slug,index])=>
+        <a key={slug} className={s.poster} href={"/network?role="+slug}>
+          <Art index={index}/><small>{label}</small><strong>{title}</strong><b>Compare profiles →</b>
         </a>)}</Rail>
     </div></section>
     <section className={s.wash}><div className={s.wrap}>
       <Rail title="Explore by specialty" groups={categories}>
         {roles.map(role=><div className={s.tile} key={role.slug}>
-          <small>{role.specialty}</small><strong>Hire {role.title}</strong>
-          <span>{role.project}</span><b>{role.skills.slice(0,3).join(" · ")}</b><small><Link prefetch={false} href={"/network?role="+role.slug+"#directory"}>Browse profiles ↗</Link></small>
-          <Link href={"/hire/"+role.slug}>View hiring guide →</Link>
+          <small>{role.specialty}</small><strong>{role.title}</strong>
+          <span>{role.project}</span><b>{role.skills.slice(0,3).join(" · ")}</b>
+          <Link href={"/network?role="+role.slug}>Compare project experience →</Link>
         </div>)}
       </Rail>
     </div></section>
@@ -149,7 +149,7 @@ const careerPaths=[
     ["Enterprise","Salesforce associate","Demonstrate an approval flow and the permissions behind it."]
   ]},
   {title:"Internships",paths:[
-    ["Data","Data science intern","Compare a simple baseline with your model on a held-out sample."],
+    ["Data","Data science intern","Compare a simple baseline with your model on a held-out dataset."],
     ["Engineering","Full stack intern","Connect a form to an API and save the result to a database."],
     ["Enterprise","ServiceNow intern","Design a service request with a manager approval step."],
     ["Cloud","DevOps intern","Run a test suite automatically when a pull request opens."],
@@ -173,7 +173,7 @@ export function Resources({demo}:{demo:boolean}){
     <Stories demo={demo}/>
     <section className={s.wrap}>
       <div className={s.offshore}>
-        <div><h2>Building an offshore team in India?</h2><p>Share your time zone, project milestones and the roles you need first.</p><Link className={s.primary} href="/contact?form=talent">Talk to FyerX →</Link></div>
+        <div><h2>Still defining the role?</h2><p>Use Hire to set the scope, compare staffing models and plan the first assignment.</p><Link className={s.primary} href="/offshore-staffing">Plan a hire →</Link></div>
         <Image src="/network/team.webp" width={600} height={400} alt="" unoptimized/>
       </div>
     </section>

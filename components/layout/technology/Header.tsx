@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceMark } from "@/components/ui/ServiceMark";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,8 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { PrimaryCtaLink } from "@/components/ui/PrimaryCta";
 import { MenuDetailIcon } from "@/components/ui/MenuGlyph";
 import { TECH_ACCENT, TECH_LOGO, TECH_PRIMARY } from "@/lib/technology-brand";
-import { TECHNOLOGY_MENU_CATEGORIES, TECHNOLOGY_MENU_HEADING_ICON } from "@/lib/technology-menu";
-import { encodePublicSrc } from "@/lib/public-src";
+import { TECHNOLOGY_MENU_CATEGORIES } from "@/lib/technology-menu";
 import {
   CategoryThumb,
   MobileMegaMenuSection,
@@ -115,7 +116,7 @@ function ServicesMenu({ onClose }: { onClose: () => void }) {
         <div className="w-[52%] min-w-0 shrink-0 pr-6 lg:pr-8" style={{ ["--menu-hover" as string]: TECH_MENU_HOVER }}>
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 text-[#9a9ea8]">
-              <Image src={encodePublicSrc(TECHNOLOGY_MENU_HEADING_ICON)} alt="" width={18} height={18} unoptimized className="h-[18px] w-[18px] object-contain" />
+              <ServiceMark label="TECHNOLOGY SERVICES" size={22} />
               <span className="mb-0 text-[13px] font-normal uppercase leading-[1.5] tracking-[0.06em] text-[#7c7b7b]">
                 Technology Services
               </span>
@@ -182,7 +183,7 @@ function ServicesMenu({ onClose }: { onClose: () => void }) {
                   className="flex items-center gap-3 py-1.5 text-[14px] font-normal leading-[1.35] text-[#323338] transition-colors duration-100 hover:text-[var(--menu-hover)]"
                 >
                   <span className="shrink-0 text-[#8b8fa3]">
-                    <MenuDetailIcon name={item.icon} src={item.image} />
+                    {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
                   </span>
                   <span className="min-w-0 break-words">{item.label}</span>
                 </Link>
@@ -258,7 +259,7 @@ export default function TechnologyHeader() {
           </Link>
 
           <div className="ml-4 flex min-w-0 flex-1 items-center sm:ml-6 lg:ml-8">
-            <nav className="hidden min-w-0 md:flex items-center gap-0.5 lg:gap-1">
+            <nav className="hidden min-w-0 lg:flex items-center gap-0.5 lg:gap-1">
               <div onMouseEnter={openMenu}>
                 <button
                   type="button"
@@ -285,7 +286,7 @@ export default function TechnologyHeader() {
               ))}
             </nav>
 
-            <div className="ml-auto hidden shrink-0 items-center gap-2.5 md:flex">
+            <div className="ml-auto hidden shrink-0 items-center gap-2.5 lg:flex">
               <VisitHomeNavButton
                 color={TECH_PRIMARY}
                 hoverTextColor="#ffffff"
@@ -305,9 +306,10 @@ export default function TechnologyHeader() {
             </div>
 
             <button
-              className="ml-auto rounded-[6px] p-1.5 text-[#323338] hover:bg-[#f5f6f8] md:hidden"
+              className="ml-auto rounded-[6px] p-1.5 text-[#323338] hover:bg-[#f5f6f8] lg:hidden"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <CloseIcon /> : <HamburgerIcon />}
             </button>
@@ -316,7 +318,7 @@ export default function TechnologyHeader() {
 
         {menuOpen && (
           <div
-            className="absolute top-full right-4 left-4 z-50 sm:right-6 sm:left-6 lg:right-16 lg:left-16"
+            className="absolute hidden lg:block top-full right-4 left-4 z-50 sm:right-6 sm:left-6 lg:right-16 lg:left-16"
             onMouseEnter={cancelClose}
           >
             <ServicesMenu onClose={closeAll} />
@@ -325,7 +327,7 @@ export default function TechnologyHeader() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-[#e6e9ef] bg-white">
+        <div className="lg:hidden max-h-[calc(100dvh-60px)] overflow-y-auto border-t border-[#e6e9ef] bg-white">
           <div className="flex flex-col px-4 py-4 sm:px-6 lg:px-16">
             <MobileMegaMenuSection
               label="Services"

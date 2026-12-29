@@ -520,7 +520,7 @@ export default function ApprovedServiceNow() {
               Cutover
             </h3>
             <p>
-              Reconcile record counts, check sample tickets end to end and confirm rollback ownership. Publish a cutover plan with checkpoints and decision owners.
+              Reconcile record counts, check test tickets end to end and confirm rollback ownership. Publish a cutover plan with checkpoints and decision owners.
             </p>
           </article>
         </div>
@@ -787,7 +787,7 @@ export default function ApprovedServiceNow() {
               Can we migrate requests from email or an older service desk?
             </summary>
             <p>
-              Yes, with an agreed cutover plan. Decide which open tickets need an active owner on day one and which historical records can remain available for reference. Test a sample migration for attachments, dates and ownership before moving the rest.
+              Yes, with an agreed cutover plan. Decide which open tickets need an active owner on day one and which historical records can remain available for reference. Test a trial migration for attachments, dates and ownership before moving the rest.
             </p>
           </details>
           <details>

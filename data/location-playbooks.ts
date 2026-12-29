@@ -21,10 +21,10 @@ export const locationPlaybooks: Record<string, Playbook> = {
     delivery: ["What a first engagement can deliver", "A practical scope can include a site and campaign review, a prioritised backlog, a measurement plan and one launch or improvement cycle. We agree which assets FyerX owns, which information needs your approval and how results will be discussed."],
     questions: [
       ["Can FyerX work with our existing team?", "Yes. We can agree a defined workstream across search, campaigns, design or reporting and plan how to share responsibilities with your team or existing partners."],
-      ["What should we measure in the first reporting period?", "Choose a useful action first, such as booked consultations, qualified calls or demo requests that sales accepts. Channel and landing-page data then help explain what drove those results."]
+      ["What should we measure in the first reporting period?", "Choose a useful action first, such as booked consultations, qualified calls or product walkthrough requests that sales accepts. Channel and landing-page data then help explain what drove those results."]
     ],
     scenarios: {
-      bangalore: ["Two audiences on one website", "If an enterprise software company also sells to small teams, one page can serve as an overview while separate pages deal with a product trial and a sales-led demo. The trial path should explain setup and pricing. The enterprise path should make integration and evaluation easier. Measure trials that activate and demos that meet your sales criteria separately."],
+      bangalore: ["Two audiences on one website", "If an enterprise software company also sells to small teams, one page can serve as an overview while separate pages deal with a product trial and a sales-led product walkthrough. The trial path should explain setup and pricing. The enterprise path should make integration and evaluation easier. Measure trials that activate and product walkthroughs that meet your sales criteria separately."],
       chennai: ["A consultation business with several branches", "A useful first campaign could focus on services each branch can actually deliver, include appointment or call options and show staff which branch an enquiry belongs to. If customers use different languages, validate terms with the team that takes calls. Compare attended appointments by campaign before moving spend to another area."],
       coimbatore: ["A supplier launching a more specialist product line", "A shared catalogue brings visitors in but may leave them searching for technical details. Build an application page that helps buyers check the material, operating conditions and options before requesting a quote. Route the enquiry with those details to the person who can assess it. Compare usable quote requests across products rather than counting downloads alone."]
     }
@@ -42,7 +42,7 @@ export const locationPlaybooks: Record<string, Playbook> = {
       ["Can you report beyond clicks and form fills?", "Where the necessary systems and data are available, reporting can distinguish enquiries, qualified leads, appointments and sales by campaign."]
     ],
     scenarios: {
-      bangalore: ["A paid search campaign for an enterprise demo", "Separate people comparing competitors from people asking for a named integration. Send both to useful pages, but analyse them against their different buying stages. Exclude developer and job-seeker searches where they are irrelevant, and import accepted meetings or opportunities if the CRM can attribute them reliably."],
+      bangalore: ["A paid search campaign for an enterprise product walkthrough", "Separate people comparing competitors from people asking for a named integration. Send both to useful pages, but analyse them against their different buying stages. Exclude developer and job-seeker searches where they are irrelevant, and import accepted meetings or opportunities if the CRM can attribute them reliably."],
       chennai: ["A promotion that needs visits, not just calls", "Run separate campaigns for each eligible showroom or territory. During launch, check whether calls connect and whether customers receive accurate directions or opening information. A branch that receives fewer but more relevant calls can be more valuable than the cheapest source of raw enquiries."],
       coimbatore: ["A campaign for product variants with different margins", "Separate standard models with clear purchase routes from custom configurations that need engineering review. Exclude out-of-scope sizes and applications where possible. On the quote side, measure whether the contact included usable specs and whether the team could respond within the expected window."]
     }
@@ -62,13 +62,13 @@ export const locationPlaybooks: Record<string, Playbook> = {
     scenarios: {
       bangalore: ["A technical founder preparing for enterprise buyers", "The engineering team can explain how the product works while the commercial buyer needs to know where it reduces time, cost or handoffs. Build a dedicated overview for that buyer, then link to security or integration details for technical review. Give sales one follow-up asset for each type of discussion."],
       chennai: ["A technology services firm selling through partners", "A partner introduction can stall if the project scope and geography are unclear. Prepare a one-page capability brief and a separate page for implementation boundaries, example deliverables and handover. Agree how a partner referral will be logged and who owns the follow-up."],
-      coimbatore: ["An equipment manufacturer working with direct buyers and dealers", "Make it clear who handles technical questions, demos, stock and after-sales contact. A distributor pack can cover the sales and support model while a direct-buyer page helps engineers evaluate applications. Both should use an approved, consistent description of the equipment."]
+      coimbatore: ["An equipment manufacturer working with direct buyers and dealers", "Make it clear who handles technical questions, product walkthroughs, stock and after-sales contact. A distributor pack can cover the sales and support model while a direct-buyer page helps engineers evaluate applications. Both should use an approved, consistent description of the equipment."]
     }
   },
   "lead-generation-agency": {
     work: [
       ["Qualification and exclusions", "Agree on company and buyer fit, the kind of requirement that merits a sales call, and common reasons to exclude a response. Define a lead that sales can accept before planning campaigns."],
-      ["Offers, outreach and capture", "Choose one practical next step such as a demo, quote, assessment or consultation. Prepare the offer, targeted campaign or outreach, and an enquiry path that collects the right information."],
+      ["Offers, outreach and capture", "Choose one practical next step such as a product walkthrough, quote, assessment or consultation. Prepare the offer, targeted campaign or outreach, and an enquiry path that collects the right information."],
       ["Follow-up and pipeline reporting", "Assign owners and an expected response time. Track leads through review and record meeting or quote outcomes so future campaign changes can be based on what the team can act on."]
     ],
     decision: ["Which lead generation channel should you start with?", "Start where there is a clear buyer signal. Search can capture people asking for a specific service, while account outreach makes sense when you can identify a defined set of buyers who face the problem. The offer and the ability to follow up matter in either route."],
@@ -90,7 +90,7 @@ export const locationPlaybooks: Record<string, Playbook> = {
       ["Test and compare", "Compare pilot output with the current process for quality, time and frequency of corrections. Keep the inputs, example evaluations and known failure cases so the pilot can be monitored after launch."]
     ],
     decision: ["When can automation help?", "AI can help where there is repeatable work and reliable source material. Sensitive campaign decisions, product claims and cultural or language nuances benefit from a reviewer with authority to make changes or stop publication."],
-    delivery: ["What an AI marketing pilot can deliver", "A workflow map, access boundaries, sample inputs and outputs, review criteria and a documented escalation path. Rollout follows a test with the people who will actually use and approve the results."],
+    delivery: ["What an AI marketing pilot can deliver", "A workflow map, access boundaries, test inputs and outputs, review criteria and a documented escalation path. Rollout follows a test with the people who will actually use and approve the results."],
     questions: [
       ["Can we limit which information is used?", "Yes. We can scope permitted inputs and keep sensitive or unsuitable data outside the workflow by design."],
       ["Can teams keep their editorial approval?", "Yes. The approver can see the draft and its references, correct output and decide whether it should be used."]
@@ -121,12 +121,12 @@ export const locationPlaybooks: Record<string, Playbook> = {
   },
   "saas-marketing-agency": {
     work: [
-      ["Use-case and positioning review", "Identify which user gets value first, which team owns the budget and what alternative the buyer is replacing. Use those findings for the website, demo outline and sales material."],
-      ["Demand and conversion paths", "Plan acquisition for people who can self-serve and for people who need a demo or procurement support. Give each path conversion goals that reflect how a customer actually progresses."],
+      ["Use-case and positioning review", "Identify which user gets value first, which team owns the budget and what alternative the buyer is replacing. Use those findings for the website, product walkthrough outline and sales material."],
+      ["Demand and conversion paths", "Plan acquisition for people who can self-serve and for people who need a product walkthrough or procurement support. Give each path conversion goals that reflect how a customer actually progresses."],
       ["Activation and follow-up", "Connect the acquisition message to what a new user sees after sign-up. Review where users get stuck, and test onboarding or sales follow-up against the activation event your team considers meaningful."]
     ],
-    decision: ["Should you promote a trial or a demo?", "Lead with the action a buyer can complete and get value from. A simple product may support trial-first acquisition. A regulated or integration-heavy product may need a guided evaluation. Mixed models can use both when analytics and follow-up are clear."],
-    delivery: ["What a SaaS scope can include", "Audience and message guidance, page recommendations, campaign assets and a measurement plan for sign-ups, demos or activation. We can agree who owns lifecycle messaging, implementation and CRM reporting."],
+    decision: ["Should you promote a trial or a product walkthrough?", "Lead with the action a buyer can complete and get value from. A simple product may support trial-first acquisition. A regulated or integration-heavy product may need a guided evaluation. Mixed models can use both when analytics and follow-up are clear."],
+    delivery: ["What a SaaS scope can include", "Audience and message guidance, page recommendations, campaign assets and a measurement plan for sign-ups, product walkthroughs or activation. We can agree who owns lifecycle messaging, implementation and CRM reporting."],
     questions: [
       ["Can you support pre-launch SaaS marketing?", "Yes. We can help test a use case, positioning and early audience response before committing to a broader launch."],
       ["Can you work with an existing product analytics setup?", "Yes. We first agree which behaviour indicates progress and use available events where they are reliable."]
@@ -134,7 +134,7 @@ export const locationPlaybooks: Record<string, Playbook> = {
     scenarios: {
       bangalore: ["A self-serve product adding an enterprise tier", "Keep a clear trial flow for smaller teams and build an enterprise route that covers security, procurement and integration. Give sales a demonstration plan tied to the enterprise use case. Track trial activation separately from opportunities so channel decisions reflect both journeys."],
       chennai: ["An operations platform sold through implementation partners", "Show the end-user workflow before the technical setup and distinguish what the partner does from what the product team does. Prepare a follow-up asset partners can use consistently. Capture partner source and role in the opportunity so results can be reviewed without double counting."],
-      coimbatore: ["A vertical product entering another region", "Choose one narrow use case and test how prospects already handle it, what import or onboarding looks like and who signs off on adoption. Turn the answers into a demo and a use-case page. Review which early conversations turn into useful evaluations before expanding to more regions."]
+      coimbatore: ["A vertical product entering another region", "Choose one narrow use case and test how prospects already handle it, what import or onboarding looks like and who signs off on adoption. Turn the answers into a product walkthrough and a use-case page. Review which early conversations turn into useful evaluations before expanding to more regions."]
     }
   },
   "marketing-automation-agency": {
@@ -150,7 +150,7 @@ export const locationPlaybooks: Record<string, Playbook> = {
       ["How do you handle duplicate records?", "Agree which fields can identify a matching contact or account. Use a review queue for uncertain matches rather than automatically merging records that might relate to different people."]
     ],
     scenarios: {
-      bangalore: ["Trial and demo leads entering one CRM", "Route a trial signup to onboarding while a qualified demo request reaches the right account owner. Where the same person submits both, keep the history and stop messages that would conflict with sales follow-up. Test with sample records before the rules are enabled."],
+      bangalore: ["Trial and product walkthrough leads entering one CRM", "Route a trial signup to onboarding while a qualified product walkthrough request reaches the right account owner. Where the same person submits both, keep the history and stop messages that would conflict with sales follow-up. Test with test records before the rules are enabled."],
       chennai: ["A customer enquiry shared across teams", "Start by recording the service line and branch. Add an owner, a response reminder and an exception queue for cases that cannot be matched. When reporting, distinguish assignment from the first useful response so responsibility gaps stay visible."],
       coimbatore: ["A quote request that moves between estimating and sales", "Capture the application when the request arrives, show who owns estimating and trigger follow-up only after the quote is sent. Keep unusual technical requests reviewable by an engineer before automation puts them into a standard response flow."]
     }

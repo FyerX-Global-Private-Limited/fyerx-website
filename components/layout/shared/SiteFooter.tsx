@@ -183,7 +183,7 @@ function ContactIcon({ type }: { type: "phone" | "email" }) {
   );
 }
 
-export default function SiteFooter({ variant = "main" }: { variant?: SiteFooterVariant }) {
+export default function SiteFooter({ variant = "main", home = false }: { variant?: SiteFooterVariant; home?: boolean }) {
   const logo = LOGO_BY_VARIANT[variant];
 
   return (
@@ -221,7 +221,7 @@ export default function SiteFooter({ variant = "main" }: { variant?: SiteFooterV
                   ? FOOTER_TALENT_TAGLINE
                   : variant === "technology"
                     ? FOOTER_TECHNOLOGY_TAGLINE
-                    : TAGLINE_BY_VARIANT[variant]}
+                    : home ? "AI, enterprise systems and technology consulting." : TAGLINE_BY_VARIANT[variant]}
             </p>
             <div className="mt-5 flex flex-col gap-1.5">
               <a
@@ -241,7 +241,7 @@ export default function SiteFooter({ variant = "main" }: { variant?: SiteFooterV
 
           <div className="min-w-0">
             <h4 className={headingCls}>Capabilities</h4>
-            <CapabilityLinks items={FOOTER_CAPABILITIES} />
+            <CapabilityLinks items={home ? FOOTER_CAPABILITIES.filter(item => item.icon === "technology" || item.icon === "talent") : FOOTER_CAPABILITIES} />
           </div>
           {variant === "marketing" ? (
             <>
@@ -308,7 +308,12 @@ export default function SiteFooter({ variant = "main" }: { variant?: SiteFooterV
               </div>
               <div className="min-w-0">
                 <h4 className={headingCls}>For Business</h4>
-                <FooterLinks items={FOOTER_FOR_BUSINESS_LINKS} />
+                <FooterLinks items={home ? [
+                  { label: "Talent network", href: "/network" },
+                  { label: "Offshore staffing", href: "/offshore-staffing" },
+                  { label: "Team builder", href: "/offshore-staffing/team-builder" },
+                  { label: "Staffing costs", href: "/offshore-staffing/cost-calculator" },
+                ] : FOOTER_FOR_BUSINESS_LINKS} />
               </div>
               <div className="min-w-0">
                 <h4 className={headingCls}>Resources</h4>

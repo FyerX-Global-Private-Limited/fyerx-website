@@ -1,136 +1,167 @@
 import type { MobileMenuCategory } from "@/components/layout/shared/MobileMegaMenuSection";
+import {
+  AlarmClock, AppWindow, ArrowRightLeft, BadgeCheck, Binary, Blocks, BookOpenCheck,
+  Boxes, BrainCircuit, BriefcaseBusiness, Building2, CalendarCheck, CalendarClock,
+  CalendarDays, CalendarRange, ChartNoAxesCombined, CircuitBoard, CloudCog, CodeXml,
+  Coins, Compass, Container, Database, FileSignature, FolderKanban, Globe2,
+  GraduationCap, Handshake, Headset, IdCard, Layers3, LifeBuoy, ListChecks,
+  MapPinned, MessagesSquare, Microscope, Network, PanelsTopLeft,
+  Puzzle, ReceiptText, ScanSearch, Server, ShieldCheck, Smartphone,
+  Sparkles, SquareTerminal, UsersRound, UserRoundPlus,
+  UserRoundSearch, WalletCards, Workflow, type LucideIcon,
+} from "lucide-react";
 
-function guide(label: string, slug: string, image: string) {
-  return { label, href: "/hire/" + slug, image: "/Technology-Menu/" + image + ".webp", icon: "gear" as const };
+function role(label: string, slug: string, offshore: string, icon: LucideIcon) {
+  return { label, href: "/hire/" + slug, offshore, icon };
 }
 
-function model(label: string, slug: string, image: string) {
-  return { label, href: "/offshore-staffing/" + slug, image: "/Talent-menu/" + image + ".webp", icon: "personPlus" as const };
+function solution(label: string, slug: string, icon: LucideIcon) {
+  return { label, href: "/offshore-staffing/" + slug, icon };
 }
 
-const roleCategories: MobileMenuCategory[] = [
+function filter(field: "q" | "availability" | "city" | "years", value: string, icon: LucideIcon, label = value) {
+  return { label, href: "/network?" + field + "=" + encodeURIComponent(value), icon };
+}
+
+const networkCategories: MobileMenuCategory[] = [
   {
-    label: "Enterprise platforms",
-    subtitle: "ServiceNow, SAP & CRM",
-    avatar: "/avatar/1.webp",
-    image: "/Technology-Menu/Enterprise-Platforms.webp",
+    label: "Start date", subtitle: "Filter by notice period",
+    tile: CalendarClock, tint: "#ffe1ae", iconColor: "#a34509",
+    prompt: "When can the person join?",
     items: [
-      guide("ServiceNow developers", "servicenow-developers", "Service-and-Workflow-Platforms"),
-      guide("SAP consultants", "sap-consultants", "ERP-and-Business-Platforms"),
-      guide("Salesforce developers", "salesforce-developers", "CRM-and-Productivity-Platforms"),
-      guide("Oracle consultants", "oracle-consultants", "Data-Foundations"),
-      guide("Workday consultants", "workday-consultants", "Process-Automation"),
+      filter("availability", "Immediate", AlarmClock, "Immediately"),
+      filter("availability", "Within 30 days", CalendarCheck),
+      filter("availability", "31–60 days", CalendarRange, "In 31–60 days"),
+      filter("availability", "Over 60 days", CalendarDays, "After 60 days"),
+      filter("availability", "Ask FyerX", MessagesSquare, "Date to confirm"),
     ],
   },
   {
-    label: "Software engineering",
-    subtitle: "Web, mobile & testing",
-    avatar: "/avatar/2.webp",
-    image: "/Technology-Menu/Digital-Transformation.webp",
+    label: "Work location", subtitle: "Eight cities across India",
+    tile: MapPinned, tint: "#bcebe4", iconColor: "#00685e",
+    prompt: "Where is your team based?",
+    items: ["Bengaluru", "Chennai", "Coimbatore", "Gurugram", "Hyderabad", "Mumbai", "Noida", "Pune"]
+      .map(city => filter("city", city, Building2)),
+  },
+  {
+    label: "Experience level", subtitle: "Set a minimum in years",
+    tile: GraduationCap, tint: "#d8cbff", iconColor: "#5335a4",
+    prompt: "How much experience does the role need?",
+    items: [2, 3, 5, 8, 10, 12].map(years => filter("years", String(years), ChartNoAxesCombined, years + "+ years")),
+  },
+  {
+    label: "Business applications", subtitle: "Find hands-on module experience",
+    tile: Puzzle, tint: "#ffcfdf", iconColor: "#9f2052",
+    prompt: "Which module is in scope?",
     items: [
-      guide("Full-stack developers", "full-stack-developers", "Application-Modernisation"),
-      guide("Backend developers", "backend-developers", "Platform-Engineering"),
-      guide("Frontend developers", "frontend-developers", "Connected-Experiences"),
-      guide("Mobile developers", "mobile-developers", "Delivery-Foundations"),
-      guide("Java developers", "java-developers", "Automation-and-Integration"),
-      guide("QA automation engineers", "qa-automation-engineers", "Process-Automation"),
+      filter("q", "ITSM", LifeBuoy, "ServiceNow ITSM"),
+      filter("q", "CMDB", Boxes, "ServiceNow CMDB"),
+      filter("q", "SAP FI", Coins, "SAP Finance"),
+      filter("q", "ABAP", SquareTerminal, "SAP ABAP"),
+      filter("q", "Sales Cloud", WalletCards, "Salesforce Sales Cloud"),
+      filter("q", "Apex", CodeXml, "Salesforce Apex"),
+      filter("q", "Workday Studio", Workflow),
+      filter("q", "Oracle Fusion", Layers3),
     ],
   },
   {
-    label: "Data & AI",
-    subtitle: "Analytics, ML & generative AI",
-    avatar: "/avatar/3.webp",
-    image: "/Technology-Menu/Data-and-AI.webp",
+    label: "Development tools", subtitle: "Languages, frameworks & testing",
+    tile: SquareTerminal, tint: "#c6e1ff", iconColor: "#194e98",
+    prompt: "What does your team build with?",
     items: [
-      guide("Data scientists", "data-scientists", "Analytics-and-Reporting"),
-      guide("Data engineers", "data-engineers", "Data-Foundations"),
-      guide("Machine learning engineers", "machine-learning-engineers", "ML-Operations"),
-      guide("Generative AI engineers", "generative-ai-engineers", "AI-Enablement"),
-      guide("NLP engineers", "nlp-engineers", "Connected-Experiences"),
-      guide("Data analysts", "data-analysts", "Strategy-and-Roadmap"),
+      filter("q", "React", PanelsTopLeft), filter("q", "Node.js", Server),
+      filter("q", "Spring Boot", Blocks), filter("q", "Python", Binary),
+      filter("q", "TypeScript", CodeXml), filter("q", "Flutter", Smartphone),
+      filter("q", "Playwright", ScanSearch), filter("q", "Selenium", ListChecks),
     ],
   },
   {
-    label: "Cloud & security",
-    subtitle: "Infrastructure & DevOps",
-    avatar: "/avatar/4.webp",
-    image: "/Technology-Menu/Cloud-and-DevOps.webp",
+    label: "Cloud & data skills", subtitle: "Infrastructure, storage & AI",
+    tile: CloudCog, tint: "#def0a5", iconColor: "#45631b",
+    prompt: "Which technology should they know?",
     items: [
-      guide("Cloud architects", "cloud-architects", "Cloud-Transformation"),
-      guide("DevOps engineers", "devops-engineers", "DevOps-and-Delivery"),
-      guide("Cybersecurity engineers", "cybersecurity-engineers", "Reliability-and-Cost"),
+      filter("q", "AWS", CloudCog), filter("q", "Azure", Server),
+      filter("q", "Kubernetes", Container), filter("q", "Terraform", Layers3),
+      filter("q", "Snowflake", Database), filter("q", "Power BI", ChartNoAxesCombined),
+      filter("q", "PyTorch", BrainCircuit), filter("q", "RAG", BookOpenCheck),
     ],
   },
 ];
 
 const hireCategories: MobileMenuCategory[] = [
-  ...roleCategories,
   {
-    label: "Hiring models",
-    subtitle: "FTE, C2H & C2C",
-    avatar: "/avatar/5.webp",
-    image: "/Talent-menu/Permanent-Hiring-and-Executive-Search.webp",
+    label: "Hiring models", subtitle: "Permanent, contract or team",
+    tile: Handshake, tint: "#ffcede", iconColor: "#941548",
+    prompt: "Who will employ and manage the team?",
     items: [
-      model("Permanent hiring (FTE)", "permanent-recruitment", "Permanent-Hiring"),
-      model("Contract to hire (C2H)", "contract-to-hire", "Project-Based-Staffing"),
-      model("Contract staffing (C2C)", "contract-staffing", "IT-and-Tech-Contract-Roles"),
-      model("Dedicated teams", "dedicated-development-teams", "Remote-Team-Building"),
-      model("IT staff augmentation", "it-staff-augmentation", "Bulk-Staffing"),
-      model("Recruitment outsourcing", "recruitment-process-outsourcing", "Enterprise-RPO"),
-      model("Cost calculator", "cost-calculator", "Compensation-Benchmarking"),
-      model("Team builder", "team-builder", "Hiring-Assessments"),
+      solution("Permanent placement (FTE)", "permanent-recruitment", IdCard),
+      solution("Contract to hire (C2H)", "contract-to-hire", ArrowRightLeft),
+      solution("Contract staffing (C2C)", "contract-staffing", FileSignature),
+      solution("IT staff augmentation", "it-staff-augmentation", UserRoundPlus),
+      solution("Dedicated teams", "dedicated-development-teams", UsersRound),
+      solution("Recruitment outsourcing", "recruitment-process-outsourcing", Workflow),
     ],
   },
   {
-    label: "Offshore hiring",
-    subtitle: "Hire in India by market",
-    avatar: "/avatar/6.webp",
-    image: "/Talent-menu/Global-Staffing.webp",
+    label: "Offshore by country", subtitle: "Plan overlap with India",
+    tile: Globe2, tint: "#cce4ff", iconColor: "#175499",
+    prompt: "Where is the hiring team based?",
     items: [
-      ["United States", "us"], ["United Kingdom", "uk"],
-      ["Australia", "au"], ["Canada", "ca"],
-      ["United Arab Emirates", "ae"], ["Singapore", "sg"],
-      ["Germany", "de"], ["Netherlands", "nl"],
-    ].map(([label, country]) => ({ label, href: "/" + country + "/offshore-it-staffing", icon: "globe" as const })),
-  },
-];
-
-const hireMenu = {
-  categories: hireCategories,
-  hoverColor: "#730031",
-  activeItemBg: "#fce8ef",
-  visitHomeHref: "/offshore-staffing",
-  visitHomeLabel: "Explore hiring",
-  visitHomeColor: "#86013A",
-  visitHomeTextColor: "#ffffff",
-};
-
-const networkCategories: MobileMenuCategory[] = [
-  ...roleCategories.map(category => ({
-    ...category,
-    items: category.items.map(item => ({
-      ...item,
-      href: "/network?role=" + item.href.slice("/hire/".length) + "#directory",
-    })),
-  })),
-  {
-    label: "Browse by city",
-    subtitle: "Explore talent across India",
-    avatar: "/avatar/5.webp",
-    image: "/Talent-menu/Global-Staffing.webp",
-    items: ["Bengaluru", "Pune", "Hyderabad", "Chennai", "Mumbai", "Noida", "Gurugram", "Coimbatore"]
-      .map(label => ({ label, href: "/network?city=" + label + "#directory", icon: "globe" as const })),
+      ["United States", "us"], ["United Kingdom", "uk"], ["Australia", "au"], ["Canada", "ca"],
+      ["United Arab Emirates", "ae"], ["Singapore", "sg"], ["Germany", "de"], ["Netherlands", "nl"],
+    ].map(([label, country]) => ({ label, href: "/" + country + "/offshore-it-staffing", icon: Compass })),
   },
   {
-    label: "Experience",
-    subtitle: "Filter by years of experience",
-    avatar: "/avatar/6.webp",
-    image: "/Technology-Menu/Strategic-Advisory.webp",
-    items: [2, 3, 5, 8, 10, 12].map(years => ({
-      label: years + "+ years",
-      href: "/network?years=" + years + "#directory",
-      icon: "chart" as const,
-    })),
+    label: "Hiring plan", subtitle: "Budget, team size & partners",
+    tile: FolderKanban, tint: "#ffe3a7", iconColor: "#8b4900",
+    prompt: "What do you need to plan?",
+    items: [
+      solution("Estimate staffing costs", "cost-calculator", ReceiptText),
+      solution("Build a project team", "team-builder", UsersRound),
+      solution("Choose a staffing partner", "staffing-partners", BadgeCheck),
+      { label: "Share a hiring brief", href: "/contact?form=talent", icon: MessagesSquare },
+    ],
+  },
+  {
+    label: "Platform consultants", subtitle: "ERP, CRM & service delivery",
+    tile: BriefcaseBusiness, tint: "#c1efe0", iconColor: "#086755",
+    prompt: "Enterprise hiring guides",
+    items: [
+      role("ServiceNow developers", "servicenow-developers", "servicenow", Workflow),
+      role("SAP consultants", "sap-consultants", "sap", Boxes),
+      role("Salesforce developers", "salesforce-developers", "salesforce", Headset),
+      role("Oracle consultants", "oracle-consultants", "oracle", Database),
+      role("Workday consultants", "workday-consultants", "workday", IdCard),
+    ],
+  },
+  {
+    label: "Engineering teams", subtitle: "Software, cloud & security",
+    tile: CircuitBoard, tint: "#dcd1ff", iconColor: "#513397",
+    prompt: "Engineering hiring guides",
+    items: [
+      role("Full-stack developers", "full-stack-developers", "full-stack", Layers3),
+      role("Backend developers", "backend-developers", "backend", Server),
+      role("Frontend developers", "frontend-developers", "frontend", AppWindow),
+      role("Mobile developers", "mobile-developers", "mobile", Smartphone),
+      role("Java developers", "java-developers", "java", CodeXml),
+      role("QA automation engineers", "qa-automation-engineers", "qa-automation", ListChecks),
+      role("Cloud architects", "cloud-architects", "cloud", CloudCog),
+      role("DevOps engineers", "devops-engineers", "devops", Network),
+      role("Cybersecurity engineers", "cybersecurity-engineers", "cybersecurity", ShieldCheck),
+    ],
+  },
+  {
+    label: "Data & AI specialists", subtitle: "Reporting, modelling & LLMs",
+    tile: BrainCircuit, tint: "#ffcbb7", iconColor: "#9a3615",
+    prompt: "Data and AI hiring guides",
+    items: [
+      role("Data scientists", "data-scientists", "data-science", Microscope),
+      role("Data engineers", "data-engineers", "data-engineering", Database),
+      role("Data analysts", "data-analysts", "data-analytics", ChartNoAxesCombined),
+      role("Machine learning engineers", "machine-learning-engineers", "ai-ml", Binary),
+      role("Generative AI engineers", "generative-ai-engineers", "generative-ai", Sparkles),
+      role("NLP engineers", "nlp-engineers", "nlp", MessagesSquare),
+    ],
   },
 ];
 
@@ -138,23 +169,31 @@ export const talentNavigation = [
   {
     label: "Network",
     heading: "Talent network",
-    headingSubtitle: "Browse profiles by specialisation, city or experience",
-    headingImage: "/Talent-menu/IT-and-Tech-Talent.webp",
+    headingSubtitle: "Compare individual profiles by skill, location or start date.",
+    headingSymbol: UserRoundSearch,
     menu: {
-      ...hireMenu,
       categories: networkCategories,
       visitHomeHref: "/network",
-      visitHomeLabel: "View network",
+      visitHomeLabel: "All profiles",
       hoverColor: "#483495",
       activeItemBg: "#eee9ff",
       visitHomeColor: "#483495",
+      visitHomeTextColor: "#ffffff",
     },
   },
   {
     label: "Hire",
     heading: "Hire talent",
-    headingSubtitle: "Explore hiring guides, staffing options and offshore markets",
-    headingImage: "/Talent-menu/Talent-Solutions.webp",
-    menu: hireMenu,
+    headingSubtitle: "Define a role, compare contracts or plan an offshore team.",
+    headingSymbol: BriefcaseBusiness,
+    menu: {
+      categories: hireCategories,
+      visitHomeHref: "/offshore-staffing",
+      visitHomeLabel: "Offshore staffing",
+      hoverColor: "#730031",
+      activeItemBg: "#fce8ef",
+      visitHomeColor: "#86013A",
+      visitHomeTextColor: "#ffffff",
+    },
   },
 ] as const;

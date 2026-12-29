@@ -8,9 +8,8 @@ import { DEFAULT_PHONE_COUNTRY, PhoneInput } from "@/components/ui/PhoneInput";
 import { validatePhone, validateWorkEmail } from "@/lib/form-validation";
 import { readFormString } from "@/lib/submit-lead";
 import { useSubmitLead } from "@/lib/use-submit-lead";
-import { TRUSTBAR_LOGOS } from "@/lib/trustbar-logos";
+import { CodeXml, UsersRound, CalendarClock } from "lucide-react";
 import { ContactFormAvatars } from "@/components/ui/ContactFormAvatars";
-import { RecaptchaLegalNote } from "@/components/RecaptchaLegalNote";
 import { trackEvent } from "@/lib/analytics";
 
 const inputBase =
@@ -110,58 +109,33 @@ export default function TestimonialsCTA() {
       style={{ fontFamily: "'Poppins', sans-serif" }}
     >
       <div className="section-shell section-shell--wide max-sm:max-w-none max-sm:px-3">
-        <div className="section-inset rounded-2xl border border-[#E6E9EF] bg-[#b0064817] sm:rounded-[24px]">
-        <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 sm:gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-[var(--section-content-gap)]">
+        <div className="enquiry-surface section-inset rounded-2xl border border-[#E6E9EF] bg-[#f6f5f3] sm:rounded-[24px]">
+        <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-6 sm:gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-[var(--section-content-gap)]">
           <div className="flex min-w-0 flex-1 flex-col">
             <h2 className="section-heading max-w-none lg:max-w-[470px]">
-              Ready to see what FyerX can do for{" "}
-              <span className="brand-gradient-text">your business?</span>
+              Let’s talk about <em>your project.</em>
             </h2>
 
             <p className="section-subheading max-w-none lg:max-w-[400px]">
-              Share your goals with our team to explore the right approach and
-              pricing for your business.
+              Share your goals and timeline. We’ll connect you with the right engineering or staffing lead.
             </p>
 
-            <div className="mt-8 w-full max-w-none lg:max-w-[520px]">
-              <p className="text-sm font-medium text-[#676879]">
-                Organisations that have partnered with us
-              </p>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-                {TRUSTBAR_LOGOS.map((logo) => (
-                  <div
-                    key={logo.name}
-                    className="flex h-14 items-center justify-center rounded-xl border border-[#E6E9EF] bg-white px-3 py-2 sm:h-16 sm:px-4"
-                  >
-                    {logo.badge ? (
-                      <span className="text-center text-xs font-semibold leading-tight text-[#323338] sm:text-sm">
-                        {logo.name}
-                      </span>
-                    ) : (
-                      <img
-                        src={logo.img}
-                        alt={logo.name}
-                        className="max-h-7 w-full object-contain sm:max-h-8"
-                        loading="lazy"
-                        style={
-                          logo.scale
-                            ? { transform: `scale(${logo.scale})`, transformOrigin: "center" }
-                            : undefined
-                        }
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
+            <ul className="mt-8 grid gap-5 text-[15px] text-[#242424]">
+              <li className="flex items-center gap-3"><CodeXml className="size-10 rounded-xl bg-[#d9caff] p-2" /> Scope an AI project or integration</li>
+              <li className="flex items-center gap-3"><UsersRound className="size-10 rounded-xl bg-[#ffcaad] p-2" /> Find a specialist for your team</li>
+              <li className="flex items-center gap-3"><CalendarClock className="size-10 rounded-xl bg-[#bfeadf] p-2" /> Plan an offshore delivery team</li>
+            </ul>
+            <div className="mt-8 border-t border-current/20 pt-5 text-sm leading-relaxed">
+              <b>After your enquiry</b><br />We’ll connect you with a delivery lead or recruiter to review your requirements and agree on next steps.
             </div>
           </div>
 
           <div className="relative mt-8 w-full sm:mt-10 lg:mt-0 lg:w-[462px] lg:shrink-0">
             <ContactFormAvatars />
 
-            <div className="w-full rounded-[16px] bg-white px-4 py-6 shadow-[0px_6px_20px_rgba(29,37,45,0.05)] sm:px-9 sm:py-7">
+            <div className="enquiry-panel w-full rounded-[16px] bg-white px-4 py-6 shadow-[0px_6px_20px_rgba(29,37,45,0.05)] sm:px-9 sm:py-7">
               <h3 className="text-center text-[16px] font-semibold text-[#181b34]">
-                Contact our team
+                Start a conversation
               </h3>
 
               <form
@@ -236,10 +210,8 @@ export default function TestimonialsCTA() {
                 <div className="relative">
                   <select name="helpWith" required defaultValue="" className={selectBase}>
                     <option value="" disabled>What can we help with?*</option>
-                    <option value="marketing">Marketing</option>
                     <option value="talent-staffing">Talent &amp; Staffing</option>
-                    <option value="technology">Technology</option>
-                    <option value="learning-training">Learning &amp; Training</option>
+                    <option value="technology">AI and IT services</option>
                     <option value="general">General Business Enquiry</option>
                     <option value="other">Other</option>
                   </select>
@@ -249,12 +221,9 @@ export default function TestimonialsCTA() {
                 <div className="relative">
                   <select name="priority" required defaultValue="" className={selectBase}>
                     <option value="" disabled>What is your priority?*</option>
-                    <option value="generate-demand">Generate demand</option>
-                    <option value="build-brand">Build a brand</option>
                     <option value="hire-talent">Hire talent</option>
                     <option value="modernise-technology">Modernise technology</option>
                     <option value="digital-product">Build a digital product</option>
-                    <option value="upskill-team">Upskill a team</option>
                     <option value="partnership">Explore a partnership</option>
                     <option value="other">Other</option>
                   </select>
@@ -273,7 +242,7 @@ export default function TestimonialsCTA() {
                   </p>
                 )}
 
-                <PrimaryCtaButton
+                <PrimaryCtaButton color="#151515"
                   type="submit"
                   icon={null}
                   disabled={submitting}
@@ -282,12 +251,11 @@ export default function TestimonialsCTA() {
                   {submitting ? "Submitting..." : <>Send Enquiry &rarr;</>}
                 </PrimaryCtaButton>
 
-                <p className="mx-auto mt-1.5 max-w-[300px] text-center text-[10.5px] leading-[1.6] text-[#333333]">
+                <p className="enquiry-consent">
                   By submitting this form, you accept FyerX&rsquo;s{" "}
                   <a href="/privacy-policy" className="underline">Privacy Policy</a>{" "}
                   and consent to be contacted regarding your enquiry.
                 </p>
-                <RecaptchaLegalNote />
               </form>
             </div>
           </div>

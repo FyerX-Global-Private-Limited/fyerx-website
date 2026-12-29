@@ -24,7 +24,7 @@
       },
       {
         "title": "A specialist for the cutover window",
-        "body": "A migration needs a database specialist during rehearsal and production cutover. The practical requirement is a practitioner who has reconciled source and target records under a rollback deadline. Bring a sample migration plan, a named data owner and agreed rehearsal dates into the first working conversation. The client decides who can stop the migration and who can resume it after reconciliation. The question to settle is prior experience of a go/no-go decision. Collect the people who can answer that question before asking the wider team to participate. A short review of one representative case will usually expose a missing input more quickly than expanding the original specification."
+        "body": "A migration needs a database specialist during rehearsal and production cutover. The practical requirement is a practitioner who has reconciled source and target records under a rollback deadline. Bring a trial migration plan, a named data owner and agreed rehearsal dates into the first working conversation. The client decides who can stop the migration and who can resume it after reconciliation. The question to settle is prior experience of a go/no-go decision. Collect the people who can answer that question before asking the wider team to participate. A short review of one representative case will usually expose a missing input more quickly than expanding the original specification."
       },
       {
         "title": "Adding overnight support",
@@ -78,7 +78,7 @@
       },
       {
         "question": "What should we prepare for a specialist for the cutover window?",
-        "answer": "Bring a sample migration plan, a named data owner and agreed rehearsal dates and identify who is authorised to act on it. The client decides who can stop the migration and who can resume it after reconciliation. Use the review to agree what is still open, the decision date and how the result will reach the people affected. That is especially relevant to prior experience of a go/no-go decision."
+        "answer": "Bring a trial migration plan, a named data owner and agreed rehearsal dates and identify who is authorised to act on it. The client decides who can stop the migration and who can resume it after reconciliation. Use the review to agree what is still open, the decision date and how the result will reach the people affected. That is especially relevant to prior experience of a go/no-go decision."
       },
       {
         "question": "How can we review willingness to take ownership of the published rota?",
@@ -123,11 +123,11 @@
     "sections": [
       {
         "title": "Turn milestones into seats",
-        "body": "Write each milestone next to the work package that produces it. A data migration can require a mapping analyst before it needs conversion developers, and a reconciliation specialist only once sample loads exist. We identify which skills need continuous coverage and which can join for a defined decision window. Procurement can then review the staffing assumptions next to the delivery plan."
+        "body": "Write each milestone next to the work package that produces it. A data migration can require a mapping analyst before it needs conversion developers, and a reconciliation specialist only once test loads exist. We identify which skills need continuous coverage and which can join for a defined decision window. Procurement can then review the staffing assumptions next to the delivery plan."
       },
       {
         "title": "Mobilise only against a ready work package",
-        "body": "Before a specialist starts, check access, sample data, stakeholder time and the person who can accept the output. If none of those are available, adding a second specialist rarely recovers the schedule. We make each dependency visible to the programme lead and get an explicit decision on rescheduling, a different start activity or a revised work package."
+        "body": "Before a specialist starts, check access, test data, stakeholder time and the person who can accept the output. If none of those are available, adding a second specialist rarely recovers the schedule. We make each dependency visible to the programme lead and get an explicit decision on rescheduling, a different start activity or a revised work package."
       },
       {
         "title": "Design the exit while planning entry",
@@ -463,7 +463,7 @@
       },
       {
         "question": "Can we run RPO in our own ATS?",
-        "answer": "Yes, subject to agreed access and a workable process. Identify required fields, permissions, reporting owners and any activities that must stay with HR. A sample requisition should travel through the full process before the team starts entering a large volume of records."
+        "answer": "Yes, subject to agreed access and a workable process. Identify required fields, permissions, reporting owners and any activities that must stay with HR. A test requisition should travel through the full process before the team starts entering a large volume of records."
       },
       {
         "question": "How should RPO handle roles that keep changing after intake?",
@@ -1666,15 +1666,15 @@
     ]
   },
   "Hiring Assessments": {
-    "intro": "A strong assessment turns a role requirement into evidence an interview panel can use. FyerX helps hiring teams design structured interviews, work samples and scoring guides around the work a person would actually do.",
+    "intro": "A strong assessment turns a role requirement into evidence an interview panel can use. FyerX helps hiring teams design structured interviews, practical assessments and scoring guides around the work a person would actually do.",
     "sections": [
       {
-        "title": "Structure the work sample",
+        "title": "Structure the practical assessment",
         "body": "Give every applicant for the same role an equivalent task, a stated time budget and a clear submission route. Explain how the output will be judged. An analyst might reconcile two figures and explain which one should drive a report. An operations lead might prioritise a queue after a client escalation. Use invented or appropriately sanitised material that produces no unpaid client deliverable."
       },
       {
         "title": "Calibrate the scoring anchors",
-        "body": "Choose observable dimensions such as diagnosis, judgement and clarity. Write examples of an incomplete, acceptable and strong response before reviewing candidates. Ask two reviewers to score the same sample independently. When they disagree, determine whether they interpreted the criterion differently or observed different evidence. Update the rubric and record how candidates already in process will be treated."
+        "body": "Choose observable dimensions such as diagnosis, judgement and clarity. Write examples of an incomplete, acceptable and strong response before reviewing candidates. Ask two reviewers to score the same response independently. When they disagree, determine whether they interpreted the criterion differently or observed different evidence. Update the rubric and record how candidates already in process will be treated."
       },
       {
         "title": "Make the panel decision usable",
@@ -1685,8 +1685,8 @@
         "body": "Start with the decision an assessment can legitimately support. A fifty-minute exercise might show how an analyst structures ambiguous information. It cannot establish every aspect of leadership maturity or long-term workplace performance. Identify other evidence the hiring manager needs and give candidates clear instructions about the time available, tools allowed and format expected. Keep a record of major changes to the exercise. If the panel changes the task during a recruitment campaign, decide how earlier evidence will be interpreted and how interviewers can compare candidates fairly against the essential requirements."
       },
       {
-        "title": "Engineering work samples",
-        "body": "A team needs to assess a developer joining an established codebase. Here the first priority is a small, sanitised change that resembles the actual job. The team can check its assumptions against an invented code sample, scoring anchors and a realistic time budget. The assessor asks for the reasoning behind the change and records observable evidence. This gives the sponsor an explicit decision about quality of the solution and explanation. Keep the original basis for that decision visible when the plan is revised. Colleagues taking over the work should be able to understand why an earlier choice made sense with the information available at the time."
+        "title": "Engineering practical assessments",
+        "body": "A team needs to assess a developer joining an established codebase. Here the first priority is a small, sanitised change that resembles the actual job. The team can check its assumptions against an short code exercise, scoring anchors and a realistic time budget. The assessor asks for the reasoning behind the change and records observable evidence. This gives the sponsor an explicit decision about quality of the solution and explanation. Keep the original basis for that decision visible when the plan is revised. Colleagues taking over the work should be able to understand why an earlier choice made sense with the information available at the time."
       },
       {
         "title": "Customer-facing simulations",
@@ -1697,8 +1697,8 @@
         "body": "A senior hire must prioritise competing business demands. We would first look for a decision exercise with explicit authority and resource limits. Check representative constraints, alternative actions and outcome criteria with the people closest to the work. The panel explores the candidate’s reasoning and what evidence could change their decision. The focus is judgement under realistic constraints. An early review should ask whether the acceptance condition can be observed and whether the necessary information will be available when it matters. If it depends on a person outside the immediate team, confirm their role before incorporating it into the plan."
       },
       {
-        "title": "Define the brief for engineering work samples",
-        "body": "Bring the role outcomes, interview stages and time candidates can reasonably spend. We review a completed example with the interview panel and ask where judgement was needed, which information arrived late and whether another case would be treated consistently. The written scope records these boundaries so a coordinator can recognise when to pause and ask for a decision. For engineering work samples, consider the point at which the team has a small, sanitised change that resembles the actual job. Check the assumptions against an invented code sample, scoring anchors and a realistic time budget. Agree in advance how the manager will document quality of the solution and explanation and which unanswered question would send the work back for another review."
+        "title": "Define the brief for engineering practical assessments",
+        "body": "Bring the role outcomes, interview stages and time candidates can reasonably spend. We review a completed example with the interview panel and ask where judgement was needed, which information arrived late and whether another case would be treated consistently. The written scope records these boundaries so a coordinator can recognise when to pause and ask for a decision. For engineering practical assessments, consider the point at which the team has a small, sanitised change that resembles the actual job. Check the assumptions against an short code exercise, scoring anchors and a realistic time budget. Agree in advance how the manager will document quality of the solution and explanation and which unanswered question would send the work back for another review."
       },
       {
         "title": "Agree an evidence test for customer-facing simulations",
@@ -1706,11 +1706,11 @@
       },
       {
         "title": "Decision ownership in leadership exercises",
-        "body": "Before expanding volume, a assessment designer and the interview panel review sample records together. In this work an important distinction is a candidate describes a safe retry strategy and identifies the risk of duplicate orders. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For leadership exercises, separate the records owned by the delivery team from the decisions that require a client sign-off. Document representative constraints, alternative actions and outcome criteria alongside the latest decision. The important dependency is judgement under realistic constraints. Agree who has authority to act on it."
+        "body": "Before expanding volume, a assessment designer and the interview panel review test records together. In this work an important distinction is a candidate describes a safe retry strategy and identifies the risk of duplicate orders. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For leadership exercises, separate the records owned by the delivery team from the decisions that require a client sign-off. Document representative constraints, alternative actions and outcome criteria alongside the latest decision. The important dependency is judgement under realistic constraints. Agree who has authority to act on it."
       },
       {
         "title": "Keep a record of agreement between independent reviewers",
-        "body": "The scoped outputs can include a work-sample brief, scoring anchors and an interviewer calibration guide. We also provide a short operating note explaining how to update the role scorecard, where the source material belongs and when an existing entry should be reviewed. Each outstanding question is associated with a name or a designated role. Use sample responses, written observations and the original assessment purpose to establish a reference point for interviewer calibration. Identify whether an observed change concerns agreement between independent reviewers or a different dependency entirely. Keep findings for each live case available to the people responsible for its next action."
+        "body": "The scoped outputs can include a practical assessment brief, scoring anchors and an interviewer calibration guide. We also provide a short operating note explaining how to update the role scorecard, where the source material belongs and when an existing entry should be reviewed. Each outstanding question is associated with a name or a designated role. Use reference responses, written observations and the original assessment purpose to establish a reference point for interviewer calibration. Identify whether an observed change concerns agreement between independent reviewers or a different dependency entirely. Keep findings for each live case available to the people responsible for its next action."
       },
       {
         "title": "Review changes affecting accessible assessment design",
@@ -1722,7 +1722,7 @@
       },
       {
         "title": "Interviewer calibration",
-        "body": "Two assessors mark the same answer at opposite ends of the scale. That calls for an agreed definition of acceptable and strong responses. Establish sample responses, written observations and the original assessment purpose before moving to a wider rollout. Reviewers compare the evidence behind their scores and revise ambiguous anchors. The handover should explain agreement between independent reviewers in terms the receiving team can use. Identify what happens next if a dependency is late, who may authorise a revised action and which people must receive the update. A documented decision is only useful if someone can put it into practice."
+        "body": "Two assessors mark the same answer at opposite ends of the scale. That calls for an agreed definition of acceptable and strong responses. Establish reference responses, written observations and the original assessment purpose before moving to a wider rollout. Reviewers compare the evidence behind their scores and revise ambiguous anchors. The handover should explain agreement between independent reviewers in terms the receiving team can use. Identify what happens next if a dependency is late, who may authorise a revised action and which people must receive the update. A documented decision is only useful if someone can put it into practice."
       },
       {
         "title": "Accessible assessment design",
@@ -1735,7 +1735,7 @@
     ],
     "faqs": [
       {
-        "question": "How do you keep a work sample realistic?",
+        "question": "How do you keep a practical assessment realistic?",
         "answer": "Use a representative task with a small, sanitised input. Explain the time limit, expected output and scoring dimensions in advance. Let the hiring manager test the exercise before candidates see it. Remove unrelated trivia and avoid requiring applicants to perform useful client work as part of a selection exercise."
       },
       {
@@ -1752,7 +1752,7 @@
       },
       {
         "question": "What should trigger a review of interviewer calibration?",
-        "answer": "Revisit the plan when the assumptions about agreement between independent reviewers change. Check sample responses, written observations and the original assessment purpose again, inform the decision owner and document the effect on work already under way. Reviewers compare the evidence behind their scores and revise ambiguous anchors. That gives the next reviewer a clear starting point."
+        "answer": "Revisit the plan when the assumptions about agreement between independent reviewers change. Check reference responses, written observations and the original assessment purpose again, inform the decision owner and document the effect on work already under way. Reviewers compare the evidence behind their scores and revise ambiguous anchors. That gives the next reviewer a clear starting point."
       },
       {
         "question": "How would you approach accessible assessment design?",
@@ -1760,11 +1760,11 @@
       },
       {
         "question": "How do we set the pass mark for a role-specific assessment?",
-        "answer": "Start with the minimum capability required on the job and define observable evidence for each criterion. Have subject specialists review sample answers before using a threshold in hiring. A percentage copied from an unrelated test may exclude capable candidates or pass the wrong strengths."
+        "answer": "Start with the minimum capability required on the job and define observable evidence for each criterion. Have subject specialists review reference answers before using a threshold in hiring. A percentage copied from an unrelated test may exclude capable candidates or pass the wrong strengths."
       },
       {
         "question": "Can we calibrate interviewers who score the same answer differently?",
-        "answer": "Give interviewers an anonymised sample response, ask them to score independently and compare the reasons for their ratings. Disagreement often reveals a vague criterion. We help turn that criterion into clearer evidence and repeat the calibration before it affects candidate decisions."
+        "answer": "Give interviewers an anonymised response, ask them to score independently and compare the reasons for their ratings. Disagreement often reveals a vague criterion. We help turn that criterion into clearer evidence and repeat the calibration before it affects candidate decisions."
       },
       {
         "question": "How should a hiring manager interpret an excellent test score and weak interview?",
@@ -1825,7 +1825,7 @@
       },
       {
         "title": "Decision ownership in name or record variation",
-        "body": "Before expanding volume, a verification coordinator and the authorised client reviewer review sample records together. In this work an important distinction is a source returns the equivalent employer name and the applicant explains the dates. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For name or record variation, separate the records owned by the delivery team from the decisions that require a client sign-off. Document source documents collected through the permitted route and the candidate’s clarification alongside the latest decision. The important dependency is reconciliation of equivalent records. Agree who has authority to act on it."
+        "body": "Before expanding volume, a verification coordinator and the authorised client reviewer review test records together. In this work an important distinction is a source returns the equivalent employer name and the applicant explains the dates. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For name or record variation, separate the records owned by the delivery team from the decisions that require a client sign-off. Document source documents collected through the permitted route and the candidate’s clarification alongside the latest decision. The important dependency is reconciliation of equivalent records. Agree who has authority to act on it."
       },
       {
         "title": "Keep a record of strength and limits of reference evidence",
@@ -1944,7 +1944,7 @@
       },
       {
         "title": "Decision ownership in geographic differences",
-        "body": "Before expanding volume, a compensation analyst and the compensation owner review sample records together. In this work an important distinction is the role match reflects responsibilities as well as title and years of experience. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For geographic differences, separate the records owned by the delivery team from the decisions that require a client sign-off. Document location-specific observations, dates and any travel requirements alongside the latest decision. The important dependency is coverage of each proposed location. Agree who has authority to act on it."
+        "body": "Before expanding volume, a compensation analyst and the compensation owner review test records together. In this work an important distinction is the role match reflects responsibilities as well as title and years of experience. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For geographic differences, separate the records owned by the delivery team from the decisions that require a client sign-off. Document location-specific observations, dates and any travel requirements alongside the latest decision. The important dependency is coverage of each proposed location. Agree who has authority to act on it."
       },
       {
         "title": "Keep a record of strength of the range for a niche role",
@@ -2006,7 +2006,7 @@
       },
       {
         "question": "Can candidate expectations alone establish a market salary band?",
-        "answer": "They are one input, influenced by how candidates were sourced and who responded. Compare them with actual offers, recent accepted ranges and role-matched market evidence where available. We document the sample and its limitations so a small search does not become a universal benchmark."
+        "answer": "They are one input, influenced by how candidates were sourced and who responded. Compare them with actual offers, recent accepted ranges and role-matched market evidence where available. We document the evidence and its limitations so a small search does not become a universal benchmark."
       },
       {
         "question": "How should we benchmark a role that combines two specialisms?",
@@ -2063,7 +2063,7 @@
       },
       {
         "title": "Decision ownership in equipment and access",
-        "body": "Before expanding volume, a assignment coordinator and the client programme owner review sample records together. In this work an important distinction is the authorised teams have reviewed the new work location and recorded their decision. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For equipment and access, separate the records owned by the delivery team from the decisions that require a client sign-off. Document device ownership, system access requirements and the permitted location alongside the latest decision. The important dependency is technical readiness alongside administrative readiness. Agree who has authority to act on it."
+        "body": "Before expanding volume, a assignment coordinator and the client programme owner review test records together. In this work an important distinction is the authorised teams have reviewed the new work location and recorded their decision. Revisit the standard when similar inputs lead to inconsistent outcomes, an external source changes, or the business starts using the output for a different purpose from the one originally agreed. For equipment and access, separate the records owned by the delivery team from the decisions that require a client sign-off. Document device ownership, system access requirements and the permitted location alongside the latest decision. The important dependency is technical readiness alongside administrative readiness. Agree who has authority to act on it."
       },
       {
         "title": "Keep a record of whether existing approvals still apply",

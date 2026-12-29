@@ -88,7 +88,7 @@ export const insights: Insight[] = [
         id: "define-the-outcome",
         title: "Define what the website needs to do",
         paragraphs: [
-          "Choose a business outcome before reviewing visual concepts. A software company with plenty of traffic may need more qualified demos. A specialist consultancy may need prospects to understand which problems it can solve before booking a call. The design brief should describe the buying decision the site needs to support and how the team will know it is getting easier.",
+          "Choose a business outcome before reviewing visual concepts. A software company with plenty of traffic may need more qualified product walkthroughs. A specialist consultancy may need prospects to understand which problems it can solve before booking a call. The design brief should describe the buying decision the site needs to support and how the team will know it is getting easier.",
           "Speak with sales and customer-facing teams about recurring questions. Review search queries, entry pages and form starts alongside those conversations. If buyers frequently ask about implementation effort, prioritise a page that explains what implementation involves and provides approved evidence. Assign an owner to every primary journey before moving into design.",
         ],
       },

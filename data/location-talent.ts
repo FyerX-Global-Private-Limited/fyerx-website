@@ -69,7 +69,7 @@ export const talentLocations: LocationService[] = [
         intro: "FyerX helps Bangalore hiring teams clarify levels, assess technology candidates consistently and plan how to check role fit before an offer.",
         heading: "Make job levels and interview evidence consistent",
         detail: "Teams hiring similar engineers across functions may use different titles and pay bands. We can help compare the scope, propose an assessment rubric and agree which panelist evaluates architecture, delivery or people leadership.",
-        brief: "Bring current job levels, sample interview scorecards and compensation ranges the team already uses.",
+        brief: "Bring current job levels, previous interview scorecards and compensation ranges the team already uses.",
         question: "Can we use the advisory service with our own recruiters?",
         answer: "Yes. The deliverable can be a scorecard, interview design or benchmarking brief that your internal team uses."
       },
@@ -257,7 +257,7 @@ export const talentLocations: LocationService[] = [
         intro: "FyerX helps Chennai employers manage recurring hiring across teams through coordinated sourcing, screening and interview scheduling.",
         heading: "Make several hiring teams work from one process",
         detail: "When different managers use their own shortlist formats, feedback gets lost and candidates get different expectations. We can align the role intake, define common stages and capture feedback consistently while leaving technical decisions with the interviewers.",
-        brief: "Bring sample requisitions, team contacts, interview calendars and the reporting your hiring managers need.",
+        brief: "Bring recent requisitions, team contacts, interview calendars and the reporting your hiring managers need.",
         question: "Can an internal team retain final hiring decisions?",
         answer: "Yes. Recruiting activities can be delegated while interviews, offer approval and final decisions remain with your employer team."
       },

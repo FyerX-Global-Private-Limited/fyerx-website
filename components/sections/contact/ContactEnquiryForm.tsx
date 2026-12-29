@@ -7,7 +7,6 @@ import { DEFAULT_PHONE_COUNTRY, PhoneInput } from "@/components/ui/PhoneInput";
 import { validateEmail, validatePhone, validateWorkEmail } from "@/lib/form-validation";
 import { readFormString } from "@/lib/submit-lead";
 import { useSubmitLead } from "@/lib/use-submit-lead";
-import { RecaptchaLegalNote } from "@/components/RecaptchaLegalNote";
 import { trackEvent } from "@/lib/analytics";
 import type { UsOfferKey } from "@/data/us-offers";
 
@@ -670,7 +669,7 @@ export function ContactEnquiryForm({
           {!submitting && <ArrowRightIcon />}
         </button>
 
-        <p className="mx-auto mt-1.5 max-w-[300px] text-center text-[10.5px] leading-[1.6] text-[#333333]">
+        <p className="enquiry-consent">
           By submitting this form, you accept FyerX&rsquo;s{" "}
           <a href="/privacy-policy" className="underline">
             Privacy Policy
@@ -679,7 +678,6 @@ export function ContactEnquiryForm({
             ? "and consent to be contacted regarding your application."
             : "and consent to be contacted regarding your enquiry."}
         </p>
-        <RecaptchaLegalNote />
       </form>
     </>
   );

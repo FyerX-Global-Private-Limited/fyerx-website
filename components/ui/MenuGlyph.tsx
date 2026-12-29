@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { encodePublicSrc } from "@/lib/public-src";
@@ -283,7 +284,11 @@ export function MenuHeroCircle({
   );
 }
 
-export function MenuDetailIcon({ name, src }: { name: MenuIconName; src?: string }) {
+export function MenuDetailIcon({ name, src }: { name: MenuIconName | LucideIcon; src?: string }) {
+  if (typeof name !== "string") {
+    const Symbol = name;
+    return <Symbol aria-hidden="true" size={21} strokeWidth={1.85} className="mx-1 shrink-0" />;
+  }
   if (src) {
     return (
       <span className="flex h-7 w-7 shrink-0 self-center items-center justify-center overflow-hidden rounded-[7px]">

@@ -1,10 +1,12 @@
 "use client";
 
+import { ServiceMark } from "@/components/ui/ServiceMark";
+
+import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PrimaryCtaLink } from "@/components/ui/PrimaryCta";
-import { encodePublicSrc } from "@/lib/public-src";
 import {
   MenuCategoryThumb,
   MenuDetailIcon,
@@ -14,13 +16,15 @@ import {
 export type MobileMenuCategory = {
   label: string;
   subtitle?: string;
-  avatar: string;
+  avatar?: string;
+  tile?: LucideIcon;
+  prompt?: string;
   icon?: MenuIconName;
   tint?: string;
   iconColor?: string;
   /** Raster icon for category thumb (overrides glyph when set). */
   image?: string;
-  items: { label: string; href: string; icon: MenuIconName; image?: string }[];
+  items: { label: string; href: string; icon: MenuIconName | LucideIcon; offshore?: string; image?: string }[];
 };
 
 /** Labels that should wrap instead of overflowing the mega-menu column. */
@@ -80,19 +84,7 @@ export function CategoryThumb({
   cat: MobileMenuCategory;
   size?: number;
 }) {
-  if (cat.image) {
-    return (
-      <Image
-        src={encodePublicSrc(cat.image)}
-        alt=""
-        width={size}
-        height={size}
-        unoptimized
-        className="shrink-0 self-center rounded-[10px] object-contain object-center"
-        style={{ width: size, height: size }}
-      />
-    );
-  }
+  if (cat.tile || cat.image) return <ServiceMark label={cat.label} size={size} />;
 
   if (cat.icon && cat.tint) {
     return (
@@ -105,6 +97,7 @@ export function CategoryThumb({
     );
   }
 
+  if (!cat.avatar) return null;
   return (
     <Image
       src={cat.avatar}
@@ -115,6 +108,24 @@ export function CategoryThumb({
       style={{ width: size, height: size }}
     />
   );
+}
+
+export function useGuideLinks(category?: MobileMenuCategory) {
+  const [market, setMarket] = useState("india");
+  const picker = category?.items.some(item => item.offshore) && (
+    <select aria-label="Hiring guide market" value={market} onChange={event => setMarket(event.target.value)}
+      className="rounded-lg border border-[#dddbe4] bg-white px-2 py-1.5 text-[13px] font-medium text-[#730031]">
+      <option value="india">India hiring</option>
+      <option value="global">Offshore hiring</option>
+      <option value="us">US offshore hiring</option>
+    </select>
+  );
+  const items = category?.items.map(item => {
+    if (!item.offshore || market === "india") return item;
+    const prefix = market === "us" ? "/us/offshore-it-staffing/" : "/offshore-staffing/";
+    return { ...item, href: prefix + item.offshore };
+  }) ?? [];
+  return { picker, items };
 }
 
 export function MobileMegaMenuSection({
@@ -145,6 +156,8 @@ export function MobileMegaMenuSection({
   onClose: () => void;
 }) {
   const [openCategory, setOpenCategory] = useState<number | null>(null);
+
+  const { picker, items } = useGuideLinks(openCategory === null ? undefined : categories[openCategory]);
 
   useEffect(() => {
     if (!expanded) setOpenCategory(null);
@@ -211,20 +224,23 @@ export function MobileMegaMenuSection({
                 </button>
 
                 {isOpen && (
+                  <div>
+                  {picker && <div className="my-2 ml-6">{picker}</div>}
                   <ul className="ml-3 mt-1 flex flex-col gap-0.5 border-l border-[#eef0f4] pl-3">
-                    {cat.items.map((item) => (
+                    {items.map((item) => (
                       <li key={item.label}>
                         <Link
                           href={item.href}
                           onClick={onClose}
                           className="flex items-center gap-2 py-2 text-[0.8125rem] leading-snug text-[#323338] transition-colors hover:text-[var(--menu-hover)]"
                         >
-                          <MenuDetailIcon name={item.icon} src={item.image} />
+                          {item.image ? <ServiceMark label={item.label} /> : <MenuDetailIcon name={item.icon} />}
                           <span>{item.label}</span>
                         </Link>
                       </li>
                     ))}
                   </ul>
+                  </div>
                 )}
               </div>
             );
