@@ -1,3 +1,4 @@
+import {networkTitle} from "@/lib/hiring-titles";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import {ProfileGuide} from "./ProfileGuide";
 import {DirectoryHero} from "./DirectoryHero";
@@ -15,8 +16,9 @@ import s from "./network.module.css";
 export const dynamic = "force-dynamic";
 type Props = {searchParams: Promise<Record<string,string|string[]|undefined>>};
 export async function generateMetadata({searchParams}:Props) {
+  const title=networkTitle(await searchParams);
   return {
-    title:"IT Talent Network in India | Compare Developer Profiles | FyerX",
+    title:{absolute:title},openGraph:{title},twitter:{title},
     description:"Search by skills, experience and availability. Shortlist specialists for India hiring and offshore projects and request introductions through FyerX.",
     alternates:{canonical:"/network"},robots:{index:!(await isNetworkPreview()) && !Object.keys(await searchParams).length,follow:true}
   };

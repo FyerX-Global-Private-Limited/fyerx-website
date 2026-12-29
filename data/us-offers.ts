@@ -34,7 +34,7 @@ export const usOffers = {
   "b2b-marketing-for-it-services": {
     path: usPaths.marketing,
     division: "marketing",
-    heading: "B2B marketing for US IT services companies",
+    heading: "B2B Marketing for US IT Services Companies",
     description: "Turn a technical service into a clear reason to book a sales conversation. FyerX works with MSPs and technology consultancies on positioning, campaigns, landing pages, and CRM reporting.",
     action: "Request a pipeline review",
     faqs: [

@@ -1,3 +1,4 @@
+import {staffingTitle} from "@/lib/hiring-titles";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import {BuyerGuide} from "../hire/BuyerGuide";
 import Image from "next/image";
@@ -35,12 +36,8 @@ function lookup(path:string){
 
 export async function metadataFor(path:string){
   const page=lookup(path);
-  const role=page.role && findRole(page.role);
+  const title=staffingTitle(page);
   const usa=path==="/us/offshore-it-staffing";
-  const title=(usa ? "Offshore IT Staffing Services for US Companies"
-    : page.city ? "Offshore IT Staffing for "+page.label+" | Hire in India"
-    : role ? "Hire offshore "+role.title+(page.us?" for US teams":" in India")
-    : page.label+(page.tool?" for offshore IT staffing":" in India"))+" | FyerX";
   const description=usa
     ? "Hire offshore IT staff in India for US projects. Compare individual consultants and dedicated teams, plan US working hours and estimate monthly staffing costs."
     : page.description;

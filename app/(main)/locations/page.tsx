@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   path: locationsPath,
-  title: "Marketing & Talent Services by City | FyerX",
+  title: "IT Staffing & Digital Marketing Services by City | FyerX",
   description: "Explore FyerX marketing, recruitment and IT staffing services for businesses in Bangalore, Chennai and Coimbatore.",
   canonical: SITE_URL + locationsPath,
   robots: "index,follow",

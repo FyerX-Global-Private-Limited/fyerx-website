@@ -1,3 +1,4 @@
+import {roleName} from "@/lib/hiring-titles";
 import {HiringGuide} from "../HiringGuide";
 import {notFound} from "next/navigation";
 import {findRole} from "@/lib/network/roles";
@@ -9,9 +10,11 @@ type Props = {params:Promise<{role:string}>};
 export async function generateMetadata({params}:Props) {
   const role = findRole((await params).role);
   if (!role) notFound();
+  const title = `Hire ${roleName(role.title)} in India | FyerX`;
   return {
-    title:"Hire "+role.title+" in India | FyerX Talent", description:role.brief,
-    openGraph:{title:"Hire "+role.title+" in India | FyerX",description:role.brief,images:["https://fyerx.com"+photo(role.slug)]},
+    title:{absolute:title}, description:role.brief,
+    twitter:{title,description:role.brief},
+    openGraph:{title,description:role.brief,images:["https://fyerx.com"+photo(role.slug)]},
     alternates:{canonical:"/hire/"+role.slug}, robots:{index:!await isNetworkPreview()}
   };
 }

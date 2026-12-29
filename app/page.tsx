@@ -19,7 +19,7 @@ import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
 import s from "./home.module.css";
 
 const homepageMetadata = metadataForPath("/");
-const title = "Enterprise AI, IT Services & Technology Consulting | FyerX Global";
+const title = "Enterprise AI & IT Consulting Services | FyerX";
 const description = "FyerX Global provides AI engineering, enterprise IT services, SAP, Salesforce and ServiceNow consulting, cloud modernisation and offshore teams in India.";
 
 const metadata: Metadata = {

@@ -48,7 +48,7 @@
     "description": "Give finance, sales and operations a consistent view of performance. FyerX defines metrics, reconciles source data and builds dashboards around business decisions."
   },
   "ai-enablement": {
-    "title": "Enterprise AI Consulting & Pilot Implementation | FyerX",
+    "title": "Enterprise AI Consulting & Implementation | FyerX",
     "description": "Choose an AI use case worth taking to pilot. FyerX checks the available data, defines a human review step and measures output quality on real tasks."
   },
   "mlops": {
@@ -64,7 +64,7 @@
     "description": "Shorten the path from a code change to a tested release. FyerX designs build pipelines, deployment gates and rollback procedures for your environments."
   },
   "platform-engineering": {
-    "title": "Platform Engineering & Developer Platform Services | FyerX",
+    "title": "Platform Engineering Consulting Services | FyerX",
     "description": "Give developers a repeatable way to provision environments and deploy services. FyerX designs self-service workflows and defines who maintains the platform."
   },
   "reliability-cost": {
@@ -80,7 +80,7 @@
     "description": "Work through architecture decisions before teams commit to a build. FyerX reviews system boundaries, integration choices and the trade-offs behind each option."
   },
   "vendor-platform-decisions": {
-    "title": "Technology Vendor Selection & Platform Evaluation | FyerX",
+    "title": "IT Vendor Selection & Platform Evaluation | FyerX",
     "description": "Compare shortlisted platforms using your own workflows. FyerX helps write requirements, structure vendor product walkthroughs and score the evidence behind a purchase."
   },
   "transformation-planning": {
@@ -104,7 +104,7 @@
     "description": "Staff US contract assignments with FyerX. Align the work location, time-zone overlap, candidate availability and onboarding responsibilities before interviews."
   },
   "end-to-end-rpo": {
-    "title": "Recruitment Process Outsourcing (RPO) Services in Bangalore | FyerX",
+    "title": "Recruitment Process Outsourcing (RPO) in Bangalore | FyerX",
     "description": "Outsource recruitment in Bangalore from intake to joining. FyerX manages sourcing, screening, interview coordination and offer follow-up against your open roles."
   },
   "on-demand-rpo": {
@@ -128,7 +128,7 @@
     "description": "Hire software developers in Bangalore for the stack you run. FyerX screens for production experience, engineering responsibilities and the work each hire will own."
   },
   "servicenow-enterprise-platform-talent": {
-    "title": "ServiceNow & Enterprise Platform Recruitment in Bangalore | FyerX",
+    "title": "ServiceNow Recruitment Agency in Bangalore | FyerX",
     "description": "Find ServiceNow developers, administrators and enterprise platform specialists in Bangalore. Match candidates by module, project phase and availability."
   },
   "data-ai-talent": {
@@ -196,7 +196,7 @@
     "description": "See which campaigns contribute to qualified pipeline. FyerX connects campaign tracking to CRM stages and makes the attribution assumptions clear in your reports."
   },
   "seo": {
-    "title": "Technical SEO Audits & Organic Search Services | FyerX",
+    "title": "Technical SEO Audits & SEO Consulting Services | FyerX",
     "description": "Bring qualified organic traffic to your service pages. FyerX audits technical SEO, maps buyer searches to content and tracks enquiries from organic search."
   },
   "aeo": {
@@ -220,7 +220,7 @@
     "description": "Build an AI-assisted publishing workflow with editorial checks. FyerX sets up briefs, source verification, approvals and review after publication."
   },
   "reporting-spend-guardrails": {
-    "title": "Marketing Spend Monitoring & Reporting Services in Bangalore | FyerX",
+    "title": "Marketing Budget & ROI Reporting in Bangalore | FyerX",
     "description": "Catch campaign overspend before the month closes. FyerX sets budget alerts, pacing reports and clear responsibilities for reviewing and adjusting spend."
   },
   "conversational-ai": {
@@ -264,7 +264,7 @@
     "description": "Build content around the questions buyers ask before they enquire. FyerX handles research, briefs, writing, expert review and distribution planning."
   },
   "video-production": {
-    "title": "Corporate & Marketing Video Production Agency in Bangalore | FyerX",
+    "title": "Corporate Video Production Agency in Bangalore | FyerX",
     "description": "Turn a campaign brief into a finished brand video. FyerX plans the script, shoot, edit and channel-specific cuts for your launch or sales campaign."
   }
 }

@@ -26,7 +26,7 @@ export type SeoEntry = {
 export const SEO_MANIFEST: SeoEntry[] = [
   {
     path: "/",
-    title: "FyerX Global | Growth, Technology & Talent Solutions",
+    title: "Enterprise AI & IT Consulting Services | FyerX",
     description:
       "FyerX Global is a Bengaluru-based business partner helping ambitious companies grow, build technology capability and access specialist talent for critical business needs.",
     canonical: SITE_URL,
@@ -35,7 +35,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/marketing",
-    title: "Digital Marketing Agency in Bangalore | FyerX",
+    title: "Digital Marketing Services for B2B & Ecommerce | FyerX",
     description:
       "FyerX is a Bangalore digital marketing agency offering SEO, performance marketing, social media, branding, content, web and video production.",
     canonical: `${SITE_URL}/marketing`,
@@ -44,7 +44,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent",
-    title: "IT Staffing & Technology Recruitment | FyerX Talent",
+    title: "IT Staffing & Recruitment Services in India | FyerX",
     description:
       "FyerX Talent provides IT staffing, technology recruitment, contract staffing, project teams, permanent hiring and RPO for specialist roles.",
     canonical: `${SITE_URL}/talent`,
@@ -53,7 +53,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/technology",
-    title: "Technology Consulting & Digital Transformation Services | FyerX",
+    title: "IT Consulting & Digital Transformation Services | FyerX",
     description:
       "FyerX provides technology consulting and delivery support across enterprise platforms, cloud, DevOps, data, AI, software engineering and transformation.",
     canonical: `${SITE_URL}/technology`,
@@ -62,7 +62,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/contact",
-    title: "Contact FyerX | Marketing, Talent & Technology",
+    title: "Contact FyerX | IT Services, Staffing & Marketing",
     description:
       "Talk to FyerX about marketing, talent or technology requirements. Share your business need and our team will respond.",
     canonical: `${SITE_URL}/contact`,
@@ -71,7 +71,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/about",
-    title: "About FyerX Global | Business Capability Partner",
+    title: "About FyerX | IT Consulting & Staffing Company",
     description:
       "Learn about FyerX Global, a Bengaluru-based business group supporting organisations through marketing, talent and technology capability.",
     canonical: `${SITE_URL}/about`,
@@ -80,7 +80,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/privacy-policy",
-    title: "Privacy Policy | FyerX Global",
+    title: "Privacy Policy | FyerX",
     description:
       "Read the FyerX Global privacy policy, including how we collect, use, store and protect website enquiry and candidate information.",
     canonical: `${SITE_URL}/privacy-policy`,
@@ -89,7 +89,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/cookie-policy",
-    title: "Cookie Policy | FyerX Global",
+    title: "Cookie Policy | FyerX",
     description:
       "Read the FyerX Global cookie policy and learn how cookies and similar technologies are used on this website.",
     canonical: `${SITE_URL}/cookie-policy`,
@@ -98,7 +98,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/refund-policy",
-    title: "Refund Policy | FyerX Global",
+    title: "Refund Policy | FyerX",
     description:
       "Read the FyerX Global refund policy for applicable services and website transactions.",
     canonical: `${SITE_URL}/refund-policy`,
@@ -107,7 +107,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/terms-of-service",
-    title: "Terms of Service | FyerX Global",
+    title: "Terms of Service | FyerX",
     description:
       "Read the FyerX Global terms of service governing use of this website and applicable service engagements.",
     canonical: `${SITE_URL}/terms-of-service`,
@@ -206,7 +206,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent/case-studies/servicenow-implementation",
-    title: "ServiceNow Staffing Case Study | FyerX Talent",
+    title: "ServiceNow Staffing Case Study | FyerX",
     description:
       "See how FyerX Talent supported a ServiceNow implementation with architecture, business analysis, development and administration talent.",
     canonical: `${SITE_URL}/talent/case-studies/servicenow-implementation`,
@@ -215,7 +215,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent/case-studies/salesforce-implementation",
-    title: "Salesforce Staffing Case Study | FyerX Talent",
+    title: "Salesforce Staffing Case Study | FyerX",
     description:
       "Explore FyerX Talent's Salesforce implementation staffing case study for developers, architects, administrators and business analysts.",
     canonical: `${SITE_URL}/talent/case-studies/salesforce-implementation`,
@@ -224,7 +224,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent/case-studies/sap-s4hana-transformation",
-    title: "SAP S/4HANA Staffing Case Study | FyerX Talent",
+    title: "SAP S/4HANA Staffing Case Study | FyerX",
     description:
       "See how FyerX Talent supported an SAP S/4HANA transformation with functional and technical SAP specialist hiring.",
     canonical: `${SITE_URL}/talent/case-studies/sap-s4hana-transformation`,
@@ -233,7 +233,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent/case-studies/cloud-devops-staffing",
-    title: "Cloud & DevOps Staffing Case Study | FyerX Talent",
+    title: "Cloud & DevOps Staffing Case Study | FyerX",
     description:
       "Explore FyerX Talent's Cloud and DevOps staffing case study for a time-bound customer migration project.",
     canonical: `${SITE_URL}/talent/case-studies/cloud-devops-staffing`,
@@ -242,7 +242,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent/case-studies/data-ai-delivery",
-    title: "Data & AI Staffing Case Study | FyerX Talent",
+    title: "Data & AI Staffing Case Study | FyerX",
     description:
       "See how FyerX Talent supported a technology services team with data engineering, analytics and AI delivery talent.",
     canonical: `${SITE_URL}/talent/case-studies/data-ai-delivery`,
@@ -251,7 +251,7 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent/case-studies/quality-engineering",
-    title: "QA Automation Staffing Case Study | FyerX Talent",
+    title: "QA Automation Staffing Case Study | FyerX",
     description:
       "Explore FyerX Talent's quality engineering staffing case study for SDET, automation QA, web and API testing roles.",
     canonical: `${SITE_URL}/talent/case-studies/quality-engineering`,

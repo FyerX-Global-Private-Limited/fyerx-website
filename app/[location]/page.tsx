@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) notFound();
   const path = "/" + page.slug;
   const title = page.slug === "digital-marketing-agency-in-bangalore"
-    ? "Bangalore Digital Marketing Agency for SEO & Paid Media | FyerX"
+    ? "Digital Marketing Agency in Bangalore | FyerX"
     : page.service.name + " in " + page.city + " | FyerX";
   return buildMetadata({
     path, title, description: page.copy.intro, canonical: SITE_URL + path,
