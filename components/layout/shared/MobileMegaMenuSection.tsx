@@ -84,16 +84,7 @@ export function CategoryThumb({
   cat: MobileMenuCategory;
   size?: number;
 }) {
-  if (cat.tile) {
-    const Tile = cat.tile;
-    return (
-      <span aria-hidden="true" className="grid shrink-0 place-items-center rounded-xl shadow-[inset_0_-2px_4px_#00000008]"
-        style={{ width: size, height: size, background: "linear-gradient(145deg, white -55%, " + cat.tint + " 78%)", color: cat.iconColor }}>
-        <Tile size={size * 0.59} fill="rgba(255,255,255,.42)" strokeWidth={1.9} />
-      </span>
-    );
-  }
-  if (cat.image) return <ServiceMark label={cat.label} size={size} />;
+  if (cat.tile || cat.image) return <ServiceMark label={cat.label} size={size} />;
 
   if (cat.icon && cat.tint) {
     return (

@@ -476,15 +476,15 @@ main #contact form:has(.enquiry-consent) button[type=submit]:hover {transform:tr
 main #contact form p[role=alert] {font-size:13px;line-height:1.4;margin:6px 0}
 @media(max-width:640px) {main #contact form:has(.enquiry-consent) :is(input,select,textarea) {font-size:16px}}
 
-.service-mark {
-  position:relative;display:inline-grid;place-items:center;flex:none;align-self:center;
-  border-radius:29%;isolation:isolate;
+.service-art, .service-detail { flex: none; align-self: center; }
+.service-art g { transform-origin: center; }
+@keyframes service-register {
+  0%, 75%, 100% { transform: translateY(0); }
+  38% { transform: translateY(-1.15px); }
 }
-.service-emblem > span {position:absolute;inset:5% 7% 3% 1%;z-index:-2}
-.service-emblem > i {position:absolute;top:-2%;right:-2%;width:34%;height:34%;border-radius:50%;z-index:-1}
-@keyframes service-lift {50% {transform:translateY(-1.6px) rotate(-4deg)}}
-@keyframes service-shift {50% {transform:translate(-22%,22%) scale(.76)}}
-@media (prefers-reduced-motion:no-preference) {
-  .service-mark svg {animation:service-lift 3.8s ease-in-out infinite;animation-delay:inherit}
-  .service-emblem > i {animation:service-shift 3.8s ease-in-out infinite;animation-delay:inherit}
+@media (prefers-reduced-motion: no-preference) {
+  .service-art g, .service-detail {
+    animation: service-register 4s ease-in-out infinite;
+    animation-delay: inherit;
+  }
 }

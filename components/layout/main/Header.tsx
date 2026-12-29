@@ -180,6 +180,8 @@ function CategoryMenu({
   activeItemBg?: string;
 }) {
   const [active, setActive] = useState(0);
+  // Keep the chosen links stable while the pointer crosses neighbouring rows.
+  const pinned = useRef(false);
   const category = categories[active];
   const { picker, items } = useGuideLinks(category);
 
@@ -228,9 +230,12 @@ function CategoryMenu({
                   key={cat.label}
                   type="button"
                   onPointerEnter={cat.tile ? event => {
-                    if (event.pointerType === "mouse") setActive(i);
+                    if (!pinned.current && event.pointerType === "mouse") setActive(i);
                   } : undefined}
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    pinned.current = true;
+                    setActive(i);
+                  }}
                   aria-pressed={active === i}
                   className={`flex w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-[12px] px-2.5 py-2.5 text-left transition-colors duration-100 lg:gap-3 lg:px-3 ${
                     active === i ? "" : "hover:bg-[#f5f6f8]"
