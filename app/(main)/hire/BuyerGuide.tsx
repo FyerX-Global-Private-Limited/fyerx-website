@@ -60,7 +60,10 @@ export function BuyerGuide({page,role}:{page?:Offering;role?:HiringRole}) {
       label={sap?"Explore SAP S/4HANA staffing":"Compare "+role.specialty+" profiles"}/>
     <Readiness heading={us?"What should a US staffing quote cover for "+role.title+"?"
       :"How much does it cost to hire "+(page?"offshore ":"")+role.title+" in India?"}
-      lead={guide.cost}
+      lead={guide.cost+" "+(us
+        ? "For a monthly USD estimate, add the agreed shift premium to the hourly rate multiplied by billable hours."
+        : page ? "Multiply planned hours by the quoted rate for each specialist, then add setup and support fees."
+        : "For a permanent role, budget for annual compensation, employer costs and the one-time recruitment fee.")}
       checks={[
         "Separate essential "+role.skills[0]+" experience from skills the team can teach on the job.",
         guide.test,
