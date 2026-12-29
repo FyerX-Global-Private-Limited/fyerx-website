@@ -11,10 +11,8 @@ import {TALENT_CASE_STUDIES} from "@/data/talent-case-studies";
 import {Results} from "../network/Explore";
 import {HiringGuide} from "../hire/HiringGuide";
 import {Motion,Roles,Journey} from "./Experience";
-import {Cards} from "../network/Cards";
-import {Shortlist} from "../network/Shortlist";
-import {listings} from "@/lib/network/preview";
-import {StaffingLogos,SearchBand,Reading,Stories} from "../network/Showcase";
+import {HiringHero} from "../hire/HiringHero";
+import {StaffingLogos,Reading} from "../network/Showcase";
 import s from "../network/network.module.css";
 import {Builder,Calculator,TimePlanner} from "./Tools";
 import c from "./Landing.module.css";
@@ -83,27 +81,10 @@ export async function Landing({path}:{path:string}){
       "@type":"ListItem",position:i+1,name,item:SITE_URL+url
     }))}
   ];
-  const hero=<div className={c.sky}><div className={c.hero}>
-      <div>
-        <nav aria-label="Breadcrumb">{crumbs.map(([name,url])=><Link key={url} href={url}>{name}</Link>)}</nav>
-        <h1>{page.title} <em>{page.accent}</em></h1>
-        <p>{page.description}</p>
-        <div className={c.actions}>
-          <Link className={c.button} href={page.tool?"#planner":contact}>{page.tool?"Start planning":"Discuss your brief"} <ArrowRight size={18}/></Link>
-          <Link href={role?"#profiles":page.tool?root:"#specialists"}>{role?"Browse profiles":page.tool?"All solutions":"Browse specialists"} ↗</Link>
-        </div>
-      </div>
-      <figure>
-        <Image unoptimized priority src={picture(page)} alt={page.city?page.city+" cityscape":""} width={768} height={768}/>
-        <div className={c.orbit} aria-hidden="true"><i/><i/><i/></div>
-        <span className={c.badge}>{role?.skills[0]??(us?"United States":page.city??"India")} <ArrowUpRight/></span>
-        <figcaption><span className={c.wave} aria-hidden="true">{[3,6,4,8,5,7].map(n=><i key={n} style={{height:n*3,animationDelay:n*0.12+"s"}}/>)}</span>{page.city?"India delivery":page.tool?"Planning tools":role?.skills[1]??"Talent network"}</figcaption>
-      </figure>
-    </div>
-</div>;
+  const hero=<HiringHero role={role} page={page} image={picture(page)} crumbs={crumbs}/>;
   const assignment=<>
     {page.scenario&&<section className={c.scenario}>
-      <div><small>Example assignment</small><h2>{page.scenario}</h2>{page.context&&<p>{page.context}</p>}</div>
+      <div><small>Project brief</small><h2>{page.scenario}</h2>{page.context&&<p>{page.context}</p>}</div>
       <div><small>What to agree first</small><p>{page.action}</p>
         <details><summary>{page.question}</summary><p>{page.answer}</p></details>
         {(path===usPaths.staffing||!us&&page.role==="servicenow-developers")&&<Link href="/us/offshore-it-staffing/servicenow">ServiceNow staffing for US teams ↗</Link>}
@@ -144,7 +125,6 @@ export async function Landing({path}:{path:string}){
   </>;
   const list=(us?usSkills:skills).map(({path,label,image,scenario})=>({path,label,image,scenario}));
   const browse=<Roles key={path} items={list} us={us}/>;
-  const network=role?null:await listings({},6);
   return <div className={c.page} data-tone={page.image%4}>
     <Motion key={path}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
@@ -156,18 +136,13 @@ export async function Landing({path}:{path:string}){
 
       {browse}
       {assignment}
-      <div className={s.network+" "+s.studio}>
-        {network&&<section className={s.profiles} id="profiles">
-          <div className={s.line}><h2>{network.sample ? "Profile examples" : "Meet the talent network"}</h2><Shortlist/></div>
-          <Cards profiles={network.profiles} compact/>
-          <Link href="/network#directory" className={s.primary}>View the full network →</Link>
-        </section>}
-        <SearchBand/>
+      <div id="profiles" className={c.section} style={{paddingBlock:18}}>
+        <Link href="/network#directory">Compare individual profiles in Network ↗</Link>
       </div>
       <Journey/>
       {planning}
       <div className={s.network+" "+s.studio}>
-        <Stories demo={!!network?.demo}/>
+
         <Results items={[...TALENT_CASE_STUDIES]}/>
         <Reading/>
       </div>

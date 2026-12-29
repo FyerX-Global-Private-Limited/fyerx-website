@@ -20,7 +20,7 @@ function solution(label: string, slug: string, icon: LucideIcon) {
 }
 
 function filter(field: "q" | "availability" | "city" | "years", value: string, icon: LucideIcon, label = value) {
-  return { label, href: "/network?" + field + "=" + encodeURIComponent(value) + "#directory", icon };
+  return { label, href: "/network?" + field + "=" + encodeURIComponent(value), icon };
 }
 
 const networkCategories: MobileMenuCategory[] = [
@@ -169,7 +169,7 @@ export const talentNavigation = [
   {
     label: "Network",
     heading: "Talent network",
-    headingSubtitle: "Find profiles by availability, location or specific skills.",
+    headingSubtitle: "Compare individual profiles by skill, location or start date.",
     headingSymbol: UserRoundSearch,
     menu: {
       categories: networkCategories,
@@ -184,7 +184,7 @@ export const talentNavigation = [
   {
     label: "Hire",
     heading: "Hire talent",
-    headingSubtitle: "Choose how to hire in India or open a role-specific guide.",
+    headingSubtitle: "Define a role, compare contracts or plan an offshore team.",
     headingSymbol: BriefcaseBusiness,
     menu: {
       categories: hireCategories,

@@ -26,10 +26,10 @@ export function Suggestions({form,initial="",guides,onQuery}:Props){
   const router=useRouter();
   const query=normalize(onQuery?initial:value);
   const options=(guides??roles).map(role=>({
-    label:role.title,kind:guides?"Hiring guide":"Role",url:guides?"/hire/"+role.slug:"/network?role="+role.slug+"#directory"
+    label:role.title,kind:guides?"Hiring guide":"Role",url:guides?"/hire/"+role.slug:"/network?role="+role.slug
   }));
   if(!guides) for(const skill of skills) options.push({
-    label:skill,kind:"Skill",url:"/network?q="+encodeURIComponent(skill)+"#directory"
+    label:skill,kind:"Skill",url:"/network?q="+encodeURIComponent(skill)
   });
   const matches=query?options.filter(item=>normalize(item.label).includes(query))
     .sort((a,b)=>normalize(a.label).indexOf(query)-normalize(b.label).indexOf(query)||a.label.length-b.label.length).slice(0,6):[];
