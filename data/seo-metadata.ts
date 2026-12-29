@@ -44,9 +44,9 @@ export const SEO_MANIFEST: SeoEntry[] = [
   },
   {
     path: "/talent",
-    title: "IT Staffing & Recruitment Services in India | FyerX",
+    title: "Global Workforce Solutions & IT Recruitment | FyerX Talent",
     description:
-      "FyerX Talent provides IT staffing, technology recruitment, contract staffing, project teams, permanent hiring and RPO for specialist roles.",
+      "Build technology teams in India with FyerX Talent. Explore global IT recruitment, executive search, offshore engineering teams and RPO for US, UK and European businesses.",
     canonical: `${SITE_URL}/talent`,
     robots: "index,follow",
     ogType: "website",

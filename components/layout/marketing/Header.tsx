@@ -261,7 +261,7 @@ export default function MarketingHeader() {
                 onMouseEnter={() => setServicesOpen(false)}
               />
               <PrimaryCtaLink
-                href="/contact#marketing"
+                href="/contact"
                 onClick={closeAll}
                 onMouseEnter={() => setServicesOpen(false)}
                 className="text-black!"
@@ -333,7 +333,7 @@ export default function MarketingHeader() {
                 className="w-full justify-center"
               />
               <PrimaryCtaLink
-                href="/contact#marketing"
+                href="/contact"
                 onClick={closeAll}
                 className="!w-full justify-center text-black!"
                 color="#FFC900"

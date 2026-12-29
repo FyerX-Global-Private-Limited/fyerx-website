@@ -134,9 +134,9 @@ function Consulting() {
         </div>
       </div>
       <div className={s.models}>
-        <Link href="/offshore-staffing/permanent-recruitment"><h3>Permanent hiring</h3><p>Hire directly onto your payroll for long-term ownership of a product or platform.</p>Explore FTE placement <ArrowUpRight /></Link>
-        <Link href="/offshore-staffing/contract-staffing"><h3>Contract staffing</h3><p>Bring in a specialist for a defined period with agreed rates, responsibilities and hours.</p>Explore C2C staffing <ArrowUpRight /></Link>
-        <Link href="/offshore-staffing/contract-to-hire"><h3>Contract to hire</h3><p>Start with a paid assignment and set a review date to consider a permanent position.</p>Explore C2H <ArrowUpRight /></Link>
+        <Link href="/offshore-staffing/permanent-recruitment"><h3>Specialist recruitment</h3><p>Find the engineer who will own a platform from launch through its next release.</p>Explore recruitment <ArrowUpRight /></Link>
+        <Link href="/offshore-staffing/contract-staffing"><h3>Project teams</h3><p>Add technical expertise for a migration, implementation or launch.</p>Explore project teams <ArrowUpRight /></Link>
+        <Link href="/offshore-staffing/contract-to-hire"><h3>Team expansion</h3><p>Plan how responsibilities will evolve as your global team grows.</p>Explore phased hiring <ArrowUpRight /></Link>
       </div>
     </div>
   </section>;

@@ -508,7 +508,7 @@ export default function MainHeader() {
             {/* Desktop CTA — Get Started */}
             <div className={`ml-auto hidden shrink-0 items-center xl:flex`}>
               <PrimaryCtaLink
-                color={network || pathname === "/" ? "#151515" : undefined} href={pathname === "/" ? "#contact" : network ? "/contact?form=talent" : "/contact"}
+                color={network || pathname === "/" ? "#151515" : undefined} href="/contact"
                 onClick={closeAll}
                 onMouseEnter={() => setOpenMenu(null)}
                 variant="nav"
@@ -661,7 +661,7 @@ export default function MainHeader() {
               />
             ))}
             <div className="mt-3 pt-3">
-              <PrimaryCtaLink color={network || pathname === "/" ? "#151515" : undefined} href={pathname === "/" ? "#contact" : network ? "/contact?form=talent" : "/contact"} onClick={closeAll} variant="nav">
+              <PrimaryCtaLink color={network || pathname === "/" ? "#151515" : undefined} href="/contact" onClick={closeAll} variant="nav">
                 Get Started
               </PrimaryCtaLink>
             </div>

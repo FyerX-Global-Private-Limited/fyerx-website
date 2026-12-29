@@ -101,11 +101,11 @@ export async function Landing({path}:{path:string}){
   </>;
   const planning=<>
     {<section className={c.section} id="models">
-      <h2>Choose a hiring model</h2>
+      <h2>Plan your global workforce</h2>
       <div className={c.models}>{[
-        ["Permanent placement","FTE","Hire someone directly for an ongoing role. FyerX finds and screens candidates, and your team makes the offer."],
-        ["Contract to hire","C2H","Start with a paid contract. Agree on a review date and the terms for moving into a permanent role."],
-        ["Contract staffing","C2C","Bring in a specialist through a staffing partner for a defined project. Set the rate, duration and approval process together."]
+        ["Platform ownership","01","Find a specialist to lead releases and support the platform after launch."],
+        ["Team expansion","02","Set review points as responsibilities grow across locations."],
+        ["Project delivery","03","Add expertise for a migration, launch or technical handover."]
       ].map(([name,code,copy],i)=><Link key={code} href={models[i].path}><strong>{code}<ArrowUpRight aria-hidden="true"/></strong><span>{name}</span><p>{copy}</p></Link>)}</div>
     </section>}
     <section className={c.section}>

@@ -94,9 +94,9 @@ const hireCategories: MobileMenuCategory[] = [
     tile: Handshake, tint: "#ffcede", iconColor: "#941548",
     prompt: "Who will employ and manage the team?",
     items: [
-      solution("Permanent placement (FTE)", "permanent-recruitment", IdCard),
-      solution("Contract to hire (C2H)", "contract-to-hire", ArrowRightLeft),
-      solution("Contract staffing (C2C)", "contract-staffing", FileSignature),
+      solution("Specialist recruitment", "permanent-recruitment", IdCard),
+      solution("Phased hiring", "contract-to-hire", ArrowRightLeft),
+      solution("Project teams", "contract-staffing", FileSignature),
       solution("IT staff augmentation", "it-staff-augmentation", UserRoundPlus),
       solution("Dedicated teams", "dedicated-development-teams", UsersRound),
       solution("Recruitment outsourcing", "recruitment-process-outsourcing", Workflow),
