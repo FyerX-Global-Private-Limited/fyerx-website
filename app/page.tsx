@@ -13,14 +13,14 @@ import { insightTopics } from "@/data/blog-topics";
 import TestimonialsCTA from "@/components/sections/main/TestimonialsCTA";
 import { StaffingLogos } from "./(main)/network/Showcase";
 import { metadataForPath } from "@/lib/seo";
-import { Opening, Delivery, BlueprintLibrary, StartingPoint, Systems, Handover } from "./HomeStudio";
-import Image from "next/image";
+import { Opening, BlueprintLibrary, StartingPoint, Systems, Handover } from "./HomeStudio";
+import { InvoiceMatch, VendorRisk, CloudMove, Hiring, Specialists } from "./HomeWork";
 import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
 import s from "./home.module.css";
 
 const homepageMetadata = metadataForPath("/");
-const title = "Enterprise AI & IT Consulting Services | FyerX";
-const description = "FyerX Global provides AI engineering, enterprise IT services, SAP, Salesforce and ServiceNow consulting, cloud modernisation and offshore teams in India.";
+const title = "Enterprise AI Consulting & IT Services in India | FyerX";
+const description = "FyerX builds enterprise AI applications, implements ServiceNow and connects SAP and Salesforce. Hire IT consultants or an offshore development team in India.";
 
 const metadata: Metadata = {
   ...homepageMetadata,
@@ -69,27 +69,27 @@ function Insights() {
 
 
 const capabilities = [
-  { name: "AI engineering", Icon: BrainCircuit, color: "#693cea", path: "data-ai/ai-enablement",
-    body: "Build assistants that cite internal records, respect access permissions and escalate decisions that need human review." },
-  { name: "Enterprise integration", Icon: Workflow, color: "#d74219", path: "enterprise-platforms/enterprise-automation-integration",
-    body: "Connect SAP, Oracle, Salesforce and ServiceNow through APIs. Track a transaction across systems and recover failed updates without duplicating orders." },
+  { name: "Generative AI development", Icon: BrainCircuit, color: "#693cea", path: "data-ai/ai-enablement",
+    body: "We build internal search tools that show employees the policy behind an answer and flag gaps for a colleague to review." },
+  { name: "Enterprise application integration", Icon: Workflow, color: "#d74219", path: "enterprise-platforms/enterprise-automation-integration",
+    body: "We connect sales, billing and support systems so a customer address only needs to change once." },
   { name: "Data engineering", Icon: Database, color: "#08757e", path: "data-ai/data-engineering-platforms",
-    body: "Reconcile operational records in a shared data platform. Set freshness checks and assign owners before reports or models depend on the data." },
+    body: "When two dashboards disagree, we trace each number to the source and fix the way late orders and returns are counted." },
   { name: "Application modernisation", Icon: Boxes, color: "#be245e", path: "digital-transformation/application-modernisation",
-    body: "Replace legacy components in stages. Compare old and new results on the same transactions before switching users to the new service." },
+    body: "We move one part of a legacy application at a time, checking that orders, balances and customer records still agree." },
   { name: "Cloud platforms", Icon: CloudCog, color: "#2559ce", path: "cloud-devops/platform-engineering",
-    body: "Give product teams repeatable environments, shared monitoring and a way to trace cloud spend back to the services they run." },
+    body: "We set up cloud environments that show teams which services they run, what they cost and when capacity is running low." },
   { name: "DevOps and reliability", Icon: Route, color: "#99580c", path: "cloud-devops/devops-ci-cd",
-    body: "Automate release checks, connect incidents to recent deployments and give on-call engineers a tested recovery path." }
+    body: "We automate release tests and give engineers a way to trace an incident to a specific change and roll it back." }
 ];
 
 function Services() {
   return <section className={s.wrap + " " + s.block} id="services">
     <div className={s.label}>Technology services</div>
     <div className={s.split}>
-      <h2>What we build</h2>
+      <h2>IT consulting and engineering services</h2>
       <div>
-        <p>A single customer order can pass through a storefront, a warehouse, a finance system and a support queue. FyerX designs the connections between them and builds the software each team uses.</p>
+        <p>A customer updates their address in Salesforce. The next shipment still goes to the old one. Our engineers trace where the change stopped and connect the systems that need it.</p>
         <Link href="/technology">All technology services <ArrowRight /></Link>
       </div>
     </div>
@@ -113,42 +113,22 @@ const programmes = [
 
 function Blueprints() {
   return <section className={s.block + " " + s.wrap}>
-    <div className={s.label}>Delivery blueprints</div>
+    <div className={s.label}>Technology case studies</div>
     <BlueprintLibrary items={TECHNOLOGY_CASE_STUDIES.map(({ title, slug, outputs, summary }, index) => ({
       title, slug, outputs, question: programmes[index] || summary,
     }))} />
   </section>;
 }
 
-function Consulting() {
-  return <section className={s.consult} id="consulting">
-    <div className={s.wrap}>
-      <div className={s.label}>Technology consulting and staffing</div>
-      <h2>Global delivery teams, built in India</h2>
-      <div className={s.pair}>
-        <Image src="/enterprise-strategy.webp" alt="Technology leaders discussing an architecture plan" width={1150} height={767} unoptimized />
-        <div>
-          <p>FyerX is based in Bengaluru. We help teams in India, the US, the UK and Europe hire engineers and consultants for enterprise programmes.</p>
-          <p>We match people to the decisions they’ll own. For an AI rollout, that might mean testing model answers, maintaining data pipelines or controlling cloud access. For an SAP migration, it might mean reconciling every opening balance.</p>
-          <Link className={s.cta} href="/network">Explore the talent network <ArrowRight /></Link>
-        </div>
-      </div>
-      <div className={s.models}>
-        <Link href="/offshore-staffing/permanent-recruitment"><h3>Permanent hiring</h3><p>Hire directly onto your payroll for long-term ownership of a product or platform.</p>Explore FTE placement <ArrowUpRight /></Link>
-        <Link href="/offshore-staffing/contract-staffing"><h3>Contract staffing</h3><p>Bring in a specialist for a defined period with agreed rates, responsibilities and hours.</p>Explore C2C staffing <ArrowUpRight /></Link>
-        <Link href="/offshore-staffing/contract-to-hire"><h3>Contract to hire</h3><p>Start with a paid assignment and set a review date to consider a permanent position.</p>Explore C2H <ArrowUpRight /></Link>
-      </div>
-    </div>
-  </section>;
-}
-
 const questions = [
-  ["Can we start with just one process?", "Yes. Choose a frequent task with a clear outcome, such as classifying incoming service requests. Bring a few anonymised examples, the current routing rules and the cost of a wrong assignment. We use those to define the first test."],
+  ["Can FyerX work with an existing ServiceNow instance?", "Yes. We start with a request that regularly gets stuck. We check the assignment rules, approvals and integrations in your instance, then test the change with the people who handle those requests."],
+  ["Can I hire a data engineering team in India?", "Yes. Tell us which data sources you use, when reports need to refresh and who handles failed loads. We use that information to identify the engineers you need and agree on support hours."],
+  ["Can we start with just one process?", "Yes. Send us a few anonymised requests that went to the wrong team. We’ll trace why they were misrouted and test a fix against cases your service desk has already closed."],
   ["How do you evaluate an AI system before release?", "We compare the proposed workflow with your current process using a separate set of past cases. We review incorrect answers, missed escalations, time saved and cost per task with the business owner before agreeing on a release threshold."],
   ["Can we keep our current ERP and CRM?", "Yes. We first review the APIs, event feeds and permissions available in your existing systems. Where an integration is limited, we agree which steps can run automatically and where an operator needs to intervene."],
   ["Who controls access to enterprise data?", "Your system owners define permitted sources, roles and actions. During design we document what the model receives, what appears in logs and how to revoke access. Sensitive actions can require a separate approval."],
-  ["Should we commission a project or hire a consultant?", "For a defined outcome with several dependencies, ask for a delivery plan with milestones and acceptance criteria. If your team already owns the roadmap and needs a particular skill, a consultant can work directly with your technical lead."],
-  ["What determines the cost of an offshore team?", "The mix of roles, seniority, contract length and overlap with your working day affects the estimate. Start with the responsibilities that need continuous cover, then identify the specialists needed only during a release."]
+  ["Should we commission a project or hire a consultant?", "If you already have a technical lead and a backlog, hire a consultant to fill the gap. If you need someone to take a project from design through release, ask us for a project plan and a quote."],
+  ["What determines the cost of an offshore team?", "Start with the hours you need each month and the rate for each role. Ask whether the quote includes equipment, onboarding, overnight coverage and time from a technical lead."]
 ];
 
 export default async function Home() {
@@ -179,18 +159,21 @@ export default async function Home() {
       <Opening>
         <div className={s.logos}><StaffingLogos /></div>
         <StartingPoint />
-        <InvoiceFlow />
         <Services />
       </Opening>
       <Systems />
-      <Delivery />
+      <VendorRisk />
+      <InvoiceMatch />
+      <InvoiceFlow />
+      <CloudMove />
       <Blueprints />
       <Fields page="home" />
-      <Consulting />
+      <Hiring />
+      <Specialists />
       <Handover />
       <section className={s.tools}>
         <div className={s.wrap}>
-          <h2>Plan an offshore team</h2>
+          <h2>Budget for an offshore IT team</h2>
           <Link href="/offshore-staffing/team-builder">Choose roles <ArrowUpRight /></Link>
           <Link href="/offshore-staffing/cost-calculator">Estimate costs <ArrowUpRight /></Link>
         </div>
@@ -205,7 +188,7 @@ export default async function Home() {
       </section>
       <section className={s.faq}>
         <div className={s.wrap + " " + s.split}>
-          <h2>Questions before you start</h2>
+          <h2>IT consulting and staffing FAQs</h2>
           <div>{questions.map(([question, answer]) => <details key={question}>
             <summary>{question}<Plus /></summary><p>{answer}</p>
           </details>)}</div>
