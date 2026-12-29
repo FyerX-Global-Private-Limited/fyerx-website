@@ -154,3 +154,11 @@
 .channels button[aria-pressed=true] {background:#ffdc67;transform:translateY(-7px) rotate(-6deg)}
 .channels>div+div {margin-top:12px;font-size:15px;animation:enter .4s both}
 @media(prefers-reduced-motion:reduce){.channels button,.channels>div+div{animation:none;transition:none}}
+
+.feature strong {display:flex;line-height:1.16;font-variant-numeric:tabular-nums}
+.feature strong>span {height:1.16em;overflow:hidden;padding-right:.055em}
+.feature strong>span>span {display:block;transform:translateY(-66.6667%)}
+@media(prefers-reduced-motion:no-preference) {
+  .feature strong>span>span {animation:roll .82s cubic-bezier(.16,.75,.24,1) both}
+}
+@keyframes roll {from{transform:translateY(0)}}

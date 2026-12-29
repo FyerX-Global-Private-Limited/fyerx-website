@@ -6,7 +6,7 @@ import { MARKETING_HOME_CASE_STUDIES as studies } from "@/data/marketing-case-st
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import s from "./Experience.module.css";
 
-const cases=studies.slice(3,6);
+const cases=["onroadz","sayyam","adro"].flatMap(slug=>studies.filter(entry=>entry.slug===slug));
 const titles=["Local search for car rentals","Finding a wealth adviser","Selling apparel through paid social"];
 
 export function Work(){
@@ -27,7 +27,15 @@ export function Work(){
           <div>
             <h3>{titles[i]}</h3>
             {item.metrics.map(({label,value},j)=><div key={label} style={{animationDelay:j*.1+"s"}}>
-              <strong>{value}</strong> {label}
+              <strong aria-label={value}>
+                {Array.from(value,(char,k)=> /\d/.test(char)
+                  ? <span aria-hidden="true" key={k}>
+                      <span style={{animationDelay:(j+k)*.075+"s"}}>
+                        {(Number(char)+7)%10}<br/>{(Number(char)+9)%10}<br/>{char}
+                      </span>
+                    </span>
+                  : <span key={k} aria-hidden="true">{char}</span>)}
+              </strong> {label}
             </div>)}
             <a href={"/marketing/case-studies/"+item.slug}>Read the case study <ArrowUpRight/></a>
           </div>
@@ -38,7 +46,7 @@ export function Work(){
 }
 
 export function CreativeTest(){
-  const [split,setSplit]=useState(50);
+  const [split,setSplit]=useState(100);
   const [cost,setCost]=useState(20000);
   const [orders,setOrders]=useState(50);
   return <section className={s.section}><div className={s.wrap+" "+s.split}>
@@ -49,7 +57,7 @@ export function CreativeTest(){
           <strong>{text}</strong>
           <div aria-hidden="true">{Array.from({length:16},(_,j)=><i key={j} style={{rotate:j*11+"deg",animationDelay:-j*.12+"s"}}/>)}</div>
         </div>)}
-      <span style={{left:split+"%"}}><MoveHorizontal/></span>
+      <span style={{left:"clamp(22px, "+split+"%, calc(100% - 22px))"}}><MoveHorizontal/></span>
       <input type="range" aria-label="Compare ad headlines" value={split} onChange={e=>setSplit(+e.target.value)}/>
     </div>
     <div>
