@@ -304,7 +304,7 @@ export default function TalentHeader() {
                 onMouseEnter={() => setMenuOpen(false)}
               />
               <PrimaryCtaLink
-                href="/contact#talent"
+                href="/contact"
                 onClick={closeAll}
                 onMouseEnter={() => setMenuOpen(false)}
                 color={TALENT_PRIMARY}
@@ -374,7 +374,7 @@ export default function TalentHeader() {
                 className="w-full justify-center"
               />
               <PrimaryCtaLink
-                href="/contact#talent"
+                href="/contact"
                 onClick={closeAll}
                 color={TALENT_PRIMARY}
                 textColor="#ffffff"

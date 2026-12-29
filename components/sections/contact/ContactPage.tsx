@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ChevronRight as ChevronRightIcon } from "lucide-react";
 import Image from "next/image";
+import c from "./Contact.module.css";
 import {
   BRAND,
   ContactEnquiryForm,
@@ -17,7 +19,13 @@ import { trackPhoneClick } from "@/lib/analytics";
 /* Icons — 20x20 stroke line icons, colour set via currentColor  */
 /* ============================================================= */
 
-function IconBase({ children, size = 20 }: { children: ReactNode; size?: number }) {
+function IconBase({
+  children,
+  size = 20,
+}: {
+  children: ReactNode;
+  size?: number;
+}) {
   return (
     <svg
       width={size}
@@ -71,17 +79,19 @@ function LinkedInIcon() {
   );
 }
 
-function ChevronRightIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="9 6 15 12 9 18" />
-    </svg>
-  );
-}
-
 function ArrowLeftIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <line x1="19" y1="12" x2="5" y2="12" />
       <polyline points="12 19 5 12 12 5" />
     </svg>
@@ -99,120 +109,62 @@ const containerCls = "mx-auto w-full min-w-0 max-w-6xl";
 /* Hero                                                           */
 /* ============================================================= */
 
-function HeroSection() {
-  return (
-    <section className={`relative w-full overflow-x-clip bg-white py-6 sm:py-8 md:py-10 ${sectionPad}`}>
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-3/5" aria-hidden="true">
-        <div className="absolute -right-8 top-[8%] h-[240px] w-[240px] rounded-full opacity-45 blur-[70px] sm:-right-10 sm:h-[460px] sm:w-[460px] sm:opacity-50 sm:blur-[90px]" style={{ background: BRAND.crimson }} />
-        <div className="absolute right-6 top-1/3 h-[200px] w-[200px] rounded-full opacity-40 blur-[60px] sm:right-20 sm:h-[380px] sm:w-[380px] sm:opacity-45 sm:blur-[80px]" style={{ background: BRAND.yellow }} />
-        <div className="absolute -right-4 bottom-0 h-[180px] w-[180px] rounded-full opacity-35 blur-[60px] sm:-right-6 sm:h-[340px] sm:w-[340px] sm:opacity-40 sm:blur-[80px]" style={{ background: BRAND.blue }} />
-      </div>
-
-      <div className={`relative ${containerCls}`}>
-        <div className="max-w-xl">
-          <p className="text-sm font-semibold" style={{ color: BRAND.crimson }}>Get in Touch</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#181b34] sm:text-3xl md:text-4xl">
-            Ready to Get Started? Let&rsquo;s Talk.
-          </h1>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#3d4a5c] sm:text-base">
-            Our team is ready to work with you, whether you&rsquo;re hiring, marketing, building, or
-            exploring a career at FyerX.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ============================================================= */
-/* Hub — the default landing view. One big clickable card per     */
-/* enquiry type (unmistakably clickable), plus a photo grid.      */
-/* ============================================================= */
+const topics = {
+  technology: ["Plan a technology project", "ServiceNow, SAP, cloud and AI", "What do you want to build?", "Tell us which systems you use and what needs to change."],
+  talent: ["Hire specialists", "Contract, permanent and offshore roles", "Who do you need on your team?", "Include the role, location and the date you need someone to start."],
+  marketing: ["Plan a campaign", "Search, paid media and brand strategy", "Who are you trying to reach?", "Tell us what you sell, where your buyers are and what you want them to do."],
+  job: ["Explore careers", "Apply for a role with FyerX or our clients", "What’s your next role?", "Share your recent work, preferred location and availability."],
+};
 
 function ContactHub({ onSelect }: { onSelect: (key: FormKey) => void }) {
+  const [preview, setPreview] = useState<FormKey>("technology");
   return (
-    <section className={`w-full overflow-x-clip bg-white pb-8 pt-2 sm:pb-12 sm:pt-3 md:pb-14 ${sectionPad}`}>
-      <div className={`${containerCls} grid grid-cols-1 gap-6 rounded-2xl border border-[#e6e9ef] bg-white p-4 sm:gap-8 sm:rounded-[28px] sm:p-6 md:p-8 lg:grid-cols-2 lg:gap-10`}>
-        {/* Left — heading + category cards */}
-        <div className="min-w-0">
-          <h2 className="text-2xl font-bold tracking-tight text-[#181b34] sm:text-3xl md:text-4xl">
-            Get in Touch
-          </h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#3d4a5c]">
-            Tell us what you need, and we&rsquo;ll route you to the right team.
-          </p>
-
-          <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:gap-4">
-            {FORM_ORDER.map((key) => {
-              const cfg = FORM_CONFIG[key];
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onSelect(key)}
-                  className="group flex w-full min-w-0 cursor-pointer items-start gap-3 rounded-2xl p-4 text-left transition-transform duration-150 active:scale-[0.99] sm:items-center sm:gap-4 sm:p-5 sm:hover:-translate-y-0.5"
-                  style={{ background: cfg.tint }}
-                >
-                  <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm sm:h-11 sm:w-11"
-                    style={{ color: cfg.accent }}
-                  >
-                    {cfg.icon}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold sm:text-base" style={{ color: cfg.onTint }}>
-                      {cfg.hubCardTitle}
-                    </span>
-                    <span className="mt-1 block text-xs leading-relaxed sm:text-sm" style={{ color: cfg.onTintMuted }}>
-                      {cfg.hubDescription}
-                    </span>
-                  </span>
-                  <span
-                    className="mt-1 shrink-0 transition-transform duration-150 sm:mt-0 sm:group-hover:translate-x-1"
-                    style={{ color: cfg.onTint }}
-                  >
-                    <ChevronRightIcon />
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+    <section className={c.hub}>
+      <div>
+        <small>Contact FyerX</small>
+        <h1>Who would you like to <em>talk to?</em></h1>
+        <div className={c.strip} aria-hidden="true">
+          {FORM_ORDER.map(key => (
+            <div key={key} data-open={key===preview}>
+              <Image src={FORM_CONFIG[key].image.src} alt="" fill sizes="(max-width: 750px) 55vw, 360px" />
+            </div>
+          ))}
         </div>
-
-        {/* Right — 2x2 photo grid */}
-        <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">
-          {FORM_ORDER.map((key) => {
-            const img = FORM_CONFIG[key].image;
-            return (
-              <div key={key} className="relative aspect-[4/5] min-h-[140px] overflow-hidden rounded-xl sm:min-h-0 sm:rounded-2xl">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 640px) 44vw, (min-width: 1024px) 280px, 45vw"
-                  className="object-cover"
-                />
-              </div>
-            );
-          })}
-        </div>
+      </div>
+      <div className={c.choices}>
+        {FORM_ORDER.map(key => (
+          <button key={key} type="button" onMouseEnter={()=>setPreview(key)}
+            onFocus={()=>setPreview(key)} onClick={()=>onSelect(key)}>
+            <span style={{background:FORM_CONFIG[key].tint,color:FORM_CONFIG[key].onTint}}>
+              {FORM_CONFIG[key].icon}
+            </span>
+            <span>{topics[key][0]}<small>{topics[key][1]}</small></span>
+            <ChevronRightIcon />
+          </button>
+        ))}
       </div>
     </section>
   );
 }
 
-/* ============================================================= */
-/* Form — shown once an enquiry type is selected from the hub.    */
-/* ============================================================= */
-
-function ContactForm({ config, onBack }: { config: FormConfig; onBack: () => void }) {
+function ContactForm({
+  config,
+  onBack,
+}: {
+  config: FormConfig;
+  onBack: () => void;
+}) {
+  const [choices, setChoices] = useState<string[]>([]);
+  const latest = choices.at(-1);
   return (
     <section
       id="contact-enquiry"
       className={`w-full overflow-x-clip bg-white py-8 sm:py-12 md:py-14 ${sectionPad}`}
     >
-      <div className={`${containerCls} grid grid-cols-1 overflow-hidden rounded-2xl border border-[#e6e9ef] shadow-[0_12px_40px_rgba(11,46,89,0.06)] sm:rounded-[28px] sm:shadow-[0_20px_60px_rgba(11,46,89,0.08)] lg:grid-cols-2`}>
-        <div className="order-1 min-w-0 p-4 sm:p-6 lg:p-8">
+      <div
+        className={`${containerCls} grid grid-cols-1 overflow-hidden rounded-2xl border border-[#e6e9ef] shadow-[0_12px_40px_rgba(11,46,89,0.06)] sm:rounded-[28px] sm:shadow-[0_20px_60px_rgba(11,46,89,0.08)] lg:grid-cols-2`}
+      >
+        <div className={c.form}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
@@ -233,26 +185,32 @@ function ContactForm({ config, onBack }: { config: FormConfig; onBack: () => voi
           </div>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-[#3d4a5c]">
-            {config.formSubheading}
+            {topics[config.key][3]}
           </p>
 
           <div className="mt-5 border-t border-[#e6e9ef]" />
 
-          <ContactEnquiryForm formKey={config.key} className="mt-5 flex min-w-0 flex-col gap-4" />
+          <ContactEnquiryForm
+            formKey={config.key}
+            onChoices={setChoices}
+            submitLabel={config.key === "job" ? "Submit application" : "Send enquiry"}
+            className="mt-5 flex min-w-0 flex-col gap-4"
+          />
         </div>
 
-        <div className="order-2 p-4 sm:p-6 lg:p-8" style={{ background: config.tint }}>
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl sm:aspect-[5/4] sm:rounded-2xl lg:aspect-auto lg:min-h-[420px] lg:h-full">
-            <Image
-              src={config.image.src}
-              alt={config.image.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 480px"
-              className="object-cover"
-              priority
-            />
+        <aside className={c.portrait}>
+          <Image src={config.image.src} alt="" fill sizes="(min-width:1024px) 560px, 100vw" priority />
+          <div>
+            <h1>{topics[config.key][2]}</h1>
+            <div className={c.summary} key={latest ?? "team"}>
+              <span style={{background:config.tint,color:config.onTint}}>{config.icon}</span>
+              <div>
+                <small>{latest ? (config.key==="job" ? "Team interest" : "Your enquiry") : "FyerX Global"}</small>
+                <strong>{latest ?? config.tabLabel}{choices.length>1 && " +"+(choices.length-1)}</strong>
+              </div>
+            </div>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );
@@ -263,17 +221,16 @@ function ContactForm({ config, onBack }: { config: FormConfig; onBack: () => voi
 /* ============================================================= */
 
 function ContactHubAndForm({ initial }: { initial: FormKey | null }) {
-  const [active, setActive] = useState<FormKey | null>(initial);
-
-  useEffect(() => {
-    setActive(initial);
-  }, [initial]);
+  const active = initial;
+  const router = useRouter();
 
   useEffect(() => {
     if (!active) return;
     const id = window.setTimeout(() => {
       document.getElementById("contact-enquiry")?.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
         block: "start",
       });
     }, 50);
@@ -281,14 +238,20 @@ function ContactHubAndForm({ initial }: { initial: FormKey | null }) {
   }, [active]);
 
   if (active === null) {
-    return <ContactHub onSelect={setActive} />;
+    return (
+      <ContactHub
+        onSelect={(key) =>
+          router.push("/contact?form=" + key, { scroll: false })
+        }
+      />
+    );
   }
 
   return (
     <ContactForm
       key={active}
       config={FORM_CONFIG[active]}
-      onBack={() => setActive(null)}
+      onBack={() => router.replace("/contact")}
     />
   );
 }
@@ -358,15 +321,19 @@ function ContactDetailsMap() {
           </div>
 
           <div className="flex min-w-0 flex-col justify-center text-center lg:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: BRAND.crimson }}>
+            <p
+              className="text-xs font-semibold uppercase tracking-[0.12em]"
+              style={{ color: BRAND.crimson }}
+            >
               Get in Touch
             </p>
             <h2 className="mt-2 text-[clamp(1.75rem,4vw,2.75rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[#181b34]">
               Contact Details
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#3d4a5c] sm:text-base lg:mx-0">
-              Reach our team directly for staffing, technology, marketing, or career enquiries. We respond with
-              clarity on next steps and the right contact path.
+              Reach our team directly for staffing, technology, marketing, or
+              career enquiries. We respond with clarity on next steps and the
+              right contact path.
             </p>
 
             {/* Mobile — unified premium panel */}
@@ -376,7 +343,11 @@ function ContactDetailsMap() {
                   key={item.key}
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  rel={
+                    item.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                   onClick={() => trackPhoneClick(item.href)}
                   className={`flex items-start gap-3.5 px-4 py-4 text-left transition-colors active:bg-[#FFF7F9] ${
                     index > 0 ? "border-t border-[#F7E4EB]" : ""
@@ -420,12 +391,20 @@ function ContactDetailsMap() {
                   >
                     {item.icon}
                   </span>
-                  <p className="mt-3 text-sm font-medium text-[#8A4A62]">{item.label}</p>
-                  <p className="mt-1 break-words text-sm font-medium leading-relaxed text-[#181b34]">{item.value}</p>
+                  <p className="mt-3 text-sm font-medium text-[#8A4A62]">
+                    {item.label}
+                  </p>
+                  <p className="mt-1 break-words text-sm font-medium leading-relaxed text-[#181b34]">
+                    {item.value}
+                  </p>
                   <a
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    rel={
+                      item.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     onClick={() => trackPhoneClick(item.href)}
                     className="mt-auto inline-flex min-h-[40px] items-center justify-center rounded-full border border-[rgba(115,0,49,0.28)] px-4 py-2 text-xs font-semibold text-[#730031] transition-colors hover:border-[#730031] hover:bg-[#FFE8EE]"
                   >
@@ -449,53 +428,23 @@ function formKeyFromParam(value: string | null): FormKey | null {
   if (!value) return null;
   // Take the first segment only so malformed hashes like #talent#talent still resolve.
   const key = value.replace(/^#/, "").split("#")[0]?.toLowerCase() ?? "";
-  return key in FORM_CONFIG ? (key as FormKey) : null;
+  return Object.hasOwn(FORM_CONFIG, key) ? (key as FormKey) : null;
 }
 
 function formKeyFromHash(): FormKey | null {
   return formKeyFromParam(window.location.hash);
 }
 
-/** Keep the address bar as /contact#talent (never /contact#talent#talent). */
-function normalizeContactHash(formKey: FormKey) {
-  const expected = `#${formKey}`;
-  if (window.location.hash === expected) return;
-  const url = `${window.location.pathname}${window.location.search}${expected}`;
-  window.history.replaceState(null, "", url);
+function subscribeHash(refresh: () => void) {
+  window.addEventListener("hashchange", refresh);
+  return () => window.removeEventListener("hashchange", refresh);
 }
-
 export default function ContactPage() {
   const searchParams = useSearchParams();
-  const [initial, setInitial] = useState<FormKey | null>(() =>
-    formKeyFromParam(searchParams.get("form")),
-  );
-
-  useEffect(() => {
-    const fromQuery = formKeyFromParam(searchParams.get("form"));
-    if (fromQuery) {
-      setInitial(fromQuery);
-      return;
-    }
-    const fromHash = formKeyFromHash();
-    if (fromHash) normalizeContactHash(fromHash);
-    setInitial(fromHash);
-  }, [searchParams]);
-
-  useEffect(() => {
-    const onHashChange = () => {
-      const fromHash = formKeyFromHash();
-      if (fromHash) {
-        normalizeContactHash(fromHash);
-        setInitial(fromHash);
-      }
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
+  const hash = useSyncExternalStore(subscribeHash, formKeyFromHash, () => null);
+  const initial = formKeyFromParam(searchParams.get("form")) ?? hash;
   return (
     <div className="overflow-x-clip pb-[env(safe-area-inset-bottom)]">
-      <HeroSection />
       <ContactHubAndForm initial={initial} />
       <ContactDetailsMap />
     </div>

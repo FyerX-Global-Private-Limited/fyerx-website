@@ -21,12 +21,12 @@ export const staffingDecisions:Record<string,Decision> = {
   "/offshore-staffing/contract-to-hire":{
     heading:"How does contract to hire work in India?",
     choices:["During the contract","Agree on pay, reporting lines and a piece of work the candidate can complete within the initial term.","At conversion","The hiring manager reviews the work with the candidate. A permanent move depends on an agreed offer, timing and conversion terms."],
-    review:"How do you compare C2H and direct hiring costs?",
+    review:"How do you compare phased and direct hiring costs?",
     checks:["Total the contract hours up to the planned review.","Include any conversion fee and confirm when it changes.","Compare salary and benefits from the proposed payroll start date."]
   },
   "/offshore-staffing/contract-staffing":{
     heading:"Contract staffing or a fixed-price project?",
-    choices:["C2C staffing","Use a supplier-provided specialist when your team directs the work and approves time against a changing backlog.","Fixed scope","Consider milestone pricing when you can specify the deliverable, acceptance criteria and process for changes."],
+    choices:["Specialist support","Use a supplier-provided specialist when your team directs the work and approves time against a changing backlog.","Fixed scope","Consider milestone pricing when you can specify the deliverable, acceptance criteria and process for changes."],
     review:"What belongs in a contract staffing quote?",
     checks:["Specify the billing unit, minimum hours and contract end date.","Confirm how weekend cutovers and on-call hours are charged.","Name the timesheet approver and agree on the handover period."]
   },

@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PublicImage as Image } from "@/components/ui/PublicImage";
 import { Actions, Closing, Directory, divisionMetadata } from "@/components/sections/division/Shared";
 import s from "@/components/sections/division/division.module.css";
 import { MARKETING_CASE_STUDIES as studies } from "@/data/marketing-case-studies";
 import { TRUSTBAR_LOGOS } from "@/lib/trustbar-logos";
-import { CampaignDesk, Pipeline, Audience, Creative, Channels, Revenue } from "@/components/sections/division/Marketing";
+import { Pipeline, Audience, Creative } from "@/components/sections/division/Marketing";
 
+import {CampaignDesk, Operations, Strategy} from "@/components/sections/division/Studio";
+import c from "@/components/sections/division/Studio.module.css";
 export const generateMetadata = () => divisionMetadata("marketing");
 
 const questions = [
@@ -43,43 +45,17 @@ export default function MarketingPage() {
     <CampaignDesk />
     <Audience />
     <Creative />
-    <section id="work" className={s.dark}>
-      <div className={s.wrap}>
-        <div className={s.eyebrow}>Selected work</div>
-        <h2>Inside the campaigns</h2>
-        {studies.slice(3,6).map(item => <Link className={s.campaign} key={item.slug} href={"/marketing/case-studies/" + item.slug}>
-          <Image src={item.imageSrc!} width={560} height={340} alt="" />
-          <div><small>{item.clientName}</small><h3>{item.title}</h3><p>{item.summary}</p></div>
-          <ArrowUpRight />
-        </Link>)}
-        <Link className={s.more} href="/marketing/case-studies">All marketing work <ArrowRight /></Link>
-      </div>
+    <section id="work" className={c.frame}>
+      <small>Selected work</small><h2>Campaigns in numbers.</h2>
+      {studies.slice(3,6).map((item,i)=><Link className={c.story} style={{background:["#ffe1d7","#dbeaff","#fff1b5"][i]}} key={item.slug} href={"/marketing/case-studies/"+item.slug}>
+        <Image src={item.imageSrc!} width={540} height={480} alt={item.clientName+" campaign"} />
+        <div><small>{item.clientName}</small><strong>{item.metrics[i===1?2:i===0?1:0].value}</strong>{item.metrics[i===1?2:i===0?1:0].label}<h3>{["Local search for car rentals across cities","Helping investors find a wealth adviser","Selling apparel through paid social"][i]}</h3><em>Read the case study ↗</em></div>
+      </Link>)}
+      <Link href="/marketing/case-studies">All marketing work ↗</Link>
     </section>
-    <Channels />
+    <Strategy />
     <Pipeline />
-    <section className={s.wrap + " " + s.editorial}>
-      <div>
-        <div className={s.eyebrow}>Search and AI visibility</div>
-        <h2>Answer the questions buyers ask in private.</h2>
-        <p>Before booking a call, buyers compare alternatives, check implementation costs and look for proof. We turn those questions into comparison pages, technical explanations and customer stories that search engines can reach.</p>
-        <Link className={s.more} href="/marketing/services/search-ai-visibility/seo">Search engine optimisation <ArrowRight /></Link>
-      </div>
-      <figure className={s.artwork}>
-        <Image src="/studio-4.webp" width={1152} height={768} alt="Buyer researching software online" unoptimized />
-        <figcaption>What does migration cost?</figcaption>
-      </figure>
-    </section>
-    <section className={s.flow}>
-      <div className={s.wrap}>
-        <div className={s.eyebrow}>Marketing operations</div><h2>After the form fill</h2>
-        <ol>
-          <li><h3>Capture the source</h3><p>Carry the campaign, product and landing page into the CRM. Merge duplicates before assigning a lead.</p></li>
-          <li><h3>Route the enquiry</h3><p>Use territory and product rules to assign a sales owner. Flag unanswered requests for follow-up.</p></li>
-          <li><h3>Feed results back</h3><p>Compare won deals and rejected leads by campaign. Adjust creative, targeting and spend in the next review.</p></li>
-        </ol>
-      </div>
-    </section>
-    <Revenue />
+    <Operations />
     <Directory division="marketing" title="Digital marketing services" />
     <Closing division="marketing" questions={questions} heading="Planning your campaign" brief="What do you want your next customer to do?">
       <p>Tell us about the market, the product and what a successful campaign would change for your sales team.</p>

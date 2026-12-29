@@ -5,9 +5,9 @@ import {Copy, Check} from "lucide-react";
 import h from "./HiringHero.module.css";
 
 const formats = [
-  ["Permanent", "Full-time placement (FTE)", "Who will own the platform after the first release?"],
-  ["Contract", "Contract staffing (C2C)", "Which milestone ends the contract, and who accepts the handover?"],
-  ["Contract to hire", "Contract to hire (C2H)", "When will both sides review conversion to a permanent role?"]
+  ["Platform", "Platform ownership", "Who will own the platform after the first release?"],
+  ["Project", "Project delivery", "Which milestone ends the project, and who accepts the handover?"],
+  ["Expansion", "Team expansion", "Which skills will the next phase require?"]
 ];
 
 export function RoleBrief({title, project, skills}:{title:string;project:string;skills:string[]}) {

@@ -295,7 +295,7 @@ export default function TechnologyHeader() {
                 onMouseEnter={() => setMenuOpen(false)}
               />
               <PrimaryCtaLink
-                href="/contact?form=technology"
+                href="/contact"
                 onClick={closeAll}
                 onMouseEnter={() => setMenuOpen(false)}
                 color={TECH_PRIMARY}
@@ -365,7 +365,7 @@ export default function TechnologyHeader() {
                 className="w-full justify-center"
               />
               <PrimaryCtaLink
-                href="/contact?form=technology"
+                href="/contact"
                 onClick={closeAll}
                 color={TECH_PRIMARY}
                 textColor="#ffffff"
