@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Clock, Files, ShieldCheck, BrainCircuit, Database, Users, Target, Activity } from "lucide-react";
 import s from "./Signals.module.css";
+import interview from "./Experience.module.css";
 
 function Wave() {
   return <div className={s.wave} aria-hidden="true">
@@ -59,19 +60,19 @@ const themes = [
     label:"Applied AI", icon:BrainCircuit, color:"#d5c6ff",
     home:["Give support teams answers they can check.","A service assistant can retrieve the right policy and draft a reply. When two policies conflict, it should show both sources and ask a specialist to decide."],
     technology:["Test the answers before opening access.","Replay resolved tickets against an assistant. Score citation accuracy, check access by user role and route uncertain answers to a reviewer. Repeat the tests after every model change."],
-    talent:["AI engineers and evaluation specialists","Ask for a failed answer from a real deployment. A strong candidate can trace it to the retrieved text, explain how they fixed it and show the test that stops it recurring."]
+
   },
   {
     label:"Data platforms", icon:Database, color:"#ffac84",
     home:["Keep sales and finance on the same numbers.","When a customer returns an order, the revenue dashboard should change too. Data engineers connect those events and flag differences before the books close."],
     technology:["Make a data pipeline safe to replay.","Use order IDs to reconcile late events, monitor missing batches and quarantine invalid records. A replay should restore missing sales without counting a transaction twice."],
-    talent:["Data engineers and analytics engineers","Ask how they recovered from a missed overnight load. Look for a plan to replay the batch, reconcile totals with finance and notify dashboard users when the numbers are reliable."]
+
   },
   {
     label:"Cloud security", icon:ShieldCheck, color:"#84e6d8",
     home:["Keep access in step with job changes.","A transfer between departments can leave someone with access to both teams’ records. Identity engineers connect role changes to permissions and flag exceptions for review."],
     technology:["Limit what an automated agent can change.","Give each service its own identity. Separate read and write permissions, require approval for sensitive actions and record which identity made each change."],
-    talent:["Cloud security and identity engineers","Give the candidate a contractor exit scenario. Ask how they would revoke sessions, find shared credentials and prove access ended across applications and cloud accounts."]
+
   }
 ];
 
@@ -100,20 +101,88 @@ function PriorityVisual({ active }: { active: number }) {
 export function Fields({page}:{page:"home"|"technology"|"talent"}) {
   const [active,choose] = useState(0);
   const theme = themes[active];
+  if(page==="talent") return <Screening/>;
   const [title,copy] = theme[page];
   return <section id="priorities-in-focus" className={s.fields} data-page={page}>
     <div className={s.inner}>
-      <div className={s.kicker}>{page === "talent" ? "Technical screening" : page === "home" ? "Technology priorities" : "Engineering decisions"}</div>
-      <h2>{{home:"Where to invest next",talent:"What to ask your next specialist",technology:"Three tests for real-world systems"}[page]}</h2>
+      <div className={s.kicker}>{page === "home" ? "Technology priorities" : "Engineering decisions"}</div>
+      <h2>{{home:"Where to invest next",technology:"Three tests for real-world systems"}[page]}</h2>
       <div className={s.selector}>
         {themes.map(({label,icon:Icon,color},i) =>
           <button key={label} style={{background:active===i ? color : undefined}} aria-pressed={active===i} onClick={()=>choose(i)}><Icon />{label}</button>)}
       </div>
       <div className={s.feature} style={{background:theme.color}}>
         <div key={active} aria-live="polite"><h3>{title}</h3><p>{copy}</p>
-          <a href={page==="talent"?"/network":page==="technology"?"#priorities":"/technology"}>{page==="talent"?"Explore talent":page==="technology"?"Explore services":"See technology services"} <ArrowUpRight /></a>
+          <a href={page==="technology"?"#priorities":"/technology"}>{page==="technology"?"Explore services":"See technology services"} <ArrowUpRight /></a>
         </div>
-        {page==="home" ? <PriorityVisual active={active} /> : <div key={theme.label} className={s.orbit} aria-hidden="true"><theme.icon /></div>}
+        <PriorityVisual active={active} />
+      </div>
+    </div>
+  </section>;
+}
+
+
+const interviews = [
+  {
+    role: "AI engineer",
+    question: "A support assistant quoted an expired refund policy. How would you find out why?",
+    evidence: [
+      ["Trace the answer", "I’d open the original request and compare the passages the assistant retrieved with the policy in force that day.", "What would you check if the assistant had both versions in front of it?"],
+      ["Correct the source", "I’d check whether the index still marks archived documents as current, then rebuild the affected entries.", "How would you keep historical policies available to the audit team?"],
+      ["Test the fix", "I’d replay the question for orders placed before and after the policy changed and check each citation.", "Which tests would you keep for the next model release?"]
+    ]
+  },
+  {
+    role: "Data engineer",
+    question: "The overnight import stopped halfway through. Can finance trust this morning’s sales total?",
+    evidence: [
+      ["Find the gap", "I’d mark the report as incomplete and compare the last committed order with the source file.", "How would you find missing orders that arrived out of sequence?"],
+      ["Recover the batch", "I’d replay the affected window using the order and event IDs to skip transactions already posted.", "How would you handle two partial refunds on the same order?"],
+      ["Reconcile the books", "I’d compare order counts, refunds and net sales by currency with finance before reopening the dashboard.", "What would you investigate if the counts matched but the totals differed?"]
+    ]
+  },
+  {
+    role: "Cloud security engineer",
+    question: "A contractor leaves today. How do you confirm their access has ended?",
+    evidence: [
+      ["List access", "I’d check group memberships, cloud roles and direct application accounts against the contractor’s identity.", "Who confirms access to tools outside single sign-on?"],
+      ["End active sessions", "I’d disable the account, revoke sessions and check whether any shared keys need rotation.", "What happens to a session that was open before the account closed?"],
+      ["Verify removal", "I’d check the audit logs for activity after the cutoff and record the confirmation from each application owner.", "What evidence would you attach to the offboarding ticket?"]
+    ]
+  }
+];
+
+function Screening(){
+  const [role,setRole]=useState(0);
+  const [step,setStep]=useState(0);
+  const current=interviews[role];
+  const [,answer,next]=current.evidence[step];
+  return <section id="priorities-in-focus" className={interview.screening}>
+    <div className={interview.wrap}>
+      <small>Technical screening</small>
+      <h2>What to ask your next specialist</h2>
+      <div className={interview.roles}>
+        {themes.map(({label},i)=>
+          <button key={label} aria-pressed={role===i} onClick={()=>{setRole(i);setStep(0)}}>{label}</button>)}
+      </div>
+      <div className={interview.session}>
+        <div>
+          <small>{current.role}</small>
+          <h3>{current.question}</h3>
+          <p>Listen for</p>
+          {current.evidence.map(([name],i)=>
+            <button key={name} onClick={()=>setStep(i)} aria-pressed={step===i}>
+              {name}<ArrowUpRight size={18}/>
+            </button>)}
+        </div>
+        <div className={interview.transcript} aria-live="polite">
+          <div key={answer}>
+            <small>What a strong answer sounds like</small>
+            <blockquote>“{answer}”</blockquote>
+            <div><small>Follow-up question</small>{next}</div>
+          </div>
+          <a href="/network">Explore talent <ArrowUpRight size={18}/></a>
+        </div>
       </div>
     </div>
   </section>;
