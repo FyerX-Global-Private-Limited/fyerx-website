@@ -27,7 +27,11 @@ export function HiringHero({image,role,page,crumbs}:Props) {
   const scene = direction(role,page);
   const title = page?.title ?? "Hire " + role?.title.replace(/(^| )([a-z])/g, letter=>letter.toUpperCase());
   const focus = role?.skills.slice(0,4) ?? ["Project scope","Budget","Working hours"];
-  const notes = role ? [
+  const notes = page?.tool==="cost-calculator" ? [
+    ["Hourly cost","Multiply each specialist’s hourly rate by their planned hours."],
+    ["One-time costs","Add equipment, onboarding and access setup to the first month."],
+    ["Budget check","Compare the first month with the recurring monthly cost."]
+  ] : role ? [
     ["Assignment",role.project],
     ["Interview question",role.question],
     ["Evidence to look for",role.evidence]
@@ -69,9 +73,11 @@ export function HiringHero({image,role,page,crumbs}:Props) {
               d={`M-40 ${95+i*4} C115 ${300-i*6} 300 ${-160+i*14} 620 ${115+i*4}`}
               style={{animationDelay:-i*.13+"s"}}/>)}
           </svg>}
-          {scene==="arch" && <div className={h.fan} aria-hidden="true">
-            {Array.from({length:18},(_,i)=><i key={i} style={{rotate:i*10-85+"deg",animationDelay:-i*.12+"s"}}/>)}
-          </div>}
+          {scene==="arch" && <svg className={h.fan} aria-hidden="true" viewBox="0 0 500 510">
+            {Array.from({length:12},(_,i)=>
+              <path key={i} style={{animationDelay:-i*.32+"s"}} pathLength="100"
+                d={`M${12+i*5} 510V248a${238-i*5} ${238-i*5} 0 0 1 ${476-i*10} 0v262`}/>)}
+          </svg>}
           {scene==="folio" && <div className={h.sheets} aria-hidden="true"><i/><i/></div>}
           <div className={h.caption}>
             <Spotlight label={role ? (scene==="studio"?"Interview prep":scene==="folio"?"Role brief":"Project focus") : "Hiring plan"}>

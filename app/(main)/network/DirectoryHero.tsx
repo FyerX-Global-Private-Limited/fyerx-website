@@ -33,7 +33,7 @@ export function DirectoryHero({filters,profiles,total,examples}:Props) {
   const people = profiles.slice(0,6);
   const title = (p:Profile)=>findRole(p.role)?.specialty || p.skills.split(",")[0];
   const href = (p:Profile)=>"#profile-"+encodeURIComponent(p.id);
-  const label = examples ? "Profile examples" : "Profile spotlight";
+  const label = mode==="skills" ? "Project spotlight" : "Local experience";
   return <header className={h.hero} data-view={mode}>
     <div className={h.inner}>
       <div className={h.intro}>
@@ -62,12 +62,12 @@ export function DirectoryHero({filters,profiles,total,examples}:Props) {
             </div>
             <p>{p.project}</p>
             <div className={h.tags}>{p.skills.split(",").slice(0,4).map(skill=><span key={skill}>{skill.trim()}</span>)}</div>
-            <a href={href(p)}>View {p.name}’s profile <ArrowUpRight size={17}/></a>
+            <a href={href(p)}>{examples?"Profile example":"Profile"} · {p.name} <ArrowUpRight size={17}/></a>
           </div>)}
         </Spotlight></div>
       </div> : mode==="timing" ? <div className={h.calendar}>
         <div className={h.binding} aria-hidden="true"/>
-        <Spotlight label={examples?"Experience examples":"Compare experience"}>
+        <Spotlight label={examples?"Profile examples":"Compare experience"}>
           {Array.from({length:Math.ceil(people.length/3)},(_,group)=>
             <div key={group} className={h.chart}>{people.slice(group*3,group*3+3).map(p=>
               <a key={p.id} href={href(p)}>
