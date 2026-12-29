@@ -9,14 +9,15 @@ export function Routing({cloud=false}:{cloud?:boolean}){
   const [share,setShare]=useState(cloud?10:15);
   const [minutes,setMinutes]=useState(6);
   const right=volume*share/100;
-  const routes=cloud?["Current app","Cloud app"]:["Matched","Finance review"];
-  const colours=cloud?["#a68cff","#59ebca"]:["#683de5","#ce4b1f"];
+  const totalMinutes=right*minutes;
+  const hours=Math.floor(totalMinutes/60);
+  const rest=totalMinutes%60;
   return <section className={s.section} id={cloud?"cutover":"invoice"} data-mode={cloud?"cloud":"finance"}>
     <div className={s.wrap+" "+s.split}>
       <div>
         <small>{cloud?"Cloud migration":"Accounts payable"}</small>
-        <h2>{cloud?"Move checkout traffic to the cloud":"Plan the monthly review queue"}</h2>
-        <p>{cloud?"Shift new orders in batches while existing payments finish on the original application. Try a rollback to see where the next orders go.":"AI extracts the invoice details. When an order, receipt and invoice disagree, finance investigates. How much time should you set aside?"}</p>
+        <h2>{cloud?"Move checkout in stages":"How much time will invoice checks take?"}</h2>
+        <p>{cloud?"Send a small share of orders to the cloud first. If payment errors rise, switch new orders back while existing payments finish.":"We match invoices against purchase orders and goods receipts. Adjust the figures to see how much time your finance team needs for exceptions."}</p>
         <label>{cloud?"Orders per hour":"Monthly invoices"}<b>{number(volume)}</b>
           <input type="range" min={500} max={10000} step={500} value={volume} onChange={e=>setVolume(+e.target.value)}/>
         </label>
@@ -34,27 +35,36 @@ export function Routing({cloud=false}:{cloud?:boolean}){
           {cloud?"Read the migration blueprint":"AI engineering services"} <ArrowUpRight/>
         </a>
       </div>
-      <div className={s.river}>
-        <small>{cloud?"Projected order flow":"Estimated review time"}</small>
-        <strong>{cloud?number(volume)+" orders":number(Math.round(right*minutes/6)/10)+" hours"}</strong>
-        <svg aria-hidden="true" viewBox="0 0 500 240">
-          {routes.map((name,i)=>{
-            const weight=(i?share:100-share)/100;
-            const x=weight*125+(i?250*(1-weight):0);
-            const path="M"+(125+x)+" 10 C"+(125+x)+" 125 "+(125+i*250)+" 110 "+(125+i*250)+" 230";
-            return <g key={name} opacity={weight?1:0}>
-              <path d={path} fill="none" stroke={colours[i]} strokeWidth={weight*175} opacity={.2}/>
-              {Array.from({length:Math.ceil(weight*20)},(_,j)=>
-                <path key={j} className={s.stream} d={path} fill="none" stroke={colours[i]} strokeWidth={3}
-                  transform={"translate("+((j-(Math.ceil(weight*20)-1)/2)*8)+",0)"}
-                  style={{animationDelay:-j*.11+"s",animationDuration:2.1-volume/8000+"s"}}/>)}
-            </g>
-          })}
-        </svg>
-        <div aria-live="polite">{routes.map((name,i)=><div key={name}>
-          <b style={{color:colours[i]}}>{number(i?right:volume-right)}</b>{name} · {i?share:100-share}%
-        </div>)}</div>
-      </div>
+      {cloud ? <div className={s.release} aria-live="polite">
+        <small>Projected orders per hour</small>
+        <h3>{share===100?"Cloud cutover":share===0?"Original checkout":"Split traffic"}</h3>
+        {["Original checkout","Cloud checkout"].map((name,i)=>{
+          const percent=i?share:100-share;
+          return <div key={name} className={s.lane}>
+            {name} <b>{percent}%</b>
+            <strong>{number(i?right:volume-right)}</strong>
+            <div><span style={{width:percent+"%"}}/></div>
+          </div>;
+        })}
+        <div key={share===0?"rollback":share===100?"cutover":"split"} className={s.note}>
+          {share===0?"All new orders go to the original checkout. Check payment failures before restarting the pilot.":share===100?"All new orders go to the cloud. Reconcile outstanding payments before retiring the original checkout.":"Compare authorisation rates and payment times across both checkouts before increasing traffic."}
+        </div>
+      </div> : <div className={s.ledger} aria-live="polite">
+        <small>Monthly finance workload</small>
+        <div className={s.dial}>
+          <svg aria-hidden="true" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="91" stroke="#faaf70"/>
+            <circle cx="100" cy="100" r="91" pathLength="100" stroke="#5140b9" strokeDasharray="100" strokeDashoffset={share}/>
+          </svg>
+          <div><strong>{100-share}%</strong>matched</div>
+        </div>
+        <div className={s.row}>Matched automatically <b>{number(volume-right)}</b></div>
+        <div className={s.row}>Needs review <b>{number(right)}</b></div>
+        <div className={s.total}>
+          {number(right)} × {minutes} min
+          <strong>{hours}h {rest>0?rest+"m":""}</strong>
+        </div>
+      </div>}
     </div>
   </section>;
 }

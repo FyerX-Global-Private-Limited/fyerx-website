@@ -1,26 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pause, Play, MoveHorizontal } from "lucide-react";
-import { BrandLogo } from "@/components/ui/BrandLogo";
+import { Pause, Play } from "lucide-react";
 import land from "./land.json";
 import s from "./Atlas.module.css";
 
-const destinations = [
-  ["New York", "America/New_York"],
-  ["London", "Europe/London"],
-  ["Frankfurt", "Europe/Berlin"],
-  ["Bengaluru", "Asia/Kolkata"],
-  ["Singapore", "Asia/Singapore"]
-];
-const platforms = [
-  ["Salesforce","enterprise-platforms/salesforce"],
-  ["AWS","cloud-devops/platform-engineering"],
-  ["SAP","enterprise-platforms/sap"],
-  ["Python","data-ai/ai-enablement"],
-  ["ServiceNow","enterprise-platforms/servicenow"],
-  ["Snowflake","data-ai/data-engineering-platforms"],
-  ["Kubernetes","cloud-devops/devops-ci-cd"]
+const cities = [
+  {name:"Bengaluru", zone:"Asia/Kolkata", lat:13, lon:77.6},
+  {name:"New York", zone:"America/New_York", lat:40.7, lon:-74},
+  {name:"London", zone:"Europe/London", lat:51.5, lon:0},
+  {name:"Frankfurt", zone:"Europe/Berlin", lat:50, lon:8.7},
+  {name:"Dubai", zone:"Asia/Dubai", lat:25, lon:55.3},
+  {name:"Singapore", zone:"Asia/Singapore", lat:1.3, lon:103.8}
 ];
 const rad = Math.PI/180;
 function vector(lat:number,lon:number) {
@@ -35,178 +26,156 @@ const dots = land.flatMap(([lat,...edges])=>{
   }
   return row;
 });
-const hubs = [[13,77.6],[51.5,0],[40.7,-74],[50,8],[1,104],[37,-122],[25,55],[35,139],[43,-79],[53,-6],[19,73],[48,2],[22,114],[52,5],[28,77],[41,-87]].map(([lat,lon])=>vector(lat,lon));
-const routes = [[0,1],[0,3],[1,2],[6,11],[4,0],[3,7],[2,5],[8,9],[12,14],[10,13],[15,1],[7,4],[6,0],[11,8]];
 
-function draw(ctx:CanvasRenderingContext2D,angle:number,clock:number) {
-  const sin=Math.sin(angle),cos=Math.cos(angle);
-  ctx.setTransform(1.5,0,0,1.5,900,858);
-  ctx.clearRect(-600,-572,1200,580);
+const hubs = cities.map(city => vector(city.lat,city.lon));
+const tilt = 28*rad;
+
+function paint(ctx:CanvasRenderingContext2D, angle:number, clock:number, active:number) {
+  const sin=Math.sin(angle), cos=Math.cos(angle);
   const project=(p:typeof hubs[number])=>{
     const depth=p.x*sin+p.z*cos;
-    return {x:520*(p.x*cos-p.z*sin),y:520*(depth*.045-p.y),z:depth+.045*p.y};
+    return {
+      x:460*(p.x*cos-p.z*sin),
+      y:460*(depth*Math.sin(tilt)-p.y*Math.cos(tilt)),
+      z:depth*Math.cos(tilt)+p.y*Math.sin(tilt)
+    };
   };
-  const globe=ctx.createRadialGradient(160,-160,40,0,0,520);
-  globe.addColorStop(0,"#f9deec");
-  globe.addColorStop(.7,"#e0d8ff");
-  globe.addColorStop(.94,"#ccbdff");
-  globe.addColorStop(1,"#efeaff");
-  ctx.fillStyle=globe;
+  ctx.setTransform(1.25,0,0,1.25,700,700);
+  ctx.clearRect(-560,-560,1120,1120);
+  const ocean=ctx.createRadialGradient(-205,-300,20,0,0,460);
+  ocean.addColorStop(0,"#414896");
+  ocean.addColorStop(.65,"#151834");
+  ocean.addColorStop(.95,"#10132b");
+  ocean.addColorStop(1,"#494d94");
+  ctx.fillStyle=ocean;
   ctx.beginPath();
-  ctx.arc(0,0,520,0,Math.PI*2);
+  ctx.arc(0,0,460,0,Math.PI*2);
   ctx.fill();
-  const ink=ctx.createLinearGradient(0,-520,0,-30);
-  ink.addColorStop(0,"#6559a140");
-  ink.addColorStop(.4,"#5033a8");
-  ink.addColorStop(1,"#a54684");
-  ctx.fillStyle=ink;
-  ctx.beginPath();
-  for(const dot of dots) {
-    const {x,y,z}=project(dot);
-    if(z<=0||y>0) continue;
-    const r=.65+z*1.95;
-    ctx.moveTo(x+r,y);
-    ctx.arc(x,y,r,0,Math.PI*2);
+  const landColour=ctx.createLinearGradient(-150,-460,150,460);
+  landColour.addColorStop(0,"#eeeaff");
+  landColour.addColorStop(.6,"#888be9");
+  landColour.addColorStop(1,"#383c70");
+  ctx.fillStyle=landColour;
+  for(const dot of dots){
+    const p=project(dot);
+    if(p.z<=0) continue;
+    const size=1+3.5*p.z;
+    ctx.fillRect(p.x-size/2,p.y-size/2,size,size);
   }
-  ctx.fill();
+
   const pins=hubs.map(project);
-  routes.forEach(([from,to],i)=>{
-    const a=pins[from],b=pins[to];
-    if(a.z<=0||b.z<=0) return;
-    ctx.globalAlpha=Math.min(1,Math.min(a.z,b.z)*5);
-    const cx=(a.x+b.x)/2,cy=Math.max(-565,Math.min(a.y,b.y)-80-Math.abs(a.x-b.x)*.18);
-    ctx.strokeStyle=["#643aea99","#cf156e99","#146eb599"][i%3];
-    ctx.lineWidth=1.7;
+  const start=pins[0];
+  for(let i=1;i<pins.length;i++){
+    const end=pins[i];
+    if(end.z<=0 || start.z<=0) continue;
+    const selected=i===active;
+    const peak=Math.min(start.y,end.y)-Math.min(260,Math.abs(start.x-end.x)*.46+64);
+    ctx.strokeStyle=selected?"#ffd399":"#b1baff77";
+    ctx.lineWidth=selected?3:1.6;
     ctx.beginPath();
-    ctx.moveTo(a.x,a.y);
-    ctx.quadraticCurveTo(cx,cy,b.x,b.y);
+    ctx.moveTo(start.x,start.y);
+    ctx.quadraticCurveTo((start.x+end.x)/2,peak,end.x,end.y);
     ctx.stroke();
-    const t=(clock/(2900+i*105)+i*.17)%1;
-    const x=a.x+(b.x-a.x)*t,y=a.y*(1-t)**2+2*cy*t*(1-t)+b.y*t*t;
+    const t=(clock/3600+i*.25)%1;
+    ctx.fillStyle=selected?"#fff7d4":"#ceceff";
     ctx.beginPath();
-    ctx.arc(x,y,4.4,0,2*Math.PI);
-    ctx.fillStyle="white";
+    ctx.arc(start.x+(end.x-start.x)*t,start.y*(1-t)**2+2*peak*t*(1-t)+end.y*t*t,selected?7:3,0,Math.PI*2);
     ctx.fill();
-    ctx.stroke();
-  });
+  }
   pins.forEach(({x,y,z},i)=>{
     if(z<=0) return;
-    ctx.globalAlpha=Math.min(1,z*5);
-    ctx.fillStyle=i===0?"#980044":"#5638d7";
+    const label=i===0||i===active;
+    ctx.fillStyle=label?"#ffb870":"#d4d1ff";
     ctx.beginPath();
-    ctx.arc(x,y,i===0?9:5,0,2*Math.PI);
+    ctx.arc(x,y,label?10:5,0,Math.PI*2);
     ctx.fill();
+    if(!label) return;
     ctx.strokeStyle="white";
-    ctx.lineWidth=2;
+    ctx.lineWidth=3;
     ctx.stroke();
-    ctx.globalAlpha*=.24;
+    ctx.font="600 32px Arial";
+    ctx.textAlign="center";
+    const name=cities[i].name;
+    const w=ctx.measureText(name).width+38;
+    const left=Math.max(-550,Math.min(550-w,x-w/2));
+    const top=y+(i===0?23:-82);
+    ctx.fillStyle="#090b20";
     ctx.beginPath();
-    ctx.arc(x,y,10+6*Math.sin(clock/500+i),0,2*Math.PI);
+    ctx.roundRect(left,top,w,58,17);
     ctx.fill();
+    ctx.fillStyle="white";
+    ctx.fillText(name,left+w/2,top+40);
   });
-  ctx.globalAlpha=1;
 }
 
-export default function Atlas() {
+export default function Atlas(){
   const canvas=useRef<HTMLCanvasElement>(null);
-  const [paused,setPaused]=useState(false);
-  const [date,setDate]=useState<Date>();
-  const play=useRef(true);
+  const [active,select]=useState(2);
+  const [paused,pause]=useState(false);
+  const [today,setToday]=useState<number>();
+  const [minutes,setMinutes]=useState(17*60);
+  const angle=useRef(38*rad);
+  const clock=useRef(0);
   useEffect(()=>{
-    setDate(new Date());
-    const timer=setInterval(()=>setDate(new Date()),15000);
+    const refresh=()=>setToday(Math.floor((Date.now()+330*60000)/86400000)*86400000);
+    refresh();
+    const timer=setInterval(refresh,60000);
     return ()=>clearInterval(timer);
   },[]);
   useEffect(()=>{
     const el=canvas.current!;
-    const ctx=el.getContext("2d");
-    if(!ctx) return;
-    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-    let frame=0,previous=0,clock=0,phase=0,speed=0,offset=0,lastMove=0;
-    let dragging:number|null=null;
-    let visible=false;
-    function render(now:number) {
+    const context=el.getContext("2d");
+    if(!context) return;
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+    let frame=0, previous=0, visible=false;
+    const target=(cities[0].lon+cities[active].lon)*rad/2;
+    function render(now:number){
       frame=0;
       if(!visible) return;
-      const elapsed=Math.min(40,now-previous);
+      const dt=Math.min(50,now-previous);
       previous=now;
-      const animate=play.current&&!reduced.matches;
-      if(animate) {
-        clock+=elapsed;
-        if(dragging===null) {
-          phase+=elapsed*.00017;
-          offset+=speed*elapsed;
-          speed*=Math.exp(-elapsed/250);
-          if(now-lastMove>1600) offset*=Math.exp(-elapsed/1500);
-        }
-      }
-      draw(ctx!, .28+1.17*Math.sin(phase)+offset,clock);
-      if(animate) schedule();
+      const moving=!paused&&!reduce.matches;
+      if(moving) clock.current+=dt;
+      angle.current=moving?target+(angle.current-target)*Math.exp(-dt/290):target;
+      paint(context!,angle.current,clock.current,active);
+      if(moving) schedule();
     }
     function schedule(){
-      if(!frame&&visible) frame=requestAnimationFrame(render);
-    }
-    function start(e:PointerEvent) {
-      dragging=e.clientX;
-      speed=0;
-      lastMove=performance.now();
-      el.setPointerCapture(e.pointerId);
-    }
-    function move(e:PointerEvent) {
-      if(dragging===null) return;
-      const delta=(dragging-e.clientX)*3/el.clientWidth;
-      offset+=delta;
-      speed=Math.max(-.003,Math.min(.003,delta/Math.max(10,performance.now()-lastMove)));
-      dragging=e.clientX;
-      lastMove=performance.now();
-      schedule();
-    }
-    function stop(){
-      dragging=null;
-      offset=Math.atan2(Math.sin(offset),Math.cos(offset));
-      lastMove=performance.now();
+      if(!frame && visible) frame=requestAnimationFrame(render);
     }
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()});
     observer.observe(el);
-    el.addEventListener("pointerdown",start);
-    el.addEventListener("pointermove",move);
-    el.addEventListener("lostpointercapture",stop);
-    el.addEventListener("play",schedule);
-    reduced.addEventListener("change",schedule);
+    reduce.addEventListener("change",schedule);
     return ()=>{
       observer.disconnect();
       cancelAnimationFrame(frame);
-      el.removeEventListener("pointerdown",start);
-      el.removeEventListener("pointermove",move);
-      el.removeEventListener("lostpointercapture",stop);
-      el.removeEventListener("play",schedule);
-      reduced.removeEventListener("change",schedule);
+      reduce.removeEventListener("change",schedule);
     };
-  },[]);
-  return <section className={s.world} data-paused={paused}>
-    <h1>Enterprise AI & IT services<br/><em>for global teams</em></h1>
-    <p>FyerX builds software, connects enterprise platforms and hires engineers in India for companies across the US, UK, Europe and Asia.</p>
-    <div className={s.actions}>
-      <a href="#engineering">Explore our services <ArrowRight/></a>
-      <a href="#consulting">Hire specialists <ArrowRight/></a>
-    </div>
-    <div className={s.stage}>
-      <canvas ref={canvas} width={1800} height={858} aria-label="Interactive world map of international collaboration" role="img"/>
-      {platforms.map(([name,path],i)=><a key={name} href={"/technology/services/"+path}
-        className={s.pin} aria-label={name+" services"} style={{left:[15,27,37,49,62,73,85][i]+"%",top:[68,43,66,30,54,38,69][i]+"%",animationDelay:-i*.7+"s"}}>
-        <BrandLogo label={name} size={38}/><span>{name}</span>
-      </a>)}
-      <div className={s.motion}>
-        <MoveHorizontal/> Drag to rotate
-        <button aria-label={paused?"Play globe":"Pause globe"} onClick={()=>{
-          play.current=paused;
-          setPaused(!paused);
-          canvas.current?.dispatchEvent(new Event("play"));
-        }}>{paused?<Play/>:<Pause/>}</button>
+  },[active,paused]);
+
+  const time=(zone:string)=>today===undefined?"– –":new Date(today+(minutes-330)*60000)
+    .toLocaleTimeString("en-GB",{timeZone:zone,hour:"2-digit",minute:"2-digit"});
+  return <section className={s.world} id="global">
+    <div className={s.inner}>
+      <div className={s.map}>
+        <canvas ref={canvas} width={1400} height={1400} aria-hidden="true"/>
+        <button onClick={()=>pause(!paused)} aria-label={paused?"Play routes":"Pause routes"}>
+          {paused?<Play/>:<Pause/>}
+        </button>
       </div>
-    </div>
-    <div className={s.times} aria-label="Local times">
-      {destinations.map(([name,timeZone])=><div key={name}>{name}<b>{date?.toLocaleTimeString("en-GB",{timeZone,hour:"2-digit",minute:"2-digit"})??"– –"}</b></div>)}
+      <div className={s.plan}>
+        <small>Global delivery</small>
+        <h2>When can our teams meet?</h2>
+        <p>Choose a city and adjust the time in Bengaluru to plan today’s handover.</p>
+        <label>Bengaluru <b>{time(cities[0].zone)} IST</b>
+          <input type="range" min={540} max={1260} step={30} value={minutes}
+            aria-label="Bengaluru time" aria-valuetext={time(cities[0].zone)} onChange={e=>setMinutes(+e.target.value)}/>
+        </label>
+        {cities.slice(1).map(({name,zone},i)=>
+          <button key={zone} onClick={()=>select(i+1)} aria-pressed={active===i+1}>
+            {name}<b>{time(zone)}</b>
+          </button>)}
+      </div>
     </div>
   </section>;
 }
