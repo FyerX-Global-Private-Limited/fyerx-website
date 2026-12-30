@@ -1,44 +1,8 @@
-import { BrandLogo } from "@/components/ui/BrandLogo";
 import "./approved-servicenow.css";
 
 export default function ApprovedServiceNow() {
   return (
     <article className="fx-approved-servicenow">
-    <section className="cover">
-      <div className="wrap">
-        <div className="crumb">
-          <a href="/technology">
-            Technology
-          </a>
-             /   Enterprise Platforms
-        </div>
-        <div className="covergrid">
-          <div>
-            <span className="tag">
-              <BrandLogo label="ServiceNow" size={32} gap={8} badge/>FyerX Technology
-            </span>
-            <h1>
-              ServiceNow consulting &amp; implementation services
-            </h1>
-            <p>
-              Launch your service desk, connect operations to the CMDB, or extend ServiceNow to HR, customer support and field teams. FyerX designs, configures and supports the platform around the services your teams run.
-            </p>
-            <a className="btn" href="/contact?form=technology">
-              Discuss your ServiceNow project ↗
-            </a>
-          </div>
-          <figure>
-            <img alt="Illustrated technology operations centre" src="/images/services/servicenow-operations.webp" />
-            <figcaption>
-              Enterprise platforms
-              <b>
-                ServiceNow
-              </b>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
     <section id="services" className="section">
       <div className="wrap">
         <span className="tag">

@@ -1,4 +1,3 @@
-import { BrandLogo } from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -11,13 +10,17 @@ import searchMetadata from "@/data/service-search-metadata.json";
 import { buildMetadata } from "@/lib/seo";
 import { ServiceReference } from "./ServiceReference";
 import ApprovedServiceNow from "./ApprovedServiceNow";
-import styles from "./service-detail.module.css";
+import plans from "./service-plans.json";
+import { ArrowUpRight, ArrowDownRight } from "lucide-react";
+import { Brief, Model, Showcase, Walkthrough } from "./ServiceStudio";
+import s from "./studio.module.css";
 
 export type ServicePageProps = { params: Promise<ServiceParams> };
 
 const serviceNowPath = "/technology/services/enterprise-platforms/servicenow";
 
 const serviceTitles: Record<string, string> = {
+  servicenow: "ServiceNow consulting and implementation",
   sap: "SAP consulting and implementation services",
   "oracle-fusion": "Oracle Fusion Cloud consulting services",
   salesforce: "Salesforce consulting and implementation services",
@@ -60,34 +63,6 @@ export function serviceMetadata(division: ServiceDivision, params: ServiceParams
   });
 }
 
-const groupImages: Record<string, string> = {
-  "Marketing Strategy & Consulting": "/marketingpageimages/Marketing Strategy & Consulting.webp",
-  "Demand & Lead Generation": "/marketingpageimages/Demand & Lead Generation.webp",
-  "Search & AI Visibility": "/marketingpageimages/Search & AI Visibility.webp",
-  "AI Marketing & Automation": "/marketingpageimages/AI Marketing.webp",
-  "Performance Marketing": "/marketingpageimages/Performance Marketing.webp",
-  "Brand & Digital Experience": "/marketingpageimages/Branding & Design.webp",
-  "Global Staffing": "/updatedtalentimage/section9.webp",
-  "RPO": "/updatedtalentimage/section10.webp",
-  "Permanent Hiring & Executive Search": "/updatedtalentimage/herosection.webp",
-  "IT & Tech Talent": "/images/talent/talent-hero-specialist.webp",
-  "Cloud & DevOps": "/images/services/servicenow-operations.webp",
-  "Enterprise Platforms": "/images/services/servicenow-operations.webp",
-};
-
-const technologyRecruitmentImages: Record<string, string> = {
-  "software-development-roles": "/updatedtalentimage/section11-1.webp",
-  "servicenow-enterprise-platform-talent": "/updatedtalentimage/section11-2.webp",
-  "data-ai-talent": "/updatedmainpage/section9-1.webp",
-  "devops-cloud-talent": "/contact/contact-technology.webp",
-};
-
-const coverImages = {
-  talent: "/updatedtalentimage/herosection.webp",
-  technology: "/contact/contact-technology.webp",
-  marketing: "/contact/contact-marketing.webp",
-};
-
 function StructuredService({entry, description}: {entry: ServiceEntry; description: string}) {
   const url = SITE_URL + entry.path;
   const data = {
@@ -113,98 +88,90 @@ function Paragraphs({text}: {text: string}) {
 export function ServiceDetail({division, params}: {division: ServiceDivision; params: ServiceParams}) {
   const entry = findService(division, params);
   if (!entry) notFound();
-  if (entry.path === serviceNowPath) return <>
-    <StructuredService entry={entry} description="ServiceNow consulting, implementation and platform support for enterprise IT, HR and customer teams." />
-    <ApprovedServiceNow />
-  </>;
-  const article = articleFor(entry);
-  const specialistImage = division === "talent" && entry.categorySlug === "technology-recruitment"
-    ? technologyRecruitmentImages[entry.slug]
-    : undefined;
-  const sample = (samples as Record<string, { title: string; input: string; decision: string; output: string }>)[entry.slug];
-  if (!sample) throw new Error(`Missing worked example at ${entry.path}`);
-  const team = divisionNames[division];
-  const enquire = `/contact?form=${division}`;
-  const related = serviceDirectory.filter(s => s.categorySlug === entry.categorySlug && s.division === division && s.path !== entry.path);
-  const jumpLinks = [
-    {id: "service-scope", title: "Service scope"},
-    {id: "delivery", title: "Delivery details"},
-    {id: "questions", title: "FAQs"},
-    {id: "related", title: "Related services"},
-  ];
-  const sections = article.sections.map((section, index) => ({...section, id: `section-${index + 1}`}));
-  const first = sections[0];
-  const capabilities = sections.slice(1, 5);
-  const delivery = sections.slice(5, -3);
-  const decisions = sections.slice(-3);
-
-  return <article className={styles.page} data-division={division}>
-    <StructuredService entry={entry} description={serviceSummaries[entry.slug]} />
-    <div className={styles.hero}>
-      <div className={styles.shell}>
-        <nav className={styles.crumb} aria-label="Breadcrumb">
-          <Link href="/">FyerX</Link><span>/</span><Link href={`/${division}`}>{team}</Link><span>/</span><span>{entry.category}</span>
-        </nav>
-        <div className={styles.heroGrid}>
-          <div>
-            <h1>{headingFor(entry)}</h1>
-            <div className={styles.summary}><Paragraphs text={article.intro}/></div>
-            <Link className={styles.button} href={enquire}>Discuss your {division === "talent" ? "hiring requirement" : division === "marketing" ? "marketing brief" : "technology project"}</Link>
-          </div>
-          <figure className={styles.heroArt}>
-            <img src={specialistImage || groupImages[entry.category] || coverImages[division]} alt="" fetchPriority="high" />
-            {entry.image && <div className={styles.glyph}><BrandLogo label={entry.label} size={48} badge><img src={entry.image} alt=""/></BrandLogo></div>}
-          </figure>
-        </div>
+  const platform = entry.path === serviceNowPath;
+  const plan = plans[entry.slug as keyof typeof plans];
+  const article = platform ? null : articleFor(entry);
+  const example = platform ? {
+    title:"A new starter has no laptop",
+    input:"HR confirmed a start date. IT received an email, but nobody placed the hardware order.",
+    decision:"Trigger a catalogue request from the HR event. Assign equipment and access to separate owners and flag overdue tasks.",
+    output:"An onboarding workflow with a status view for HR and a test that catches duplicate requests."
+  } : samples[entry.slug as keyof typeof samples];
+  const team=divisionNames[division];
+  const title=headingFor(entry);
+  const description=serviceSummaries[entry.slug] || searchMetadata.servicenow.description;
+  const related=serviceDirectory.filter(item=>item.division===division && item.categorySlug===entry.categorySlug && item.path!==entry.path);
+  const talent=division==="talent";
+  const tech=division==="technology";
+  const start=talent?0:1;
+  const end=talent?3:5;
+  const scope=article?.sections.slice(start,end) ?? [];
+  const chapters=article?.sections.slice(end) ?? [];
+  const fact={
+    marketing:["10","ways to interact with suppliers, on average, across a B2B buying journey.","McKinsey · B2B Pulse 2024","https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/five-fundamental-truths-how-b2b-winners-keep-growing","Which touchpoint actually moves a buyer to the next step?"],
+    technology:["76%","of technology professionals in the DORA research used AI in their daily work.","Google Cloud · DORA 2024","https://cloud.google.com/blog/products/ai-machine-learning/sharing-new-dora-research-for-gen-ai-in-software-development","Where would you still require a human sign-off?"],
+    talent:["39%","of existing skills could change or become outdated by 2030, according to employers surveyed in 2025.","World Economic Forum · Future of Jobs 2025","https://www.weforum.org/publications/the-future-of-jobs-report-2025/","Which skills must a new hire bring on day one?"]
+  }[division];
+  const hero=<header className={s.hero}>
+    <div className={s.shell}>
+      <div className={s.lead}>
+        <nav aria-label="Breadcrumb"><Link href={"/"+division}>FyerX {team}</Link> / {entry.category}</nav>
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <a className={s.cta} href="#brief">{talent?"Plan your hire":tech?"Scope your project":"Build your brief"} <ArrowDownRight/></a>
+        <a className={s.secondary} href="#example">See an example ↓</a>
       </div>
+      <Showcase key={entry.slug} plan={plan} division={division}/>
     </div>
-    <nav className={styles.jump} aria-label="On this page"><div className={styles.shell}>
-      {jumpLinks.map(link => <a key={link.id} href={"#" + link.id}>{link.title}</a>)}
-    </div></nav>
-    <section className={styles.opening} id="service-scope"><div className={styles.shell}>
-      <div className={styles.opener} id={first.id}><h2>{first.title}</h2><div><Paragraphs text={first.body}/></div></div>
-      <div className={styles.capabilities}>
-        {capabilities.map(section => <section id={section.id} key={section.id}>
-          <h3>{section.title}</h3><Paragraphs text={section.body}/>
-        </section>)}
+  </header>;
+  const services=article && <section className={s.scope} id="service-scope">
+    <div className={s.shell}>
+      <div><small>{entry.label}</small>
+        <h2>{talent?"Where we can help":tech?"Inside the implementation":"What we work on"}</h2>
+        <p>{article.intro}</p>
       </div>
-    </div></section>
-    <section className={styles.example}><div className={styles.shell}>
-      <div className={styles.exampleTitle}><p>Illustrative engagement</p><h2>{sample.title}</h2></div>
-      <ol>{[["Starting point", sample.input], ["Decision", sample.decision], ["Deliverable", sample.output]].map(([label, detail]) =>
-        <li key={label}><h3>{label}</h3><p>{detail}</p></li>
-      )}</ol>
-    </div></section>
-    <div className={styles.reading} id="delivery"><div className={styles.shell}>
-      <div className={styles.columns}>
-        <aside className={styles.contents}><div><p>Delivery details</p><ul>
-          {delivery.map(section => <li key={section.id}><a href={"#" + section.id}>{section.title}</a></li>)}
-        </ul></div></aside>
-        <div className={styles.chapters}>
-          {delivery.map(section => <section className={styles.chapter} id={section.id} key={section.id}>
-            <h2>{section.title}</h2><Paragraphs text={section.body}/>
-          </section>)}
-          <ServiceReference entry={entry} />
+      <div>{scope.map((item,i)=><details key={item.title} open={i===0} name={"scope-"+entry.slug}>
+        <summary><span>0{i+1}</span>{item.title}</summary><Paragraphs text={item.body}/>
+      </details>)}</div>
+    </div>
+  </section>;
+  const context=<section className={s.context}><div className={s.shell}>
+    <strong>{fact[0]}</strong><div><p>{fact[1]}</p><a href={fact[3]}>{fact[2]} ↗</a></div>
+    <h3>{fact[4]}</h3>
+  </div></section>;
+  const story=<Walkthrough key={entry.path} example={example} division={division}/>;
+  const model=<Model plan={plan} division={division}/>;
+  const brief=<section id="brief" className={s.shell}><Brief key={entry.path} division={division} title={title} plan={plan}/></section>;
+  return <article className={s.page} data-team={division}>
+    <StructuredService entry={entry} description={description}/>
+    {hero}
+    {talent ? <>{story}{services}{context}{model}{brief}</> :
+      tech ? <>{model}{services}{story}{brief}{context}</> :
+      <>{context}{services}{brief}{story}{model}</>}
+    {article ? <>
+      <section className={s.guide} id="delivery"><div className={s.shell}>
+        <div><small>FyerX {team}</small><h2>{talent?"A hiring manager’s guide":tech?"Delivery in detail":"The campaign playbook"}</h2>
+          <Paragraphs text={article.sections[talent?3:0].body}/>
+          <ServiceReference entry={entry}/>
         </div>
-      </div>
-    </div></div>
-    <section className={styles.decisions}><div className={styles.shell}>
-      <h2>Planning your engagement</h2>
-      {decisions.map(section => <div className={styles.decision} key={section.id} id={section.id}>
-        <h3>{section.title}</h3><div><Paragraphs text={section.body}/></div>
-      </div>)}
-    </div></section>
-    <section className={styles.faq} id="questions"><div className={styles.shell}><div className={styles.faqGrid}>
-      <div><h2>Frequently asked questions</h2><p>{entry.label}</p></div>
-      <div>{article.faqs.map(item => <details key={item.question}><summary>{item.question}</summary><Paragraphs text={item.answer}/></details>)}</div>
-    </div></div></section>
-    <section className={styles.related} id="related"><div className={styles.shell}>
-      <h2>Related {division} services</h2><div className={styles.linkGrid}>
-      {related.map(link => <Link key={link.path} href={link.path}><BrandLogo label={link.label} size={38}>{link.image && <img src={link.image} alt="" width="38" height="38" loading="lazy"/>}</BrandLogo>{link.label}</Link>)}
-      <Link href={`/${division}`}>Explore FyerX {team}</Link></div>
-    </div></section>
-    <section className={styles.closing}><div className={styles.shell}>
-      <h2>Talk to FyerX about {entry.label}</h2><Link className={styles.button} href={enquire}>Contact {team}</Link>
+        <div>
+          {(talent?chapters.slice(1):chapters).map((chapter,i)=><details key={chapter.title} id={"section-"+(i+(talent?5:6))}>
+            <summary>{chapter.title}</summary>
+            <Paragraphs text={chapter.body}/>
+          </details>)}
+        </div>
+      </div></section>
+      <section className={s.faq} id="questions"><div className={s.shell}>
+        <h2>Frequently asked questions</h2>
+        <div>{article.faqs.map(item=><details key={item.question}>
+          <summary>{item.question}</summary><Paragraphs text={item.answer}/>
+        </details>)}</div>
+      </div></section>
+    </> : <ApprovedServiceNow/>}
+    <section className={s.related} id="related"><div className={s.shell}>
+      <h2>Related {division} services</h2>
+      {related.map(item=><Link key={item.path} href={item.path}>{item.label}<ArrowUpRight/></Link>)}
+      <Link className={s.cta} href={`/contact?form=${division}&brief=${encodeURIComponent(title)}`}>Contact {team} <ArrowUpRight/></Link>
     </div></section>
   </article>;
 }

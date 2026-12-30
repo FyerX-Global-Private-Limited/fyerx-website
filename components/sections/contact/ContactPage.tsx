@@ -180,7 +180,7 @@ function ContactForm({
           <ContactEnquiryForm
             nameGridClassName="grid grid-cols-1 gap-3 sm:grid-cols-2"
             formKey={config.key}
-            initialMessage={locations ? "Project locations: "+locations : ""}
+            initialMessage={locations ? "Project locations: "+locations : params.get("brief")?.slice(0,400) ?? ""}
             onChoices={setChoices}
             submitLabel={config.key === "job" ? "Submit application" : "Send enquiry"}
             className="mt-5 flex min-w-0 flex-col gap-4"
