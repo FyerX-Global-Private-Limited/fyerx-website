@@ -29,7 +29,7 @@ export function Showcase({division, plan}: Props) {
     event.currentTarget.style.removeProperty("--x");
     event.currentTarget.style.removeProperty("--y");
   }}>
-    <div className={s.art} aria-hidden="true">
+    <div className={s.art} data-step={index} aria-hidden="true">
       {talent ? <>
         <img src="/service-2.webp" alt="" className={s.man}/>
         <img src="/service-1.webp" alt="" className={s.woman}/>
@@ -70,6 +70,8 @@ export function Model({division,plan}:Props) {
   const [rate,setRate]=useState(marketing ? 20 : talent ? 50 : 80);
   const count=Math.round(volume*rate/100);
   const actual=count/volume*100;
+  const alternateRate=rate<=90 ? rate+10 : rate-10;
+  const difference=Math.abs(Math.round(volume*alternateRate/100)-count);
   return <section className={s.model} id="model">
     <div className={s.shell}>
       <div>
@@ -79,14 +81,15 @@ export function Model({division,plan}:Props) {
         <label>{plan.input}<b>{volume.toLocaleString("en-US")}</b>
           <input type="range" min="10" max={talent?200:1000} step="10" value={volume} onChange={e=>setVolume(Number(e.target.value))}/>
         </label>
-        <label>Share meeting the target<b>{rate}%</b>
-          <input type="range" min="0" max="100" step="5" value={rate} onChange={e=>setRate(Number(e.target.value))}/>
+        <label>Target share<b>{rate}%</b>
+          <input type="range" min="0" max="100" step="5" aria-valuetext={rate+" percent"} value={rate} onChange={e=>setRate(Number(e.target.value))}/>
         </label>
+        <span className={s.change}>At {alternateRate}%, you’d see {difference} {alternateRate>rate?"more":"fewer"} for the same volume.</span>
       </div>
       <div className={s.chart}>
         {marketing ? <div aria-hidden="true" className={s.ring} style={{background:"conic-gradient(var(--signal) "+actual+"%, #ffffff25 0)"}}/> :
           talent ? <div className={s.dots} aria-hidden="true">{Array.from({length:50},(_,i)=>
-            <i key={i} style={{opacity:i<Math.round(actual/2)?1:.16,transitionDelay:i*5+"ms"}}/>)}</div> :
+            <i key={i} style={{opacity:Math.max(.16,Math.min(1,actual/2-i)),transitionDelay:i*5+"ms"}}/>)}</div> :
           <div className={s.meter} aria-hidden="true"><div style={{width:actual+"%"}}/></div>}
         <div aria-live="polite" aria-atomic="true"><strong key={count}>{count}</strong> of {volume}<p>{plan.result}</p></div>
         <span>{volume-count} remaining · Rounded to whole units</span>
@@ -100,9 +103,9 @@ type Example = { title:string; input:string; decision:string; output:string };
 export function Walkthrough({example, division}:{example:Example; division:ServiceDivision}) {
   const [step,setStep]=useState(0);
   const labels = {
-    marketing:["The brief","The campaign decision","The handoff"],
-    talent:["The requirement","How we screen","What you receive"],
-    technology:["The failure point","Engineering decision","Delivery"]
+    marketing:["The brief","Our approach","The handoff"],
+    talent:["The requirement","Our approach","What you receive"],
+    technology:["Starting point","Engineering decision","Delivery"]
   }[division];
   const descriptions=[example.input,example.decision,example.output];
   return <section className={s.story} id="example">

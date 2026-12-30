@@ -109,7 +109,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
   const chapters=article?.sections.slice(end) ?? [];
   const fact={
     marketing:["10","ways to interact with suppliers, on average, across a B2B buying journey.","McKinsey · B2B Pulse 2024","https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/five-fundamental-truths-how-b2b-winners-keep-growing","Which touchpoint actually moves a buyer to the next step?"],
-    technology:["76%","of technology professionals in the DORA research used AI in their daily work.","Google Cloud · DORA 2024","https://cloud.google.com/blog/products/ai-machine-learning/sharing-new-dora-research-for-gen-ai-in-software-development","Where would you still require a human sign-off?"],
+    technology:["76%","of technology professionals in the DORA research used AI in their daily work.","Google Cloud · DORA 2025","https://cloud.google.com/blog/products/ai-machine-learning/sharing-new-dora-research-for-gen-ai-in-software-development","Where would you still require a human sign-off?"],
     talent:["39%","of existing skills could change or become outdated by 2030, according to employers surveyed in 2025.","World Economic Forum · Future of Jobs 2025","https://www.weforum.org/publications/the-future-of-jobs-report-2025/","Which skills must a new hire bring on day one?"]
   }[division];
   const hero=<header className={s.hero}>
@@ -127,7 +127,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
   const services=article && <section className={s.scope} id="service-scope">
     <div className={s.shell}>
       <div><small>{entry.label}</small>
-        <h2>{talent?"Where we can help":tech?"Inside the implementation":"What we work on"}</h2>
+        <h2>{talent?"Where we can help":tech?"How FyerX can help":"What we work on"}</h2>
         <p>{article.intro}</p>
       </div>
       <div>{scope.map((item,i)=><details key={item.title} open={i===0} name={"scope-"+entry.slug}>
@@ -150,12 +150,12 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
       <>{context}{services}{brief}{story}{model}</>}
     {article ? <>
       <section className={s.guide} id="delivery"><div className={s.shell}>
-        <div><small>FyerX {team}</small><h2>{talent?"A hiring manager’s guide":tech?"Delivery in detail":"The campaign playbook"}</h2>
+        <div><small>FyerX {team}</small><h2>{talent?"A hiring manager’s guide":tech?"Delivery in detail":"Marketing decisions in detail"}</h2>
           <Paragraphs text={article.sections[talent?3:0].body}/>
           <ServiceReference entry={entry}/>
         </div>
         <div>
-          {(talent?chapters.slice(1):chapters).map((chapter,i)=><details key={chapter.title} id={"section-"+(i+(talent?5:6))}>
+          {(talent?chapters.slice(1):chapters).map((chapter,i)=><details key={chapter.title} open={i===0} id={"section-"+(i+(talent?5:6))}>
             <summary>{chapter.title}</summary>
             <Paragraphs text={chapter.body}/>
           </details>)}

@@ -1,6 +1,7 @@
+:global(main.home-main):has(> .page) { padding:0; gap:0 }
 .page {
   --deep:#754200; --signal:#ffcc00; --pale:#fff6cf; --ink:#1c170e; --night:#221c13;
-  color:var(--ink); background:white; overflow:clip; font-family:Arial,sans-serif;
+  color:var(--ink); background:white; overflow:clip; font-family:var(--font-geist-sans,Arial),sans-serif;
 }
 .page[data-team=talent] {--deep:#006558;--signal:#67e6ba;--pale:#e6f6ee;--ink:#052e2b;--night:#033b36}
 .page[data-team=technology] {--deep:#26399e;--signal:#9bcaff;--pale:#edf4ff;--ink:#101939;--night:#05112e}
@@ -150,4 +151,18 @@
 @media(prefers-reduced-motion:reduce) {
   .page * {transition:none!important}
   .art {transform:none}
+}
+.art[data-step="1"] {rotate:-6deg;scale:.94}
+.art[data-step="2"] {rotate:4deg;scale:1.04}
+.art {transition:transform .6s, rotate .7s cubic-bezier(.2,.75,.25,1),scale .7s}
+@media(prefers-reduced-motion:reduce) {
+  .art[data-step] {rotate:none;scale:1;transition:none}
+}
+
+.shell .change {display:block;font-size:16px;line-height:1.45;color:var(--signal);margin-top:14px;min-height:3em}
+.lead h1 {hyphens:auto}
+@media(max-width:420px) {
+  .lead h1 {font-size:10vw}
+  .secondary {margin-left:8px;font-size:13px}
+  .shell .scene figcaption strong {font-size:15px}
 }
