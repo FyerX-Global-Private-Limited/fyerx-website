@@ -1,3 +1,4 @@
+import { RoleBuilder, Engineering } from "@/components/sections/division/Engineering";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HiringTimeline, Fields } from "@/components/sections/division/Signals";
 import Link from "next/link";
@@ -37,15 +38,9 @@ export default function TalentPage() {
       </div>
     </section>
     <StaffingLogos />
-    <section className={s.wrap+" "+s.editorial}>
-      <div><div className={s.eyebrow}>Role definition</div><h2>Start with the first assignment</h2>
-        <p>“Senior developer” leaves room for guesswork. “Move approvals from email into ServiceNow before quarter close” gives the interviewer a workflow to explore.</p>
-        <p>We agree on what the hire must own, what the team can teach and which decisions need a manager.</p>
-        <Link href="#contact" className={s.more}>Discuss a vacancy <ArrowRight /></Link>
-      </div>
-      <figure className={s.artwork}><Image src="/studio-5.webp" width={1152} height={768} alt="Architect walking a colleague through a design" unoptimized /></figure>
-    </section>
+    <RoleBuilder />
     <TalentDesk />
+    <Engineering page="talent" />
     <Fields page="talent" />
     <section className={s.guides}><div className={s.wrap}>
       <div className={s.eyebrow}>Hiring guides</div><h2>Choose the right technical profile</h2>
@@ -65,7 +60,7 @@ export default function TalentPage() {
       <div>
         <div className={s.eyebrow}>Recruitment process outsourcing</div>
         <h2>Find the delay in your hiring process.</h2>
-        <p>Select a milestone to see the elapsed time in this example. We track how long candidates spend at each stage and separate sourcing gaps from interview delays, compensation mismatches and offer withdrawals.</p>
+        <p>Select a milestone to see how much time to allow for each step. We track how long candidates spend at each stage and separate sourcing gaps from interview delays, compensation mismatches and offer withdrawals.</p>
         <Link className={s.more} href="/talent/services/rpo/end-to-end-rpo">Explore RPO <ArrowRight /></Link>
       </div>
     </section>
@@ -81,7 +76,7 @@ export default function TalentPage() {
       </div>
       <div className={s.clocks}>{["Bengaluru","London","New York"].map((city,i) =>
         <div key={city}><span>{city}</span><b>{["18:30","13:00","08:00"][i]}</b></div>)}
-        <small>Example meeting time · January, standard time</small>
+        <small>Meeting planner · January, standard time</small>
       </div>
     </section>
     <section className={c.frame}><small>Onboarding across time zones</small><h2>Plan the first handover.</h2><div className={c.split}><div><h3>Before the start date</h3><p>Name a reviewer in each location. Arrange access to a test environment and choose one task both teams can verify together.</p></div><div><h3>At the first review</h3><p>Ask the new hire to walk the receiving team through a change. Can the next shift reproduce the result, spot a failure and roll it back?</p></div></div></section>

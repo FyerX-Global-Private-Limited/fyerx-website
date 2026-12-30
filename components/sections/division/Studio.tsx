@@ -5,110 +5,6 @@ import { ArrowUpRight, Search, RotateCcw } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import c from "./Studio.module.css";
 
-const briefs = [
-  [
-    "Launch a product",
-    "CinePebble",
-    "3,400+",
-    "website pre-signups",
-    "115+ screens designed",
-    "cinepebble",
-    "A waitlist before opening night",
-    "We gave film fans a first look at the product and a reason to register before release. The sign-up page became the first test of demand.",
-    "strategy-consulting/go-to-market-strategy",
-  ],
-  [
-    "Build a pipeline",
-    "Sayyam",
-    "16",
-    "investor enquiries",
-    "18 first-page search terms",
-    "sayyam",
-    "From a search to an investor call",
-    "We built pages around the questions people ask before choosing a wealth adviser. Over six months, Sayyam could trace enquiries back to organic search.",
-    "demand-lead-generation/account-based-marketing",
-  ],
-  [
-    "Grow online sales",
-    "Adro",
-    "12×",
-    "return on Meta ad spend",
-    "7× return on Google ad spend",
-    "adro",
-    "Two channels, two buying moments",
-    "For Adro, social ads introduced the collection and search caught shoppers looking for it. We measured each channel against the orders it generated.",
-    "performance-marketing/landing-page-optimisation",
-  ],
-  [
-    "Reposition a brand",
-    "Workdayz",
-    "6",
-    "sub-brands united",
-    "40+ brand assets created",
-    "workdayz",
-    "One catalogue for six workwear brands",
-    "We gave each range a distinct identity and a common design system. Buyers could compare uniforms across industries in a single sales conversation.",
-    "brand-digital-experience/brand-strategy-identity",
-  ],
-];
-const colours = ["#ffd331", "#adf1de", "#ff9a78", "#c8b9ff"];
-export function CampaignDesk() {
-  const [i, set] = useState(0);
-  const [, name, value, unit, second, slug, title, body, path] = briefs[i];
-  return (
-    <section className={c.frame}>
-      <small>Campaign strategy</small>
-      <h2>Choose your brief.</h2>
-      <div className={c.tabs}>
-        {briefs.map(([text], j) => (
-          <button key={text} aria-pressed={i === j} onClick={() => set(j)}>
-            {text}
-          </button>
-        ))}
-      </div>
-      <div className={c.split} key={name}>
-        <Link
-          className={c.print}
-          style={{ background: colours[i] }}
-          href={"/marketing/case-studies/" + slug}
-        >
-          <svg viewBox="0 0 400 400" aria-hidden="true">
-            {Array.from({ length: [34, 16, 12, 6][i] }, (_, k) => (
-              <rect
-                key={k}
-                x="190"
-                y="14"
-                width={[13, 28, 42, 72][i]}
-                height={[118, 86, 123, 150][i]}
-                rx={i === 1 ? 13 : 3}
-                transform={
-                  "rotate(" + k * (360 / [34, 16, 12, 6][i]) + " 200 200)"
-                }
-                fill={["#ff7026", "#008d77", "#e13e18", "#7853ef"][i]}
-              />
-            ))}
-          </svg>
-          <small>{name} ↗</small>
-          <strong>{value}</strong>
-          {unit}
-          <hr />
-          {second}
-          <small className={c.key}>
-            1 ray ={" "}
-            {["100 sign-ups", "1 enquiry", "1× Meta return", "1 sub-brand"][i]}
-          </small>
-        </Link>
-        <div>
-          <h3>{title}</h3>
-          <p>{body}</p>
-          <Link href={"/marketing/services/" + path}>
-            Explore the service <ArrowUpRight />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
 const plans = [
   [
     "Discovery",
@@ -237,7 +133,7 @@ export function Strategy() {
 const stages = [
   [
     "Search ad",
-    "A buyer requests a demo",
+    "A buyer requests a product walkthrough",
     "Save the search term, landing page and campaign with the enquiry. Match the email to existing records so one buyer counts once.",
   ],
   [
@@ -248,7 +144,7 @@ const stages = [
   [
     "CRM",
     "Sales qualifies the opportunity",
-    "Record the use case, next meeting and reasons for declining a lead. A booked demo alone doesn’t tell us whether the account fits.",
+    "Record the use case, next meeting and reasons for declining a lead. Ask which problem the buyer needs to solve before scheduling a call.",
   ],
   [
     "Media review",
@@ -265,8 +161,8 @@ export function Operations() {
   return (
     <section className={c.paper}>
       <div className={c.frame}>
-        <small>Marketing operations　 /　 Example journey</small>
-        <h2>Follow one demo request.</h2>
+        <small>Marketing operations　 /　 Lead tracking</small>
+        <h2>What happens after a buyer gets in touch?</h2>
         <div className={c.track}>
           {stages.map(([x], j) => (
             <button
@@ -324,7 +220,7 @@ export function Operations() {
                 close(4);
               }}
             >
-              <RotateCcw size={16} /> Reset example
+              <RotateCcw size={16} /> Restart journey
             </button>
           </div>
           <div className={c.result} aria-live="polite">

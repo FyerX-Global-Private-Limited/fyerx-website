@@ -4,18 +4,68 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef, type CSSProperties } from "react";
-import { ArrowRight, ArrowUpRight, Check, Factory, Ship, Globe2, Headphones, Cloud, Code2, ArrowDown, Clock } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ArrowLeft, Check, Factory, Ship, Globe2, Headphones, Cloud, Code2, ArrowDown, Clock } from "lucide-react";
 import s from "./home.module.css";
 
+import HeroMotion from "./HeroMotion";
 import Atlas from "./Atlas";
+
+const features = [
+  {
+    label: "Enterprise AI",
+    title: <>Enterprise AI<br />& IT services</>,
+    copy: "FyerX builds AI applications, implements ServiceNow and connects SAP with Salesforce. Our engineers can deliver your project or join your team.",
+    action: "Explore our services", href: "#services"
+  },
+  {
+    label: "Digital operations",
+    title: <>A shipment<br />changes course.</>,
+    copy: "See how a logistics team can connect carrier updates to customer orders and catch a delivery risk before the next dispatch.",
+    action: "Explore the scenario", href: "#industry"
+  },
+  {
+    label: "Global consulting",
+    title: <>Build your team<br />in India.</>,
+    copy: "Bring platform consultants and software engineers into your delivery team for a release, a migration or a long-term role.",
+    action: "Compare hiring options", href: "#consulting"
+  }
+];
 
 export function Opening({ children }: { children: React.ReactNode }) {
   const [panel, setPanel] = useState(0);
   return <>
-    <Atlas showLogistics={() => setPanel(scenarios.findIndex(item => item.image === "port"))} />
+    <Hero showLogistics={() => setPanel(scenarios.findIndex(item => item.image === "port"))} />
+    <Atlas />
     {children}
     <Industry panel={panel} setPanel={setPanel} />
   </>;
+}
+
+function Hero({ showLogistics }: { showLogistics: () => void }) {
+  const [index, select] = useState(0);
+  const item = features[index];
+  return <section aria-label="FyerX highlights" className={s.hero}>
+    <div className={s.stage} data-slide={index}>
+      <HeroMotion key={index} slide={index} />
+      <div className={s.wrap}>
+        <div key={item.label} className={s.lead} aria-live="polite">
+          <h1>{item.title}</h1>
+          <p>{item.copy}</p>
+          <a href={item.href} onClick={index === 1 ? showLogistics : undefined} className={s.cta}>{item.action}<ArrowRight /></a>
+        </div>
+      </div>
+
+    </div>
+    <div className={s.wrap + " " + s.controls}>
+      {features.map((feature, i) => <button key={feature.label} aria-pressed={i === index} onClick={() => select(i)}>
+        <span>0{i + 1}</span> {feature.label}
+      </button>)}
+      <div>
+        <button aria-label="Previous highlight" onClick={() => select((index + 2) % 3)}><ArrowLeft /></button>
+        <button aria-label="Next highlight" onClick={() => select((index + 1) % 3)}><ArrowRight /></button>
+      </div>
+    </div>
+  </section>;
 }
 
 const scenarios = [
@@ -213,7 +263,7 @@ export function Handover() {
     <div className={s.locations}>{offices.map(([name],i)=>
       <button key={name} aria-pressed={i===office} onClick={()=>select(i)}>{name}</button>)}</div>
     <div className={s.clocks} aria-live="polite" key={city}>
-      <div><Clock /> Bengaluru <strong>{localTime("Asia/Kolkata")}</strong></div>
+      <div><Clock /> India <strong>{localTime("Asia/Kolkata")}</strong></div>
       <div><Clock /> {city} <strong>{localTime(zone)}</strong></div>
       <p><b>Suggested handover today</b>{brief}</p>
     </div>

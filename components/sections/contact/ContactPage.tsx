@@ -126,7 +126,7 @@ function ContactHub({ onSelect }: { onSelect: (key: FormKey) => void }) {
         <div className={c.strip} aria-hidden="true">
           {FORM_ORDER.map(key => (
             <div key={key} data-open={key===preview}>
-              <Image src={FORM_CONFIG[key].image.src} alt="" fill sizes="(max-width: 750px) 55vw, 360px" />
+              <Image src={"/contact-"+key+".webp"} alt="" fill sizes="(max-width: 750px) 55vw, 360px" />
             </div>
           ))}
         </div>
@@ -155,62 +155,37 @@ function ContactForm({
   onBack: () => void;
 }) {
   const [choices, setChoices] = useState<string[]>([]);
-  const latest = choices.at(-1);
+  const params=useSearchParams();
+  const locations=config.key==="talent" ? params.get("locations")?.slice(0,600) : "";
+  const [,,title,description]=topics[config.key];
   return (
-    <section
-      id="contact-enquiry"
-      className={`w-full overflow-x-clip bg-white py-8 sm:py-12 md:py-14 ${sectionPad}`}
-    >
-      <div
-        className={`${containerCls} grid grid-cols-1 overflow-hidden rounded-2xl border border-[#e6e9ef] shadow-[0_12px_40px_rgba(11,46,89,0.06)] sm:rounded-[28px] sm:shadow-[0_20px_60px_rgba(11,46,89,0.08)] lg:grid-cols-2`}
-      >
-        <div className={c.form}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-[#3d4a5c] transition-colors hover:text-[#181b34]"
-            >
-              <ArrowLeftIcon />
-              Back
-            </button>
-
-            <span
-              className="inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold sm:px-3.5 sm:text-xs"
-              style={{ background: config.tint, color: config.onTint }}
-            >
-              <span className="shrink-0">{config.icon}</span>
-              <span className="truncate">{config.formHeader}</span>
-            </span>
+    <section id="contact-enquiry" className={c.enquiry} data-team={config.key}>
+      <div className={c.layout}>
+        <aside className={c.intro}>
+          <button type="button" onClick={onBack}><ArrowLeftIcon/> All enquiries</button>
+          <div className={c.headline}>
+            <small>{config.tabLabel}</small>
+            <h1>{title}</h1>
+            <p>{description}</p>
           </div>
-
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-[#3d4a5c]">
-            {topics[config.key][3]}
-          </p>
-
-          <div className="mt-5 border-t border-[#e6e9ef]" />
-
+          <div className={c.photo}>
+            <Image src={"/contact-"+config.key+".webp"} alt="" fill priority sizes="(min-width:900px) 480px, 100vw"/>
+          </div>
+          <div className={c.summary} aria-live="polite">
+            {choices.map(choice=><span key={choice}>{choice}</span>)}
+          </div>
+        </aside>
+        <div className={c.form}>
+          <h2>{config.key==="job"?"Your application":"Your details"}</h2>
           <ContactEnquiryForm
+            nameGridClassName="grid grid-cols-1 gap-3 sm:grid-cols-2"
             formKey={config.key}
+            initialMessage={locations ? "Project locations: "+locations : params.get("brief")?.slice(0,400) ?? ""}
             onChoices={setChoices}
             submitLabel={config.key === "job" ? "Submit application" : "Send enquiry"}
             className="mt-5 flex min-w-0 flex-col gap-4"
           />
         </div>
-
-        <aside className={c.portrait}>
-          <Image src={config.image.src} alt="" fill sizes="(min-width:1024px) 560px, 100vw" priority />
-          <div>
-            <h1>{topics[config.key][2]}</h1>
-            <div className={c.summary} key={latest ?? "team"}>
-              <span style={{background:config.tint,color:config.onTint}}>{config.icon}</span>
-              <div>
-                <small>{latest ? (config.key==="job" ? "Team interest" : "Your enquiry") : "FyerX Global"}</small>
-                <strong>{latest ?? config.tabLabel}{choices.length>1 && " +"+(choices.length-1)}</strong>
-              </div>
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
   );

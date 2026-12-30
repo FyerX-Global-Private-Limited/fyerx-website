@@ -5,10 +5,11 @@ import { Actions, Closing, Directory, divisionMetadata } from "@/components/sect
 import s from "@/components/sections/division/division.module.css";
 import { MARKETING_CASE_STUDIES as studies } from "@/data/marketing-case-studies";
 import { TRUSTBAR_LOGOS } from "@/lib/trustbar-logos";
-import { Pipeline, Audience, Creative } from "@/components/sections/division/Marketing";
+import { Pipeline, Audience } from "@/components/sections/division/Marketing";
 
-import {CampaignDesk, Operations, Strategy} from "@/components/sections/division/Studio";
-import c from "@/components/sections/division/Studio.module.css";
+import { CampaignDesk, Channels, Work, CreativeTest } from "@/components/sections/division/Showroom";
+import {Operations, Strategy} from "@/components/sections/division/Studio";
+
 export const generateMetadata = () => divisionMetadata("marketing");
 
 const questions = [
@@ -23,7 +24,7 @@ const questions = [
 export default function MarketingPage() {
   return <div className={s.division + " " + s.marketing}>
     <section className={s.poster}>
-      <Image priority src="/marketingpageimages/Hero Icon.webp" width={1726} height={320} alt="" />
+      <Channels />
       <h1>Make your brand <em>the one buyers remember.</em></h1>
       <p>FyerX is a digital marketing agency in Bangalore. We bring brand strategy, search, creative production and paid media together around the customers you want to win.</p>
       <Actions primary="Discuss a campaign" secondary="See our work" href="#work" />
@@ -44,15 +45,8 @@ export default function MarketingPage() {
     </div>
     <CampaignDesk />
     <Audience />
-    <Creative />
-    <section id="work" className={c.frame}>
-      <small>Selected work</small><h2>Campaigns in numbers.</h2>
-      {studies.slice(3,6).map((item,i)=><Link className={c.story} style={{background:["#ffe1d7","#dbeaff","#fff1b5"][i]}} key={item.slug} href={"/marketing/case-studies/"+item.slug}>
-        <Image src={item.imageSrc!} width={540} height={480} alt={item.clientName+" campaign"} />
-        <div><small>{item.clientName}</small><strong>{item.metrics[i===1?2:i===0?1:0].value}</strong>{item.metrics[i===1?2:i===0?1:0].label}<h3>{["Local search for car rentals across cities","Helping investors find a wealth adviser","Selling apparel through paid social"][i]}</h3><em>Read the case study ↗</em></div>
-      </Link>)}
-      <Link href="/marketing/case-studies">All marketing work ↗</Link>
-    </section>
+    <CreativeTest />
+    <Work />
     <Strategy />
     <Pipeline />
     <Operations />

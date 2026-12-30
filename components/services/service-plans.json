@@ -1,0 +1,672 @@
+{
+  "servicenow": {
+    "outputs": [
+      "Service catalogue",
+      "Assignment rules",
+      "Incident dashboard"
+    ],
+    "input": "Requests",
+    "result": "Routed correctly",
+    "hint": "Review transfers by queue before adding more routing rules."
+  },
+  "sap": {
+    "outputs": [
+      "Process fit report",
+      "Migration rehearsal",
+      "Cutover checklist"
+    ],
+    "input": "Invoice lines",
+    "result": "Reconciled lines",
+    "hint": "Trace unmatched lines back to the receipt and posting period."
+  },
+  "oracle-fusion": {
+    "outputs": [
+      "Role matrix",
+      "Import templates",
+      "Quarterly release tests"
+    ],
+    "input": "Imported records",
+    "result": "Validated records",
+    "hint": "Check rejected records by business unit and source code."
+  },
+  "salesforce": {
+    "outputs": [
+      "Object model",
+      "Lead routing flow",
+      "Admin playbook"
+    ],
+    "input": "New leads",
+    "result": "Assigned on time",
+    "hint": "Separate missing territory data from unavailable owners."
+  },
+  "microsoft-business-applications": {
+    "outputs": [
+      "Dataverse schema",
+      "Approval flow",
+      "Environment policy"
+    ],
+    "input": "Approvals",
+    "result": "Completed on time",
+    "hint": "Look for absent approvers and missing delegation rules."
+  },
+  "enterprise-automation-integration": {
+    "outputs": [
+      "API contract",
+      "Retry policy",
+      "Reconciliation report"
+    ],
+    "input": "Messages",
+    "result": "Confirmed deliveries",
+    "hint": "Compare unique transaction IDs before replaying failed calls."
+  },
+  "application-modernisation": {
+    "outputs": [
+      "Dependency map",
+      "Migration sequence",
+      "Rollback plan"
+    ],
+    "input": "User journeys",
+    "result": "Verified journeys",
+    "hint": "Keep the original path available until critical flows pass."
+  },
+  "connected-experiences": {
+    "outputs": [
+      "Journey map",
+      "Prototype",
+      "Cross-device test plan"
+    ],
+    "input": "Started journeys",
+    "result": "Completed journeys",
+    "hint": "Compare mobile sign-in failures with desktop exits."
+  },
+  "process-automation": {
+    "outputs": [
+      "Exception inventory",
+      "Workflow build",
+      "Operator guide"
+    ],
+    "input": "Requests",
+    "result": "Automated completions",
+    "hint": "Review recurring exceptions before automating the next step."
+  },
+  "delivery-foundations": {
+    "outputs": [
+      "Repository baseline",
+      "Build checks",
+      "Release runbook"
+    ],
+    "input": "Builds",
+    "result": "First-pass builds",
+    "hint": "Separate flaky tests from reproducible defects."
+  },
+  "data-engineering-platforms": {
+    "outputs": [
+      "Source contracts",
+      "Ingestion pipeline",
+      "Quality alerts"
+    ],
+    "input": "Data batches",
+    "result": "On-time batches",
+    "hint": "Trace late partitions before changing the refresh schedule."
+  },
+  "analytics-reporting": {
+    "outputs": [
+      "Metric dictionary",
+      "Semantic model",
+      "Dashboard suite"
+    ],
+    "input": "Reported metrics",
+    "result": "Reconciled metrics",
+    "hint": "Agree on date windows and filters before comparing totals."
+  },
+  "ai-enablement": {
+    "outputs": [
+      "Use-case shortlist",
+      "Evaluation set",
+      "Pilot assistant"
+    ],
+    "input": "Test prompts",
+    "result": "Accepted answers",
+    "hint": "Inspect wrong citations separately from incomplete answers."
+  },
+  "mlops": {
+    "outputs": [
+      "Model registry",
+      "Deployment pipeline",
+      "Drift monitors"
+    ],
+    "input": "Model versions",
+    "result": "Passed evaluations",
+    "hint": "Check underperforming segments before promoting a version."
+  },
+  "cloud-transformation": {
+    "outputs": [
+      "Workload inventory",
+      "Landing zone",
+      "Migration runbook"
+    ],
+    "input": "Workloads",
+    "result": "Ready to migrate",
+    "hint": "Verify restore tests, dependencies and owners for every wave."
+  },
+  "devops-ci-cd": {
+    "outputs": [
+      "Pipeline configuration",
+      "Release gates",
+      "Rollback rehearsal"
+    ],
+    "input": "Deployments",
+    "result": "Stable releases",
+    "hint": "Track releases that needed a fix or rollback within the same window."
+  },
+  "platform-engineering": {
+    "outputs": [
+      "Service templates",
+      "Developer portal",
+      "Support model"
+    ],
+    "input": "Environment requests",
+    "result": "Self-service setups",
+    "hint": "Inspect manual tickets to prioritise the next template."
+  },
+  "reliability-cost": {
+    "outputs": [
+      "Service objectives",
+      "Cost allocation",
+      "Incident runbook"
+    ],
+    "input": "Cloud resources",
+    "result": "Cost-tagged resources",
+    "hint": "Check high-spend assets first. A count alone can hide expensive gaps."
+  },
+  "strategy-roadmap": {
+    "outputs": [
+      "Current-state review",
+      "Investment priorities",
+      "Phased roadmap"
+    ],
+    "input": "Initiatives",
+    "result": "Funded initiatives",
+    "hint": "Check capacity and dependencies before fixing delivery dates."
+  },
+  "architecture-leadership": {
+    "outputs": [
+      "Architecture review",
+      "Decision records",
+      "Design standards"
+    ],
+    "input": "Design reviews",
+    "result": "Decisions signed off",
+    "hint": "Give each open decision an owner and an expiry date."
+  },
+  "vendor-platform-decisions": {
+    "outputs": [
+      "Requirements matrix",
+      "Demo scripts",
+      "Cost comparison"
+    ],
+    "input": "Mandatory criteria",
+    "result": "Verified criteria",
+    "hint": "Ask for a live demonstration of every critical requirement."
+  },
+  "transformation-planning": {
+    "outputs": [
+      "Readiness assessment",
+      "Workstream plan",
+      "Benefits register"
+    ],
+    "input": "Milestones",
+    "result": "On-track milestones",
+    "hint": "Review blocked dependencies on the critical path first."
+  },
+  "it-contract-staffing": {
+    "outputs": [
+      "Assignment brief",
+      "Screened shortlist",
+      "Joining checklist"
+    ],
+    "input": "Profiles reviewed",
+    "result": "Interview invitations",
+    "hint": "Check shift, rate and start date before sharing profiles with the panel."
+  },
+  "project-based-staffing": {
+    "outputs": [
+      "Skills matrix",
+      "Staffing schedule",
+      "Handover plan"
+    ],
+    "input": "Project roles",
+    "result": "Confirmed starts",
+    "hint": "Check whether a vacant role blocks the first milestone."
+  },
+  "high-volume-staffing": {
+    "outputs": [
+      "Demand forecast",
+      "Screening rubric",
+      "Intake tracker"
+    ],
+    "input": "Confirmed offers",
+    "result": "Day-one arrivals",
+    "hint": "Compare joining rates by location and shift before resizing a cohort."
+  },
+  "us-contract-staffing": {
+    "outputs": [
+      "Engagement brief",
+      "Availability checks",
+      "Submission tracker"
+    ],
+    "input": "Profiles reviewed",
+    "result": "Client interviews",
+    "hint": "Confirm working hours, location and engagement terms first."
+  },
+  "end-to-end-rpo": {
+    "outputs": [
+      "Recruitment playbook",
+      "Pipeline dashboard",
+      "Weekly hiring review"
+    ],
+    "input": "Open positions",
+    "result": "Filled positions",
+    "hint": "Split the remaining openings by stage and hiring manager."
+  },
+  "on-demand-rpo": {
+    "outputs": [
+      "Capacity plan",
+      "Sourcing sprint",
+      "Recruiter handover"
+    ],
+    "input": "People contacted",
+    "result": "Interested candidates",
+    "hint": "Review replies by role family before adding recruiter hours."
+  },
+  "enterprise-rpo": {
+    "outputs": [
+      "Recruiting governance",
+      "Regional scorecards",
+      "Escalation process"
+    ],
+    "input": "Requisitions",
+    "result": "Within agreed timeline",
+    "hint": "Compare like-for-like roles across regions."
+  },
+  "permanent-hiring": {
+    "outputs": [
+      "Success profile",
+      "Interview shortlist",
+      "Offer coordination"
+    ],
+    "input": "Offers made",
+    "result": "Accepted offers",
+    "hint": "Review compensation, notice periods and competing offers."
+  },
+  "executive-search": {
+    "outputs": [
+      "Leadership mandate",
+      "Market map",
+      "Candidate dossiers"
+    ],
+    "input": "Leaders approached",
+    "result": "Confidential discussions",
+    "hint": "Revisit the mandate if relevant leaders decline for the same reason."
+  },
+  "software-development-roles": {
+    "outputs": [
+      "Engineering brief",
+      "Work sample rubric",
+      "Developer shortlist"
+    ],
+    "input": "Developers screened",
+    "result": "Technical interviews",
+    "hint": "Compare the work sample with the first production task."
+  },
+  "servicenow-enterprise-platform-talent": {
+    "outputs": [
+      "Module requirements",
+      "Implementation evidence",
+      "Consultant shortlist"
+    ],
+    "input": "Consultants screened",
+    "result": "Module matches",
+    "hint": "Ask which changes each person delivered and supported personally."
+  },
+  "data-ai-talent": {
+    "outputs": [
+      "Role scorecard",
+      "Portfolio review",
+      "Specialist shortlist"
+    ],
+    "input": "Applicants reviewed",
+    "result": "Relevant project examples",
+    "hint": "Distinguish research work from maintaining a deployed model."
+  },
+  "devops-cloud-talent": {
+    "outputs": [
+      "On-call brief",
+      "Incident interview",
+      "Engineer shortlist"
+    ],
+    "input": "Engineers screened",
+    "result": "Panel interviews",
+    "hint": "Check direct incident ownership and the expected support rota."
+  },
+  "hiring-assessments": {
+    "outputs": [
+      "Job simulation",
+      "Scoring guide",
+      "Panel calibration"
+    ],
+    "input": "Assessments",
+    "result": "Panel agreement",
+    "hint": "Compare conflicting scores against the same work sample."
+  },
+  "background-verification": {
+    "outputs": [
+      "Consent checklist",
+      "Verification tracker",
+      "Exception summary"
+    ],
+    "input": "Candidate files",
+    "result": "Completed checks",
+    "hint": "Separate pending information from incomplete verification."
+  },
+  "compensation-benchmarking": {
+    "outputs": [
+      "Role levelling",
+      "Pay band analysis",
+      "Offer scenarios"
+    ],
+    "input": "Roles sampled",
+    "result": "Comparable roles",
+    "hint": "Compare scope, geography and fixed pay on the same basis."
+  },
+  "remote-team-building": {
+    "outputs": [
+      "Team structure",
+      "Overlap schedule",
+      "Onboarding plan"
+    ],
+    "input": "Team members",
+    "result": "Ready for day one",
+    "hint": "Check device delivery and system access before the start date."
+  },
+  "cross-border-compliance-support": {
+    "outputs": [
+      "Country checklist",
+      "Review ownership",
+      "Document tracker"
+    ],
+    "input": "Engagement files",
+    "result": "Ready for review",
+    "hint": "Identify outstanding documents before sending the file for local review."
+  },
+  "go-to-market-strategy": {
+    "outputs": [
+      "Buyer segment scorecard",
+      "Launch offer brief",
+      "Channel test plan"
+    ],
+    "input": "Target accounts",
+    "result": "Discovery calls",
+    "hint": "Compare calls by buyer segment before expanding the launch."
+  },
+  "icp-buyer-personas": {
+    "outputs": [
+      "Account criteria",
+      "Buyer interviews",
+      "Persona profiles"
+    ],
+    "input": "Accounts sampled",
+    "result": "Ideal customer matches",
+    "hint": "Test the criteria against recent wins and losses."
+  },
+  "marketing-audits": {
+    "outputs": [
+      "Channel inventory",
+      "Tracking audit",
+      "Prioritised fixes"
+    ],
+    "input": "Campaigns reviewed",
+    "result": "Traceable campaigns",
+    "hint": "Repair missing source data before comparing spend."
+  },
+  "competitive-positioning": {
+    "outputs": [
+      "Competitor comparison",
+      "Messaging framework",
+      "Sales battlecard"
+    ],
+    "input": "Deals reviewed",
+    "result": "Wins",
+    "hint": "Group losses by alternative, including the decision to defer."
+  },
+  "account-based-marketing": {
+    "outputs": [
+      "Named account list",
+      "Buying group map",
+      "Account sequences"
+    ],
+    "input": "Target accounts",
+    "result": "Engaged accounts",
+    "hint": "Count an account once even if several people respond."
+  },
+  "linkedin-lead-generation": {
+    "outputs": [
+      "Audience filters",
+      "Outreach copy",
+      "Response tracker"
+    ],
+    "input": "Contacts reached",
+    "result": "Positive replies",
+    "hint": "Compare seniority and function across replies."
+  },
+  "outbound-outreach": {
+    "outputs": [
+      "Prospect segments",
+      "Email sequences",
+      "Reply routing"
+    ],
+    "input": "Delivered emails",
+    "result": "Interested replies",
+    "hint": "Exclude automated responses and opt-outs."
+  },
+  "landing-pages-nurture": {
+    "outputs": [
+      "Landing page",
+      "Follow-up sequence",
+      "Lead scoring rules"
+    ],
+    "input": "Form submissions",
+    "result": "Booked meetings",
+    "hint": "Check how long qualified leads wait for a response."
+  },
+  "attribution-pipeline-reporting": {
+    "outputs": [
+      "Source taxonomy",
+      "CRM field mapping",
+      "Pipeline report"
+    ],
+    "input": "Opportunities",
+    "result": "Known acquisition source",
+    "hint": "Review missing campaign IDs before assigning revenue."
+  },
+  "seo": {
+    "outputs": [
+      "Technical crawl",
+      "Keyword map",
+      "Content briefs"
+    ],
+    "input": "Priority URLs",
+    "result": "Indexed pages",
+    "hint": "Inspect canonical tags and internal links on excluded pages."
+  },
+  "aeo": {
+    "outputs": [
+      "Question inventory",
+      "Answer blocks",
+      "Citation audit"
+    ],
+    "input": "Buyer questions",
+    "result": "Verified answers",
+    "hint": "Check whether a reader can verify each answer on the page."
+  },
+  "geo": {
+    "outputs": [
+      "Prompt set",
+      "Source gap analysis",
+      "Visibility report"
+    ],
+    "input": "Test responses",
+    "result": "Brand mentions",
+    "hint": "Keep prompts and model versions consistent across comparison runs."
+  },
+  "local-seo": {
+    "outputs": [
+      "Profile audit",
+      "Location pages",
+      "Review workflow"
+    ],
+    "input": "Profile interactions",
+    "result": "Phone clicks",
+    "hint": "Check call logs before counting clicks as enquiries."
+  },
+  "lead-operations-automation": {
+    "outputs": [
+      "Routing logic",
+      "Workflow rules",
+      "Response dashboard"
+    ],
+    "input": "Incoming leads",
+    "result": "On-time follow-ups",
+    "hint": "Find unassigned leads before changing the response target."
+  },
+  "ai-content-operations": {
+    "outputs": [
+      "Editorial workflow",
+      "Prompt library",
+      "Fact-check checklist"
+    ],
+    "input": "Drafts reviewed",
+    "result": "First-pass approvals",
+    "hint": "Track which claims editors have to rewrite."
+  },
+  "reporting-spend-guardrails": {
+    "outputs": [
+      "Budget rules",
+      "Pacing dashboard",
+      "Escalation alerts"
+    ],
+    "input": "Ad campaigns",
+    "result": "Within budget plan",
+    "hint": "Inspect spend by campaign before shifting budget."
+  },
+  "conversational-ai": {
+    "outputs": [
+      "Conversation flows",
+      "Knowledge base",
+      "Agent handoff"
+    ],
+    "input": "Conversations",
+    "result": "Resolved enquiries",
+    "hint": "Check repeat contacts before counting a chat as resolved."
+  },
+  "crm-integration": {
+    "outputs": [
+      "Field mapping",
+      "Sync workflow",
+      "Duplicate rules"
+    ],
+    "input": "Submitted records",
+    "result": "Synced records",
+    "hint": "Compare unique IDs across both systems."
+  },
+  "paid-search": {
+    "outputs": [
+      "Query research",
+      "Ad groups",
+      "Conversion tracking"
+    ],
+    "input": "Ad clicks",
+    "result": "Qualified enquiries",
+    "hint": "Review actual search terms against enquiries accepted by sales."
+  },
+  "paid-social": {
+    "outputs": [
+      "Creative concepts",
+      "Audience tests",
+      "Spend report"
+    ],
+    "input": "Landing page visits",
+    "result": "Purchases",
+    "hint": "Compare acquisition cost with the margin on each order."
+  },
+  "landing-page-optimisation": {
+    "outputs": [
+      "Page assessment",
+      "Test variants",
+      "Experiment report"
+    ],
+    "input": "Unique visitors",
+    "result": "Completed forms",
+    "hint": "Keep audience and traffic source consistent across variants."
+  },
+  "analytics-roi-tracking": {
+    "outputs": [
+      "Event plan",
+      "Tracking setup",
+      "Revenue dashboard"
+    ],
+    "input": "Orders",
+    "result": "Attributed orders",
+    "hint": "Reconcile refunds before reporting net revenue."
+  },
+  "brand-strategy-identity": {
+    "outputs": [
+      "Brand positioning",
+      "Visual identity",
+      "Usage guidelines"
+    ],
+    "input": "Assets reviewed",
+    "result": "On-brand assets",
+    "hint": "Look for recurring typography or colour issues across teams."
+  },
+  "website-ux-design": {
+    "outputs": [
+      "Site architecture",
+      "Interactive prototype",
+      "Design system"
+    ],
+    "input": "Usability tasks",
+    "result": "Completed tasks",
+    "hint": "Watch where participants hesitate before changing the page."
+  },
+  "social-media-management": {
+    "outputs": [
+      "Content calendar",
+      "Social assets",
+      "Community playbook"
+    ],
+    "input": "Incoming questions",
+    "result": "Replies within target",
+    "hint": "Check response times during weekends and launches."
+  },
+  "content-strategy-production": {
+    "outputs": [
+      "Topic map",
+      "Editorial calendar",
+      "Published assets"
+    ],
+    "input": "Articles reviewed",
+    "result": "Articles driving enquiries",
+    "hint": "Check assisted journeys before retiring an article."
+  },
+  "video-production": {
+    "outputs": [
+      "Storyboard",
+      "Edited master",
+      "Channel cutdowns"
+    ],
+    "input": "Video starts",
+    "result": "Completed views",
+    "hint": "Look for exits before the product demonstration."
+  }
+}

@@ -2,7 +2,6 @@
 
 import { Demand } from "./Signals";
 import { useState } from "react";
-import { PublicImage as Image } from "@/components/ui/PublicImage";
 import s from "./division.module.css";
 
 export function Pipeline() {
@@ -43,22 +42,6 @@ export function Audience() {
           <button key={name} aria-pressed={index===i} onClick={()=>set(i)}>{name}</button>)}</div>
       </div>
       <article key={question} aria-live="polite"><h3>“{question}”</h3><p>{answer}</p><strong>{asset}</strong></article>
-    </div>
-  </section>;
-}
-
-export function Creative() {
-  const [variant,set] = useState(0);
-  return <section className={s.wrap+" "+s.editorial}>
-    <div className={s.ad} key={variant} data-version={variant}>
-      <Image src="/studio-0.webp" alt="" width={1152} height={768} unoptimized />
-      <strong>{variant ? "Your commute, on mute." : "Meet the new headphones."}</strong>
-    </div>
-    <div><div className={s.eyebrow}>Creative testing</div>
-      <h2>What makes a buyer stop scrolling?</h2>
-      <p>Try two headlines for the same product. Keep the audience, offer and landing page fixed, then compare purchases per visit before choosing a winner.</p>
-      <div className={s.tabs}>{["Product first","Benefit first"].map((name,i)=>
-        <button key={name} aria-pressed={variant===i} onClick={()=>set(i)}>{name}</button>)}</div>
     </div>
   </section>;
 }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {useState} from "react";
-import {ArrowUpRight, FileCheck2, ShieldCheck, Building2, Fingerprint, ArrowRight, FileSearch, Server} from "lucide-react";
+import {ArrowUpRight, FileCheck2, ShieldCheck, Building2, Fingerprint, ArrowRight, FileSearch} from "lucide-react";
 import {BrandLogo} from "@/components/ui/BrandLogo";
 import s from "./HomeWork.module.css";
 
@@ -67,34 +67,6 @@ export function VendorRisk() {
   </section>;
 }
 
-const traffic = [
-  ["Before migration","The current app still serves every customer. We replay recent orders in the cloud and compare the totals."],
-  ["First release","A small group uses the new service. If payment errors rise, the team can send that traffic back to the original app."],
-  ["After cutover","The cloud service takes all new orders. We reconcile the final transactions before retiring the old environment."]
-];
-
-export function CloudMove() {
-  const [step,setStep]=useState(1);
-  const share=[0,10,100][step];
-  return <section className={s.cloud}>
-    <div className={s.frame}>
-      <div className={s.copy}>
-        <small>Cloud migration services</small>
-        <h2>Move checkout to the cloud <em>in stages.</em></h2>
-        <p>What happens to orders already in progress? Our engineers test the handover between your current application and its replacement before moving customers across.</p>
-        <Link href="/technology/case-studies/cloud-migration-with-release-discipline">Read the cloud migration case study <ArrowUpRight/></Link>
-      </div>
-      <div className={s.traffic}>
-        <div className={s.line}><Server/> <b>Checkout traffic</b></div>
-        <div className={s.meter}><div style={{width:(100-share)+"%"}}/></div>
-        <div className={s.line}><div>Current app<strong>{100-share}%</strong></div><div>Cloud app<strong>{share}%</strong></div></div>
-        <div className={s.options}>{traffic.map(([title],i)=><button key={title} onClick={()=>setStep(i)} aria-pressed={step===i}>{title}</button>)}</div>
-        <p key={step} aria-live="polite">{traffic[step][1]}</p>
-      </div>
-    </div>
-  </section>;
-}
-
 const models=[
   {name:"Permanent hiring",heading:"A ServiceNow lead for your own team",copy:"Your next hire will own the platform after the implementation partner leaves. We ask candidates to walk through an upgrade they led, the customisations they removed and what they kept.",image:"enterprise-strategy",term:"Direct hire",tool:"ServiceNow",path:"permanent-recruitment"},
   {name:"Contract staffing",heading:"An SAP specialist for cutover weekend",copy:"You need someone who can reconcile opening balances and handle posting errors before the first shift. We check the SAP modules they used, their cutover experience and weekend availability.",image:"offshore/33",term:"Fixed assignment",tool:"SAP",path:"contract-staffing"},
@@ -136,7 +108,7 @@ export function Specialists(){
       <div className={s.copy}>
         <small>Offshore IT staffing</small>
         <h2>Who do you need <em>on the team?</em></h2>
-        <p>Our Bengaluru recruiters work with companies in India, the US, the UK and Europe. We use questions from your project to screen specialists, then confirm notice periods and working hours.</p>
+        <p>Our recruiters work with companies in India, the US, the UK and Europe. We use questions from your project to screen specialists, then confirm notice periods and working hours.</p>
         <Link href="/network">Browse the talent network <ArrowUpRight/></Link>
       </div>
       <div className={s.list}>{teams.map(([name,tool,slug,question],i)=>

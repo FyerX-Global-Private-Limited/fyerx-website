@@ -1,4 +1,6 @@
-import { InvoiceFlow, Fields } from "@/components/sections/division/Signals";
+import { Routing } from "./Routing";
+import { Engineering } from "@/components/sections/division/Engineering";
+import { Fields } from "@/components/sections/division/Signals";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, BrainCircuit, Workflow, Database, Boxes, CloudCog, Route, Plus } from "lucide-react";
@@ -14,7 +16,7 @@ import TestimonialsCTA from "@/components/sections/main/TestimonialsCTA";
 import { StaffingLogos } from "./(main)/network/Showcase";
 import { metadataForPath } from "@/lib/seo";
 import { Opening, BlueprintLibrary, StartingPoint, Systems, Handover } from "./HomeStudio";
-import { InvoiceMatch, VendorRisk, CloudMove, Hiring, Specialists } from "./HomeWork";
+import { InvoiceMatch, VendorRisk, Hiring, Specialists } from "./HomeWork";
 import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
 import s from "./home.module.css";
 
@@ -162,10 +164,11 @@ export default async function Home() {
         <Services />
       </Opening>
       <Systems />
+      <Engineering page="home" />
       <VendorRisk />
       <InvoiceMatch />
-      <InvoiceFlow />
-      <CloudMove />
+      <Routing />
+      <Routing cloud />
       <Blueprints />
       <Fields page="home" />
       <Hiring />

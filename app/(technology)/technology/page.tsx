@@ -1,12 +1,12 @@
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { Fields } from "@/components/sections/division/Signals";
+import { Engineering, Scope, Stack } from "@/components/sections/division/Engineering";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { PublicImage as Image } from "@/components/ui/PublicImage";
 import { Actions, Closing, Directory, divisionMetadata } from "@/components/sections/division/Shared";
 import s from "@/components/sections/division/division.module.css";
 import { TECH_FAQS, TECH_PRIORITY_CARDS } from "@/data/technology-home";
-import { TECHNOLOGY_CASE_STUDIES } from "@/data/technology-case-studies";
+
 import { Trace, Readiness, Architecture, Evaluation, UnitCost } from "@/components/sections/division/Technology";
 
 export const generateMetadata = () => divisionMetadata("technology");
@@ -37,7 +37,7 @@ export default function TechnologyPage() {
         <p>FyerX connects enterprise applications, modernises cloud infrastructure and builds AI into the daily work of finance, service and operations teams.</p>
         <Actions primary="Discuss a project" secondary="Explore services" href="#priorities" />
       </div>
-      <Image src="/updatedmainpage/Technology.webp" width={1528} height={1280} alt="Enterprise applications, cloud services and data engineering" priority />
+      <Stack />
     </section>
     <Trace />
     <section id="priorities" className={s.block + " " + s.wrap}>
@@ -61,7 +61,7 @@ export default function TechnologyPage() {
       </div>
     </section>
     <Architecture />
-    <Fields page="technology" />
+    <Engineering page="technology" />
     <Evaluation />
     <Readiness />
     <section id="approach" className={s.flow}>
@@ -74,18 +74,7 @@ export default function TechnologyPage() {
         </ol>
       </div>
     </section>
-    <section className={s.wrap + " " + s.editorial}>
-      <Image src="/contact/contact-technology.webp" width={600} height={750} alt="Technology team reviewing a delivery plan" />
-      <div>
-        <div className={s.eyebrow}>Delivery blueprints</div>
-        <h2>What goes into a statement of work?</h2>
-        <p>Use these project blueprints to compare scope, responsibilities and expected outputs with your own brief.</p>
-        {TECHNOLOGY_CASE_STUDIES.map(item => <Link className={s.file} key={item.slug} href={"/technology/case-studies/" + item.slug}>
-          {item.title}<ArrowUpRight />
-        </Link>)}
-        <Link className={s.more} href="/technology/case-studies">All blueprints <ArrowRight /></Link>
-      </div>
-    </section>
+    <Scope />
     <section className={s.recovery}>
       <Image src="/studio-6.webp" width={1152} height={768} unoptimized alt="Cloud infrastructure in a data centre" />
       <div className={s.wrap}><div className={s.eyebrow}>Incident recovery</div><h2>Can the team restore service without losing an order?</h2>
