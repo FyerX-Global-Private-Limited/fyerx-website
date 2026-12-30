@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { BriefContext } from "./FieldGuide";
+import { useContext, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus } from "lucide-react";
 import type { ServiceDivision } from "@/lib/service-articles";
 import s from "./studio.module.css";
@@ -45,12 +46,11 @@ export function Showcase({division, plan}: Props) {
   </figure>;
 }
 
-export function Brief({division, plan, title}: Props & {title:string}) {
-  const [chosen, setChosen] = useState<string[]>([]);
-  const message = [title,...chosen].join(" — ");
+export function Brief({plan}: Props) {
+  const [chosen, setChosen] = useContext(BriefContext);
   return <div className={s.brief}>
     <div><small>Scope your enquiry</small><h2>What would you like FyerX to deliver?</h2>
-    <p>Choose any starting points. You can edit the brief on the next page.</p></div>
+    <p>Choose any starting points. Your choices will appear in the enquiry form below.</p></div>
     <div>
       {plan.outputs.map(item=>{
         const included=chosen.includes(item);
@@ -58,7 +58,7 @@ export function Brief({division, plan, title}: Props & {title:string}) {
           {item}{included ? <Check/> : <Plus/>}
         </button>;
       })}
-      <a className={s.cta} href={`/contact?form=${division}&brief=${encodeURIComponent(message)}`}>Discuss {chosen.length ? "my brief" : "the scope"} <ArrowRight/></a>
+      <a className={s.cta} href="#enquiry">Discuss {chosen.length ? "my brief" : "the scope"} <ArrowRight/></a>
     </div>
   </div>;
 }

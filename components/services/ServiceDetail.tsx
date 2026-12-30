@@ -10,6 +10,8 @@ import searchMetadata from "@/data/service-search-metadata.json";
 import { buildMetadata } from "@/lib/seo";
 import { ServiceReference } from "./ServiceReference";
 import ApprovedServiceNow from "./ApprovedServiceNow";
+import { BriefProvider, Comparison, Readiness, Review, DivisionLink, Enquiry } from "./FieldGuide";
+import notes from "./field-notes.json";
 import plans from "./service-plans.json";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 import { Brief, Model, Showcase, Walkthrough } from "./ServiceStudio";
@@ -69,7 +71,8 @@ function StructuredService({entry, description}: {entry: ServiceEntry; descripti
     "@context": "https://schema.org",
     "@graph": [
       {"@type": "Service", "@id": url + "#service", url, name: headingFor(entry), description,
-        serviceType: entry.category,
+        serviceType: headingFor(entry), category: entry.category,
+        image: SITE_URL + "/guide/" + entry.division + "-" + notes[entry.slug as keyof typeof notes].pic + ".webp",
         provider: {"@type": "Organization", name: "FyerX Global Private Limited", url: SITE_URL}},
       {"@type": "BreadcrumbList", itemListElement: [
         {"@type": "ListItem", position: 1, name: "FyerX", item: SITE_URL},
@@ -90,6 +93,29 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
   if (!entry) notFound();
   const platform = entry.path === serviceNowPath;
   const plan = plans[entry.slug as keyof typeof plans];
+  const note = notes[entry.slug as keyof typeof notes];
+  const guide = {division, note};
+  const help: Record<string,string> = {
+    "strategy-consulting":"Marketing Strategy & Consulting",
+    "demand-lead-generation":"Demand & Lead Generation",
+    "search-ai-visibility":"Search & AI Visibility",
+    "ai-marketing-automation":"AI Marketing & Automation",
+    "performance-marketing":"Performance Marketing",
+    "brand-digital-experience":"Brand & Digital Experience",
+    "contract-staffing":"Contract Staffing",
+    rpo:"RPO",
+    "permanent-hiring":"Permanent Hiring",
+    "executive-search":"Executive Search",
+    "technology-recruitment":"IT & Tech Talent",
+    "hr-advisory":"HR Advisory",
+    "us-contract-staffing":"Contract Staffing",
+    "remote-team-building":"IT & Tech Talent",
+    servicenow:"ServiceNow Implementation & Support",
+    "enterprise-platforms":"Enterprise Platforms",
+    "data-ai":"Data & AI / Analytics",
+    "cloud-devops":"Cloud & DevOps",
+  };
+  const choice = help[entry.slug] || help[entry.categorySlug] || "Other";
   const article = platform ? null : articleFor(entry);
   const example = platform ? {
     title:"A new starter has no laptop",
@@ -141,13 +167,16 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
   </div></section>;
   const story=<Walkthrough key={entry.path} example={example} division={division}/>;
   const model=<Model plan={plan} division={division}/>;
-  const brief=<section id="brief" className={s.shell}><Brief key={entry.path} division={division} title={title} plan={plan}/></section>;
+  const brief=<section id="brief" className={s.shell}><Brief key={entry.path} division={division} plan={plan}/></section>;
   return <article className={s.page} data-team={division}>
+    <BriefProvider key={entry.path}>
     <StructuredService entry={entry} description={description}/>
     {hero}
-    {talent ? <>{story}{services}{context}{model}{brief}</> :
-      tech ? <>{model}{services}{story}{brief}{context}</> :
-      <>{context}{services}{brief}{story}{model}</>}
+    {talent ? <>{story}<Comparison {...guide}/>{services}{context}{model}{brief}</> :
+      tech ? <>{model}{services}<Comparison {...guide}/>{story}{brief}{context}</> :
+      <>{context}<Comparison {...guide}/>{services}{brief}{story}{model}</>}
+    <Review {...guide} result={plan.result} input={plan.input}/>
+    <Readiness {...guide}/>
     {article ? <>
       <section className={s.guide} id="delivery"><div className={s.shell}>
         <div><small>FyerX {team}</small><h2>{talent?"A hiring manager’s guide":tech?"Delivery in detail":"Marketing decisions in detail"}</h2>
@@ -168,10 +197,13 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
         </details>)}</div>
       </div></section>
     </> : <ApprovedServiceNow/>}
+    <DivisionLink division={division} team={team} title={title} pic={note.pic}/>
     <section className={s.related} id="related"><div className={s.shell}>
       <h2>Related {division} services</h2>
       {related.map(item=><Link key={item.path} href={item.path}>{item.label}<ArrowUpRight/></Link>)}
-      <Link className={s.cta} href={`/contact?form=${division}&brief=${encodeURIComponent(title)}`}>Contact {team} <ArrowUpRight/></Link>
+      <a className={s.cta} href="#enquiry">Contact {team} <ArrowDownRight/></a>
     </div></section>
+    <Enquiry division={division} title={title} choice={choice}/>
+    </BriefProvider>
   </article>;
 }

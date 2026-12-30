@@ -394,6 +394,8 @@ type ContactEnquiryFormProps = {
   title?: string;
   nameGridClassName?: string;
   initialMessage?: string;
+  initialChoice?: string;
+  serviceBrief?: string;
   submitLabel?: string;
   onChoices?: (choices: string[]) => void;
 };
@@ -405,6 +407,8 @@ export function ContactEnquiryForm({
   nameGridClassName = "grid grid-cols-2 gap-3",
   submitLabel,
   initialMessage,
+  initialChoice,
+  serviceBrief,
   onChoices,
   usOffer,
 }: ContactEnquiryFormProps) {
@@ -418,7 +422,7 @@ export function ContactEnquiryForm({
   } : baseConfig;
   const defaultCountry = usOffer ? "US" : DEFAULT_PHONE_COUNTRY;
   const attribution = usOffer ? { market: "us", offer: usOffer } : {};
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(initialChoice ? [initialChoice] : []);
   const [helpError, setHelpError] = useState(false);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -431,7 +435,7 @@ export function ContactEnquiryForm({
   const formStarted = useRef(false);
 
   useEffect(() => {
-    setSelected([]);
+    setSelected(initialChoice ? [initialChoice] : []);
     setHelpError(false);
     setEmail("");
     setPhone("");
@@ -442,7 +446,7 @@ export function ContactEnquiryForm({
     setSubmitting(false);
     setSubmitError(null);
     formStarted.current = false;
-  }, [formKey, defaultCountry, usOffer]);
+  }, [formKey, defaultCountry, usOffer, initialChoice]);
 
   const toggleOption = (opt: string) => {
     const next = selected.includes(opt) ? selected.filter(o => o !== opt) : [...selected, opt];
@@ -483,7 +487,7 @@ export function ContactEnquiryForm({
     }
 
     setSubmitting(true);
-    const message = readFormString(form, "message");
+    const message = [serviceBrief, readFormString(form, "message")].filter(Boolean).join("\n\n");
     const result = await submitLead(
       {
         formType: formKey,
