@@ -1,0 +1,898 @@
+{
+  "go-to-market-strategy": {
+    "kind": "funnel",
+    "name": "Launch pilot",
+    "labels": [
+      "120 accounts",
+      "32 renewals",
+      "8 calls"
+    ],
+    "variant": 0,
+    "values": [
+      120,
+      32,
+      8
+    ],
+    "interpretation": "Renewal dates narrow the list to buyers who can switch. Eight of those 32 accounts take a call."
+  },
+  "icp-buyer-personas": {
+    "kind": "network",
+    "name": "Buying committee",
+    "labels": [
+      "IT lead",
+      "Finance",
+      "Director"
+    ],
+    "variant": 0,
+    "values": [],
+    "interpretation": "The IT lead tests fit, finance checks cost and the director authorises the purchase."
+  },
+  "marketing-audits": {
+    "kind": "audit",
+    "name": "Tracking coverage",
+    "labels": [
+      "24 campaigns",
+      "19 tagged",
+      "15 in CRM"
+    ],
+    "variant": 0,
+    "values": [
+      24,
+      19,
+      15
+    ],
+    "interpretation": "Four tagged campaigns lose their source between the form and the CRM."
+  },
+  "competitive-positioning": {
+    "kind": "network",
+    "name": "Reasons to switch",
+    "labels": [
+      "Setup time",
+      "Annual cost",
+      "Support"
+    ],
+    "variant": 1,
+    "values": [],
+    "interpretation": "Check how quickly buyers can switch, what year two costs and who handles an outage."
+  },
+  "account-based-marketing": {
+    "kind": "network",
+    "name": "Account coverage",
+    "labels": [
+      "1 company",
+      "3 teams",
+      "7 contacts"
+    ],
+    "variant": 2,
+    "values": [],
+    "interpretation": "A relationship with one department can leave six other decision makers out of the conversation."
+  },
+  "linkedin-lead-generation": {
+    "kind": "funnel",
+    "name": "Outreach sample",
+    "labels": [
+      "85 profiles",
+      "34 accepts",
+      "9 replies"
+    ],
+    "variant": 1,
+    "values": [
+      85,
+      34,
+      9
+    ],
+    "interpretation": "Nine replies from 34 connections tell you more about the opening message than acceptance alone."
+  },
+  "outbound-outreach": {
+    "kind": "route",
+    "name": "Reply routing",
+    "labels": [
+      "Inbox",
+      "Interested",
+      "Sales"
+    ],
+    "variant": 0,
+    "values": [],
+    "interpretation": "Route expressions of interest to sales and keep automatic replies out of the queue."
+  },
+  "landing-pages-nurture": {
+    "kind": "steps",
+    "name": "Demo booking",
+    "labels": [
+      "Form",
+      "Follow-up",
+      "Meeting"
+    ],
+    "variant": 0,
+    "values": [],
+    "interpretation": "Use the submitted use case to choose a follow-up before asking for time on the calendar."
+  },
+  "attribution-pipeline-reporting": {
+    "kind": "merge",
+    "name": "Attribution trail",
+    "labels": [
+      "Search",
+      "Webinar",
+      "Opportunity"
+    ],
+    "variant": 0,
+    "values": [],
+    "interpretation": "Save both interactions so a webinar does not overwrite the search that introduced the buyer."
+  },
+  "seo": {
+    "kind": "funnel",
+    "name": "Index coverage",
+    "labels": [
+      "240 URLs",
+      "202 crawled",
+      "174 indexed"
+    ],
+    "variant": 2,
+    "values": [
+      240,
+      202,
+      174
+    ],
+    "interpretation": "Separate the 38 URLs awaiting a crawl from the 28 crawled pages still outside the index."
+  },
+  "aeo": {
+    "kind": "audit",
+    "name": "Answer audit",
+    "labels": [
+      "36 questions",
+      "24 answers",
+      "18 verified"
+    ],
+    "variant": 1,
+    "values": [
+      36,
+      24,
+      18
+    ],
+    "interpretation": "Six draft answers still need a reliable source before publication."
+  },
+  "geo": {
+    "kind": "compare",
+    "name": "Mentions per 20 prompts",
+    "labels": [
+      "Product · 6",
+      "Category · 9",
+      "Price · 4"
+    ],
+    "variant": 0,
+    "values": [
+      6,
+      9,
+      4
+    ],
+    "interpretation": "A brand can appear in category answers and disappear when a buyer asks about price."
+  },
+  "local-seo": {
+    "kind": "network",
+    "name": "Local discovery",
+    "labels": [
+      "Location",
+      "Profile",
+      "Phone call"
+    ],
+    "variant": 3,
+    "values": [],
+    "interpretation": "Match the branch shown in search to the phone number a customer actually calls."
+  },
+  "lead-operations-automation": {
+    "kind": "route",
+    "name": "Lead assignment",
+    "labels": [
+      "New lead",
+      "Territory",
+      "Owner"
+    ],
+    "variant": 1,
+    "values": [],
+    "interpretation": "Send a lead to the account owner first and use territory when there is no match."
+  },
+  "ai-content-operations": {
+    "kind": "audit",
+    "name": "Editorial desk",
+    "labels": [
+      "16 drafts",
+      "12 checked",
+      "9 approved"
+    ],
+    "variant": 2,
+    "values": [
+      16,
+      12,
+      9
+    ],
+    "interpretation": "Three reviewed drafts need changes. Four more are still waiting for an editor."
+  },
+  "reporting-spend-guardrails": {
+    "kind": "steps",
+    "name": "Spend to date",
+    "labels": [
+      "Day 1 · $80",
+      "Day 5 · $490",
+      "Day 9 · $970"
+    ],
+    "variant": 1,
+    "values": [],
+    "interpretation": "At $100 a day, the campaign is $70 ahead of plan by day nine."
+  },
+  "conversational-ai": {
+    "kind": "loop",
+    "name": "Support exchange",
+    "labels": [
+      "Question",
+      "Source",
+      "Agent"
+    ],
+    "variant": 0,
+    "values": [],
+    "interpretation": "Send the question and the source already tried to the human agent."
+  },
+  "crm-integration": {
+    "kind": "merge",
+    "name": "Contact identity",
+    "labels": [
+      "Web form",
+      "CRM entry",
+      "1 record"
+    ],
+    "variant": 1,
+    "values": [],
+    "interpretation": "Compare the incoming email with the CRM before deciding whether to add a contact."
+  },
+  "paid-search": {
+    "kind": "funnel",
+    "name": "Search campaign",
+    "labels": [
+      "600 clicks",
+      "42 leads",
+      "11 qualified"
+    ],
+    "variant": 3,
+    "values": [
+      600,
+      42,
+      11
+    ],
+    "interpretation": "Only 11 of the 42 leads qualify. Review the queries behind the other 31."
+  },
+  "paid-social": {
+    "kind": "compare",
+    "name": "Sales per 1,000 visits",
+    "labels": [
+      "Photo · 12",
+      "Video · 19",
+      "Slides · 15"
+    ],
+    "variant": 1,
+    "values": [
+      12,
+      19,
+      15
+    ],
+    "interpretation": "Video earns seven more purchases than photography at the same visit count in this test."
+  },
+  "landing-page-optimisation": {
+    "kind": "audit",
+    "name": "Mobile checkout",
+    "labels": [
+      "90 starts",
+      "67 details",
+      "52 submits"
+    ],
+    "variant": 3,
+    "values": [
+      90,
+      67,
+      52
+    ],
+    "interpretation": "More visitors leave before entering details than between details and submission."
+  },
+  "analytics-roi-tracking": {
+    "kind": "audit",
+    "name": "Order attribution",
+    "labels": [
+      "80 orders",
+      "72 matched",
+      "64 retained"
+    ],
+    "variant": 4,
+    "values": [
+      80,
+      72,
+      64
+    ],
+    "interpretation": "Eight matched orders were later cancelled. Count retained orders when assessing revenue."
+  },
+  "brand-strategy-identity": {
+    "kind": "network",
+    "name": "Identity in use",
+    "labels": [
+      "Wordmark",
+      "Packaging",
+      "Mobile"
+    ],
+    "variant": 4,
+    "values": [],
+    "interpretation": "A wordmark has to survive both a small mobile screen and a single-colour print run."
+  },
+  "website-ux-design": {
+    "kind": "route",
+    "name": "Checkout task",
+    "labels": [
+      "Product",
+      "Basket",
+      "Payment"
+    ],
+    "variant": 2,
+    "values": [],
+    "interpretation": "Show total cost before the payment screen and check whether buyers return to the basket."
+  },
+  "social-media-management": {
+    "kind": "loop",
+    "name": "Community response",
+    "labels": [
+      "Comment",
+      "Escalation",
+      "Reply"
+    ],
+    "variant": 1,
+    "values": [],
+    "interpretation": "Pass account-specific questions to support and confirm resolution in the original thread."
+  },
+  "content-strategy-production": {
+    "kind": "merge",
+    "name": "Editorial plan",
+    "labels": [
+      "Sales calls",
+      "Searches",
+      "Guide"
+    ],
+    "variant": 2,
+    "values": [],
+    "interpretation": "A recurring sales objection becomes a guide when search terms confirm how buyers phrase it."
+  },
+  "video-production": {
+    "kind": "timeline",
+    "name": "Product film",
+    "labels": [
+      "0s · Hook",
+      "6s · Demo",
+      "15s · CTA"
+    ],
+    "variant": 0,
+    "values": [],
+    "interpretation": "The first six seconds establish the problem. Show the product before asking the viewer to act."
+  },
+  "it-contract-staffing": {
+    "kind": "funnel",
+    "name": "Contract shortlist",
+    "labels": [
+      "26 profiles",
+      "7 available",
+      "3 interviews"
+    ],
+    "variant": 4,
+    "values": [
+      26,
+      7,
+      3
+    ],
+    "interpretation": "Check start dates before booking the panel. Seven candidates can meet the proposed start."
+  },
+  "project-based-staffing": {
+    "kind": "timeline",
+    "name": "Migration staffing",
+    "labels": [
+      "Week 1 · Lead",
+      "Week 3 · QA",
+      "Week 6 · Ops"
+    ],
+    "variant": 1,
+    "values": [],
+    "interpretation": "Bring in a lead for planning and testers for rehearsal. Operations takes over at cutover."
+  },
+  "high-volume-staffing": {
+    "kind": "steps",
+    "name": "Training capacity",
+    "labels": [
+      "20 seats",
+      "40 seats",
+      "60 seats"
+    ],
+    "variant": 2,
+    "values": [],
+    "interpretation": "Three intakes of 20 need matching training capacity before offers go out."
+  },
+  "end-to-end-rpo": {
+    "kind": "loop",
+    "name": "Hiring cycle",
+    "labels": [
+      "Intake",
+      "Selection",
+      "Review"
+    ],
+    "variant": 2,
+    "values": [],
+    "interpretation": "Feed interview outcomes back into the next role intake."
+  },
+  "on-demand-rpo": {
+    "kind": "compare",
+    "name": "Open applications",
+    "labels": [
+      "Mon · 96",
+      "Wed · 52",
+      "Fri · 21"
+    ],
+    "variant": 2,
+    "values": [
+      96,
+      52,
+      21
+    ],
+    "interpretation": "After the sourcing sprint, 21 applications still need an owner."
+  },
+  "enterprise-rpo": {
+    "kind": "network",
+    "name": "Regional ownership",
+    "labels": [
+      "Global lead",
+      "Local panel",
+      "Approver"
+    ],
+    "variant": 5,
+    "values": [],
+    "interpretation": "Regional panels choose candidates while the central team tracks approvals."
+  },
+  "permanent-hiring": {
+    "kind": "route",
+    "name": "Offer journey",
+    "labels": [
+      "Finalist",
+      "Offer",
+      "Start date"
+    ],
+    "variant": 3,
+    "values": [],
+    "interpretation": "A signed offer still leaves the joining date to confirm."
+  },
+  "executive-search": {
+    "kind": "funnel",
+    "name": "Leadership search",
+    "labels": [
+      "40 mapped",
+      "12 calls",
+      "4 finalists"
+    ],
+    "variant": 5,
+    "values": [
+      40,
+      12,
+      4
+    ],
+    "interpretation": "Keep exploratory leadership calls confidential until the candidate agrees to a formal discussion."
+  },
+  "software-development-roles": {
+    "kind": "audit",
+    "name": "Engineering screen",
+    "labels": [
+      "18 samples",
+      "11 tested",
+      "6 reviewed"
+    ],
+    "variant": 5,
+    "values": [
+      18,
+      11,
+      6
+    ],
+    "interpretation": "Five tested submissions still need an engineer to review the design decisions."
+  },
+  "servicenow-enterprise-platform-talent": {
+    "kind": "merge",
+    "name": "Platform fit",
+    "labels": [
+      "ITSM",
+      "Upgrade",
+      "Consultant"
+    ],
+    "variant": 3,
+    "values": [],
+    "interpretation": "Validate both ITSM configuration and upgrade experience against one delivery example."
+  },
+  "data-ai-talent": {
+    "kind": "network",
+    "name": "Model ownership",
+    "labels": [
+      "Dataset",
+      "Training",
+      "Monitoring"
+    ],
+    "variant": 6,
+    "values": [],
+    "interpretation": "Ask the engineer to trace a bad prediction back to the training data."
+  },
+  "devops-cloud-talent": {
+    "kind": "loop",
+    "name": "On-call simulation",
+    "labels": [
+      "Alert",
+      "Rollback",
+      "Recovery"
+    ],
+    "variant": 3,
+    "values": [],
+    "interpretation": "A rollback is only complete when the service has recovered and alerts have cleared."
+  },
+  "hiring-assessments": {
+    "kind": "compare",
+    "name": "Panel scores out of 5",
+    "labels": [
+      "Diagnosis · 4",
+      "Testing · 3",
+      "Clarity · 5"
+    ],
+    "variant": 3,
+    "values": [
+      4,
+      3,
+      5
+    ],
+    "interpretation": "The panel can probe test coverage without losing sight of clear communication."
+  },
+  "background-verification": {
+    "kind": "audit",
+    "name": "Verification queue",
+    "labels": [
+      "20 files",
+      "17 returned",
+      "15 cleared"
+    ],
+    "variant": 6,
+    "values": [
+      20,
+      17,
+      15
+    ],
+    "interpretation": "Two returned checks require clarification. Another three are awaiting a response."
+  },
+  "compensation-benchmarking": {
+    "kind": "steps",
+    "name": "Base pay index",
+    "labels": [
+      "P25 · 88",
+      "P50 · 100",
+      "P75 · 118"
+    ],
+    "variant": 3,
+    "values": [],
+    "interpretation": "With median pay indexed to 100, the upper quartile sits 18% above that midpoint."
+  },
+  "us-contract-staffing": {
+    "kind": "timeline",
+    "name": "Site attendance",
+    "labels": [
+      "Mon · Home",
+      "Wed · Site",
+      "Fri · Site"
+    ],
+    "variant": 2,
+    "values": [],
+    "interpretation": "Confirm both onsite days with the contractor before sending a profile."
+  },
+  "remote-team-building": {
+    "kind": "merge",
+    "name": "Shared working hours",
+    "labels": [
+      "09–17 UTC",
+      "13–21 UTC",
+      "4h overlap"
+    ],
+    "variant": 4,
+    "values": [],
+    "interpretation": "Reserve 13:00–17:00 UTC for pairing, then document the handoff."
+  },
+  "cross-border-compliance-support": {
+    "kind": "route",
+    "name": "Start approval",
+    "labels": [
+      "Location",
+      "Review",
+      "Access"
+    ],
+    "variant": 4,
+    "values": [],
+    "interpretation": "Confirm who reviews local requirements before granting access to client systems."
+  },
+  "servicenow": {
+    "kind": "route",
+    "name": "Service request",
+    "labels": [
+      "HR event",
+      "IT queue",
+      "Laptop"
+    ],
+    "variant": 5,
+    "values": [],
+    "interpretation": "One HR event should create one equipment request, even if the event is retried."
+  },
+  "sap": {
+    "kind": "audit",
+    "name": "Cutover rehearsal",
+    "labels": [
+      "800 lines",
+      "793 matched",
+      "7 exceptions"
+    ],
+    "variant": 7,
+    "values": [
+      800,
+      793,
+      7
+    ],
+    "interpretation": "Seven entries need investigation before finance can sign off on the opening balance."
+  },
+  "oracle-fusion": {
+    "kind": "network",
+    "name": "Purchase approvals",
+    "labels": [
+      "Buyer",
+      "Manager",
+      "Deputy"
+    ],
+    "variant": 7,
+    "values": [],
+    "interpretation": "Check the cost centre and route to a deputy when the usual approver is away."
+  },
+  "salesforce": {
+    "kind": "funnel",
+    "name": "Lead assignment",
+    "labels": [
+      "90 leads",
+      "84 routed",
+      "78 on time"
+    ],
+    "variant": 6,
+    "values": [
+      90,
+      84,
+      78
+    ],
+    "interpretation": "Six leads missed the time target despite reaching the correct owner."
+  },
+  "microsoft-business-applications": {
+    "kind": "loop",
+    "name": "Field visit sync",
+    "labels": [
+      "Offline",
+      "Reconnect",
+      "Saved"
+    ],
+    "variant": 4,
+    "values": [],
+    "interpretation": "An offline visit should create a single update when the phone reconnects."
+  },
+  "enterprise-automation-integration": {
+    "kind": "merge",
+    "name": "Retry handling",
+    "labels": [
+      "Order #41",
+      "Retry #41",
+      "1 dispatch"
+    ],
+    "variant": 5,
+    "values": [],
+    "interpretation": "The second message carries the original order ID. The warehouse should dispatch once."
+  },
+  "application-modernisation": {
+    "kind": "timeline",
+    "name": "Application split",
+    "labels": [
+      "History",
+      "Accounts",
+      "Checkout"
+    ],
+    "variant": 3,
+    "values": [],
+    "interpretation": "Move read-only history first and leave checkout until the identity checks pass."
+  },
+  "connected-experiences": {
+    "kind": "route",
+    "name": "Saved quote",
+    "labels": [
+      "Phone",
+      "Account",
+      "Desktop"
+    ],
+    "variant": 6,
+    "values": [],
+    "interpretation": "Keep the quote on the account so the buyer can resume on desktop."
+  },
+  "process-automation": {
+    "kind": "merge",
+    "name": "Invoice match",
+    "labels": [
+      "Order",
+      "Receipt",
+      "Invoice"
+    ],
+    "variant": 6,
+    "values": [],
+    "interpretation": "Check the invoice against both the ordered quantity and the goods actually received."
+  },
+  "delivery-foundations": {
+    "kind": "steps",
+    "name": "Build sequence",
+    "labels": [
+      "Source",
+      "Build",
+      "Release"
+    ],
+    "variant": 4,
+    "values": [],
+    "interpretation": "Promote the same build that passed the checks."
+  },
+  "data-engineering-platforms": {
+    "kind": "loop",
+    "name": "Late data replay",
+    "labels": [
+      "Batch",
+      "Refund",
+      "Replay"
+    ],
+    "variant": 5,
+    "values": [],
+    "interpretation": "Replay the affected batch when a late refund changes yesterday’s totals."
+  },
+  "analytics-reporting": {
+    "kind": "merge",
+    "name": "Revenue reconciliation",
+    "labels": [
+      "$82k sales",
+      "$6k returns",
+      "$76k net"
+    ],
+    "variant": 7,
+    "values": [],
+    "interpretation": "Subtract returns from sales for the same period before comparing reports."
+  },
+  "ai-enablement": {
+    "kind": "network",
+    "name": "Grounded response",
+    "labels": [
+      "Prompt",
+      "Policy",
+      "Answer"
+    ],
+    "variant": 8,
+    "values": [],
+    "interpretation": "Answer from an approved policy and escalate questions the policy does not cover."
+  },
+  "mlops": {
+    "kind": "compare",
+    "name": "Model accuracy",
+    "labels": [
+      "V1 · 88%",
+      "V2 · 91%",
+      "V3 · 84%"
+    ],
+    "variant": 4,
+    "values": [
+      null,
+      null,
+      null
+    ],
+    "interpretation": "Version three scores seven percentage points below version two on the same test set."
+  },
+  "cloud-transformation": {
+    "kind": "steps",
+    "name": "Cloud traffic share",
+    "labels": [
+      "10% pilot",
+      "50% split",
+      "100% cloud"
+    ],
+    "variant": 5,
+    "values": [],
+    "interpretation": "Move new sessions in stages. Hold each step until payment failures and latency are within limits."
+  },
+  "devops-ci-cd": {
+    "kind": "route",
+    "name": "Deployment gates",
+    "labels": [
+      "Commit",
+      "Tests",
+      "Production"
+    ],
+    "variant": 7,
+    "values": [],
+    "interpretation": "A failing test should prevent that commit from reaching production."
+  },
+  "platform-engineering": {
+    "kind": "network",
+    "name": "Self-service setup",
+    "labels": [
+      "Template",
+      "Logs",
+      "Sandbox"
+    ],
+    "variant": 9,
+    "values": [],
+    "interpretation": "Create a test environment with logging enabled through a single service template."
+  },
+  "reliability-cost": {
+    "kind": "audit",
+    "name": "Cloud allocation",
+    "labels": [
+      "120 assets",
+      "97 tagged",
+      "23 unowned"
+    ],
+    "variant": 8,
+    "values": [
+      120,
+      97,
+      23
+    ],
+    "interpretation": "The 23 untagged resources need an owner before teams can act on their costs."
+  },
+  "strategy-roadmap": {
+    "kind": "timeline",
+    "name": "Investment sequence",
+    "labels": [
+      "Q1 · Access",
+      "Q2 · Pilot",
+      "Q3 · Portal"
+    ],
+    "variant": 4,
+    "values": [],
+    "interpretation": "Fund the portal rollout after the identity pilot proves customers can sign in."
+  },
+  "architecture-leadership": {
+    "kind": "loop",
+    "name": "Design decision",
+    "labels": [
+      "Proposal",
+      "Review",
+      "Revisit"
+    ],
+    "variant": 6,
+    "values": [],
+    "interpretation": "Set a review date for the exception so the team can revisit the trade-off."
+  },
+  "vendor-platform-decisions": {
+    "kind": "compare",
+    "name": "Criteria met out of 12",
+    "labels": [
+      "A · 9",
+      "B · 11",
+      "C · 7"
+    ],
+    "variant": 5,
+    "values": [
+      9,
+      11,
+      7
+    ],
+    "interpretation": "Vendor B meets the most criteria. Verify whether the missing one is essential."
+  },
+  "transformation-planning": {
+    "kind": "funnel",
+    "name": "Rollout readiness",
+    "labels": [
+      "12 sites",
+      "9 trained",
+      "6 ready"
+    ],
+    "variant": 7,
+    "values": [
+      12,
+      9,
+      6
+    ],
+    "interpretation": "Three trained sites still have rollout blockers. Three more need training."
+  }
+}

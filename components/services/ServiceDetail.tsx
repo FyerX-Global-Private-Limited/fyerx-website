@@ -11,10 +11,12 @@ import { buildMetadata } from "@/lib/seo";
 import { ServiceReference } from "./ServiceReference";
 import ApprovedServiceNow from "./ApprovedServiceNow";
 import { BriefProvider, Comparison, Readiness, Review, DivisionLink, Enquiry } from "./FieldGuide";
+import { Graphic } from "./ServiceGraphic";
+import stories from "./visual-stories.json";
 import notes from "./field-notes.json";
 import plans from "./service-plans.json";
 import { ArrowUpRight, ArrowDownRight } from "lucide-react";
-import { Brief, Model, Showcase, Walkthrough } from "./ServiceStudio";
+import { Brief, Model, Walkthrough } from "./ServiceStudio";
 import s from "./studio.module.css";
 
 export type ServicePageProps = { params: Promise<ServiceParams> };
@@ -72,7 +74,7 @@ function StructuredService({entry, description}: {entry: ServiceEntry; descripti
     "@graph": [
       {"@type": "Service", "@id": url + "#service", url, name: headingFor(entry), description,
         serviceType: headingFor(entry), category: entry.category,
-        image: SITE_URL + "/guide/" + entry.division + "-" + notes[entry.slug as keyof typeof notes].pic + ".webp",
+        image: SITE_URL + notes[entry.slug as keyof typeof notes].image,
         provider: {"@type": "Organization", name: "FyerX Global Private Limited", url: SITE_URL}},
       {"@type": "BreadcrumbList", itemListElement: [
         {"@type": "ListItem", position: 1, name: "FyerX", item: SITE_URL},
@@ -147,7 +149,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
         <a className={s.cta} href="#brief">{talent?"Plan your hire":tech?"Scope your project":"Build your brief"} <ArrowDownRight/></a>
         <a className={s.secondary} href="#example">See an example ↓</a>
       </div>
-      <Showcase key={entry.slug} plan={plan} division={division}/>
+      <div className={s.scene}><Graphic slug={entry.slug as keyof typeof stories} key={entry.slug} outputs={plan.outputs} story={stories[entry.slug as keyof typeof stories]}/></div>
     </div>
   </header>;
   const services=article && <section className={s.scope} id="service-scope">
@@ -166,7 +168,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
     <h3>{fact[4]}</h3>
   </div></section>;
   const story=<Walkthrough key={entry.path} example={example} division={division}/>;
-  const model=<Model plan={plan} division={division}/>;
+  const model=<Model slug={entry.slug as keyof typeof stories} plan={plan} division={division}/>;
   const brief=<section id="brief" className={s.shell}><Brief key={entry.path} division={division} plan={plan}/></section>;
   return <article className={s.page} data-team={division}>
     <BriefProvider key={entry.path}>
@@ -197,7 +199,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
         </details>)}</div>
       </div></section>
     </> : <ApprovedServiceNow/>}
-    <DivisionLink division={division} team={team} title={title} pic={note.pic}/>
+    <DivisionLink division={division} team={team} title={title}/>
     <section className={s.related} id="related"><div className={s.shell}>
       <h2>Related {division} services</h2>
       {related.map(item=><Link key={item.path} href={item.path}>{item.label}<ArrowUpRight/></Link>)}
