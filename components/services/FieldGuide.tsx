@@ -7,7 +7,8 @@ import { ContactEnquiryForm } from "@/components/sections/contact/ContactEnquiry
 import s from "./guide.module.css";
 
 type Note = {
-  pic: number;
+  image: string;
+  alt: string;
   question: string;
   before: string;
   after: string;
@@ -16,23 +17,10 @@ type Note = {
 };
 type Guide = { division: ServiceDivision; note: Note };
 
-const captions = {
-  marketing: ["Creative proofs", "A conversation at a trade show", "A magnifying lens", "A product shoot", "Interlocking gears", "A director on set", "A fashion campaign", "A runner on the track", "Brand stationery"],
-  talent: ["Software development", "A busy office atrium", "Recruiter on a call", "Executive portrait", "Pair programming", "Interview notes", "Remote working", "Globe beside an office window", "Team planning session"],
-  technology: ["Data centre inspection", "Network cables", "Processor on a circuit board", "Mobile interface design", "Data stream illustration", "Office towers above clouds", "Robotic assembly line", "Architecture review", "Warehouse operations"]
-};
-
-function Photo({division, index}: {division: ServiceDivision; index: number}) {
-  return <figure className={s.frame}>
-    <img src={`/guide/${division}-${index}.webp`} width="410" height="410"
-      alt={captions[division][index]} loading="lazy" decoding="async"/>
-  </figure>;
-}
-
-export function Comparison({division,note}: Guide) {
+export function Comparison({note}: Guide) {
   const [specific, setSpecific] = useState(true);
   return <section className={s.split}>
-    <Photo division={division} index={note.pic}/>
+    <figure className={s.frame}><img src={note.image} alt={note.alt} width="410" height="410" loading="lazy" decoding="async"/></figure>
     <div>
       <small>Sample brief</small>
       <h2>{note.question}</h2>
@@ -48,9 +36,8 @@ export function Comparison({division,note}: Guide) {
   </section>;
 }
 
-export function Readiness({division,note}: Guide) {
+export function Readiness({note}: Guide) {
   const [ready, update] = useState<string[]>([]);
-  const photo = {marketing:0, talent:8, technology:7}[division];
   return <section className={s.band}>
     <div className={s.split}>
       <div>
@@ -66,7 +53,6 @@ export function Readiness({division,note}: Guide) {
         })}
       </div>
       <div className={s.board}>
-        <Photo division={division} index={photo===note.pic ? 7 : photo}/>
         <div aria-live="polite">
           <strong>{ready.length} / {note.items.length} ready</strong>
           <div className={s.track}><div style={{width:100*ready.length/note.items.length+"%"}}/></div>
@@ -79,14 +65,16 @@ export function Readiness({division,note}: Guide) {
 
 export function Review({note,division, result, input}: Guide & {result:string; input:string}) {
   const [run, replay] = useState(0);
-  const photo = {marketing:2,talent:5,technology:4}[division];
   return <section className={s.split}>
-    <Photo division={division} index={photo===note.pic ? 3 : photo}/>
     <div>
-      <small>Quality review</small>
+      <small>Acceptance test</small>
       <h2>{{marketing:"Before you raise the budget",talent:"Before you sign off",technology:"Before you roll out"}[division]}</h2>
       <p>{note.test}</p>
-      <details className={s.metric} onToggle={e=>{if(e.currentTarget.open) replay(value=>value+1)}}>
+    </div>
+    <div>
+      <small>Measurement</small>
+      <h2>{result}</h2>
+      <details open className={s.metric} onToggle={e=>{if(e.currentTarget.open) replay(value=>value+1)}}>
         <summary>How to read the numbers</summary>
         <div key={run}><strong>{result}</strong><span>{input}</span></div>
         <p>Divide the top count by the total below it and multiply by 100. Compare the same time window and use the same counting rules each time.</p>
@@ -96,13 +84,14 @@ export function Review({note,division, result, input}: Guide & {result:string; i
   </section>;
 }
 
-export function DivisionLink({division, team, title, pic}: {pic:number; division: ServiceDivision; team:string; title:string}) {
-  const image = {marketing:6,talent:1,technology:5}[division];
+export function DivisionLink({division, team, title}: {division: ServiceDivision; team:string; title:string}) {
   return <section className={s.portal}>
     <div className={s.split}>
       <div>
         <small>Beyond {title}</small>
         <h2>Explore FyerX {team}</h2>
+      </div>
+      <div>
         <p>{{
           marketing:"Visit our Marketing homepage to see how search, paid campaigns and brand design work together, from the first time someone finds you to the day they buy.",
           talent:"Visit our Talent homepage to compare contract staffing, permanent hiring and recruitment outsourcing. See which approach fits the work and how long you need the team.",
@@ -110,7 +99,6 @@ export function DivisionLink({division, team, title, pic}: {pic:number; division
         }[division]}</p>
         <a href={"/"+division}>Visit FyerX {team} <ArrowUpRight/></a>
       </div>
-      <Photo division={division} index={pic===image ? 8 : image}/>
     </div>
   </section>;
 }

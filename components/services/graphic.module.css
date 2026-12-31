@@ -1,0 +1,38 @@
+.canvas {
+  --accent:var(--signal);
+  container-type:inline-size;
+  border-radius:28px;
+  padding:clamp(14px,2vw,34px);
+  background:var(--night);
+  box-shadow:0 24px 60px #07112f29;
+  color:white;
+  min-width:0;
+  width:100%;
+  border:1px solid #ffffff25;
+}
+.canvas header {display:grid;gap:8px}
+.canvas small {font:600 clamp(10px,2.4cqw,14px) monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.canvas strong {font-size:clamp(23px,6.7cqw,40px);line-height:1.05;letter-spacing:-.04em}
+.plot {position:relative;margin:4% 0;background:radial-gradient(#ffffff22 1px,transparent 1px) 0 0/18px 18px}
+.plot svg {display:block;width:100%;height:auto}
+.plot button {position:absolute;translate:-50% -50%;width:30%;background:var(--night);border:1px solid #ffffff66;border-radius:12px;padding:2.4% 0;font-size:clamp(11px,3.55cqw,21px);letter-spacing:-.035em;font-weight:600;line-height:1.2;min-height:40px}
+.plot button[aria-pressed=true] {background:var(--accent);color:var(--night);box-shadow:0 8px 22px #0002;transform:translateY(-2px)}
+.canvas figcaption {display:flex;align-items:center;text-align:center;justify-content:space-between;gap:8px;border-top:1px solid #ffffff35;padding-top:5%;min-height:76px}
+.canvas figcaption button {border:1px solid #fff5;display:grid;place-items:center;min-width:40px;height:40px;border-radius:50%}
+.canvas figcaption button:hover {background:#ffffff20}
+.canvas figcaption strong {display:block;margin-top:6px;font-size:clamp(16px,4.4cqw,25px)}
+@media(prefers-reduced-motion:no-preference) {
+  .flow {stroke-dasharray:16 84;animation:travel 2.6s ease-in-out 1 both}
+  .line,.column {transform-box:fill-box;transform-origin:left bottom;animation:draw .8s both}
+  .column {animation-name:grow}
+  .canvas g {transition:fill .5s,opacity .5s}
+  .plot button:hover {transform:translateY(-4px)}
+}
+@keyframes travel {from {stroke-dashoffset:16} to {stroke-dashoffset:-84}}
+@keyframes draw {from {transform:scaleX(0)}}
+@keyframes grow {from {transform:scaleY(0)}}
+.canvas header {position:relative;padding-right:44px}
+.canvas header button {position:absolute;right:0;top:0;font-size:26px;width:40px;height:40px;border-radius:50%;border:1px solid #fff5}
+.canvas header button:hover {background:#ffffff26}
+.canvas .insight {font-size:clamp(15px,3.6cqw,19px);line-height:1.45;margin:0 0 5%;color:white}
+@media(max-width:480px) {.plot button {min-height:34px;font-size:clamp(10px,3.6cqw,14px)}}

@@ -25,9 +25,8 @@
 .row {display:flex;width:100%;justify-content:space-between;text-align:left;align-items:center;border-bottom:1px solid #0003;font-size:clamp(17px,1.5vw,23px);padding:18px 0}
 .row[aria-pressed=true] {color:var(--deep);font-weight:650}
 .row svg,.intro strong svg {animation:lift .3s ease-out;flex-shrink:0}
-.board {position:relative;padding:0 10% 55px 0}
-.board>div {position:absolute;bottom:0;right:0;width:min(81%,320px);border-radius:18px;background:var(--night);color:white;padding:24px;box-shadow:0 14px 32px #0002}
-.board strong {font-size:27px;letter-spacing:-.04em}
+.board>div {border-radius:24px;background:var(--night);color:white;padding:clamp(26px,4vw,60px);box-shadow:0 14px 32px #0002}
+.board strong {font-size:clamp(36px,4vw,64px);letter-spacing:-.04em}
 .track {height:7px;margin:16px 0;background:#ffffff40;border-radius:8px;overflow:hidden}
 .track div {background:var(--signal);height:100%;transition:width .55s cubic-bezier(.18,.78,.2,1)}
 .metric {border-top:1px solid #0003;padding:18px 0}
@@ -36,7 +35,6 @@
 .metric strong {padding-bottom:10px;border-bottom:2px solid var(--deep);margin-bottom:10px}
 .portal {background:var(--night);color:white}
 .portal small,.portal a {color:var(--signal)}
-.portal .frame {aspect-ratio:1.6;justify-self:end;border-radius:90px 0 90px 0}
 .intro {align-self:start;position:sticky;top:120px}
 .intro strong {display:flex;gap:10px;margin:12px 0}
 .form {background:white;border:1px solid #0002;box-shadow:0 16px 60px #0000000d;border-radius:24px;padding:clamp(18px,2.7vw,42px);min-width:0}
@@ -45,10 +43,6 @@
 .form :is(input,select,textarea) {min-width:0}
 .form :global(.enquiry-consent) {font-size:13px;line-height:1.5;text-align:center}
 @keyframes lift {from {opacity:0;transform:translateY(15px)} to {opacity:1;transform:none}}
-@keyframes unfold {from {clip-path:inset(10% 12% 10% 12% round 80px)} to {clip-path:inset(0 round 0)}}
-@supports (animation-timeline:view()) {
-  .frame {animation:unfold linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
-}
 @media(max-width:1100px) {
   .split:has(.form) {grid-template-columns:1fr}
   .intro {position:static}
@@ -58,7 +52,6 @@
   .frame {max-width:none;aspect-ratio:1.45}
   .quote {min-height:0}
   .switch button {padding:10px 13px;font-size:14px}
-  .portal .frame {border-radius:48px 0}
   .board>div {padding:16px}
   .form {margin:0 -3vw}
   .form :is(input,select,textarea) {font-size:16px}

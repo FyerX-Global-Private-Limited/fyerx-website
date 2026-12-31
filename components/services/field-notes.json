@@ -1,6 +1,5 @@
 {
   "go-to-market-strategy": {
-    "pic": 0,
     "question": "Which buyers have a reason to switch this quarter?",
     "before": "Target every mid-sized company with a cloud product.",
     "after": "Start with finance teams whose current contract renews within 90 days. Offer a migration cost review before renewal.",
@@ -9,10 +8,11 @@
       "Renewal windows",
       "Recent lost deals",
       "Onboarding capacity"
-    ]
+    ],
+    "image": "/guide/marketing-0.webp",
+    "alt": "Creative proofs"
   },
   "icp-buyer-personas": {
-    "pic": 1,
     "question": "Who actually signs the purchase order?",
     "before": "The customer is a software company with 500 employees.",
     "after": "The operations lead wants fewer support tickets. The finance director needs a cost comparison. Security approves access.",
@@ -21,10 +21,11 @@
       "Won accounts",
       "Sales call notes",
       "Disqualification reasons"
-    ]
+    ],
+    "image": "/guide/icp-buyer-personas.webp",
+    "alt": "Buyer interview"
   },
   "marketing-audits": {
-    "pic": 8,
     "question": "Where did the advertising budget go?",
     "before": "The dashboard shows 200 leads from paid campaigns.",
     "after": "Trace each lead from click to CRM record, remove duplicate submissions and count the opportunities accepted by sales.",
@@ -33,10 +34,11 @@
       "Channel spend",
       "Conversion definitions",
       "CRM export"
-    ]
+    ],
+    "image": "/guide/marketing-audits.webp",
+    "alt": "Campaign audit"
   },
   "competitive-positioning": {
-    "pic": 0,
     "question": "What would make a buyer leave the incumbent?",
     "before": "We provide better customer support.",
     "after": "Show the escalation path for a failed payroll run, including who takes the first call and who authorises a correction.",
@@ -45,10 +47,11 @@
       "Competitor shortlist",
       "Customer objections",
       "Proof of delivery"
-    ]
+    ],
+    "image": "/guide/competitive-positioning.webp",
+    "alt": "Competitive packaging review"
   },
   "account-based-marketing": {
-    "pic": 1,
     "question": "How many people inside one account have engaged?",
     "before": "A single webinar registration makes the account sales-ready.",
     "after": "Map the technical buyer, budget owner and sponsor. Give each a different follow-up based on the questions they asked.",
@@ -57,10 +60,11 @@
       "Named accounts",
       "Buyer roles",
       "Existing relationships"
-    ]
+    ],
+    "image": "/guide/marketing-1.webp",
+    "alt": "Trade show conversation"
   },
   "linkedin-lead-generation": {
-    "pic": 1,
     "question": "Does the first message give someone a reason to reply?",
     "before": "Send a general agency introduction to every director.",
     "after": "Reference a public hiring announcement and ask whether the new team will manage demand generation internally.",
@@ -69,10 +73,11 @@
       "Target roles",
       "Account filters",
       "Sample conversations"
-    ]
+    ],
+    "image": "/guide/linkedin-lead-generation.webp",
+    "alt": "Professional networking profile"
   },
   "outbound-outreach": {
-    "pic": 1,
     "question": "Which replies should reach sales today?",
     "before": "Send the same meeting request to the entire prospect list.",
     "after": "Separate prospects who ask for pricing from those who suggest a later date. Assign a named owner and next action to each.",
@@ -81,10 +86,11 @@
       "Approved contact sources",
       "Outreach copy",
       "Follow-up rules"
-    ]
+    ],
+    "image": "/guide/outbound-outreach.webp",
+    "alt": "Email outreach"
   },
   "landing-pages-nurture": {
-    "pic": 3,
     "question": "What happens after a visitor requests a demo?",
     "before": "Everyone receives a generic thank-you email.",
     "after": "Confirm the selected product, offer a booking slot and send the relevant implementation guide before the call.",
@@ -93,10 +99,11 @@
       "Landing page URL",
       "Booking calendar",
       "Follow-up emails"
-    ]
+    ],
+    "image": "/guide/landing-pages-nurture.webp",
+    "alt": "Registration page prototype"
   },
   "attribution-pipeline-reporting": {
-    "pic": 4,
     "question": "Which campaign influenced the opportunity?",
     "before": "Give every campaign full credit for the same deal.",
     "after": "Record the original source and later touches on one opportunity. Show sourced revenue separately from influenced revenue.",
@@ -105,10 +112,11 @@
       "CRM stages",
       "Campaign IDs",
       "Revenue rules"
-    ]
+    ],
+    "image": "/guide/attribution-pipeline-reporting.webp",
+    "alt": "Tracing campaign touchpoints"
   },
   "seo": {
-    "pic": 2,
     "question": "Why is the wrong page ranking for this search?",
     "before": "Publish another article using the same keyword.",
     "after": "Compare the competing pages in Search Console. Put the buying decision on the service page and the tutorial on the guide.",
@@ -117,10 +125,11 @@
       "Search Console queries",
       "Priority URLs",
       "Conversion events"
-    ]
+    ],
+    "image": "/guide/marketing-2.webp",
+    "alt": "Search lens"
   },
   "aeo": {
-    "pic": 2,
     "question": "Can a customer find a precise answer in seconds?",
     "before": "Bury implementation timelines in a long sales page.",
     "after": "Answer the timeline question under its own heading. Explain what changes when the customer needs an integration.",
@@ -129,10 +138,11 @@
       "Customer questions",
       "Approved answers",
       "Source documents"
-    ]
+    ],
+    "image": "/guide/aeo.webp",
+    "alt": "Question and answer cards"
   },
   "geo": {
-    "pic": 2,
     "question": "How does an AI search result describe your offer?",
     "before": "Check one prompt and count every mention as a win.",
     "after": "Use a fixed set of buying questions. Save the response, cited URLs, date and any inaccurate service descriptions.",
@@ -141,10 +151,11 @@
       "Prompt list",
       "Priority markets",
       "Verified product facts"
-    ]
+    ],
+    "image": "/guide/geo.webp",
+    "alt": "Comparing AI responses"
   },
   "local-seo": {
-    "pic": 2,
     "question": "Can a nearby customer reach the correct branch?",
     "before": "Point every location profile at the corporate homepage.",
     "after": "Match each verified branch to a page with its own hours, services, directions and contact route.",
@@ -153,10 +164,11 @@
       "Verified locations",
       "Opening hours",
       "Branch phone numbers"
-    ]
+    ],
+    "image": "/guide/local-seo.webp",
+    "alt": "Local search and shop map"
   },
   "lead-operations-automation": {
-    "pic": 4,
     "question": "Who owns a lead that arrives after hours?",
     "before": "Leave all new enquiries in one shared inbox.",
     "after": "Assign by region and product, set an escalation time and give unassigned records a fallback queue.",
@@ -165,10 +177,11 @@
       "Routing rules",
       "Coverage hours",
       "Escalation owners"
-    ]
+    ],
+    "image": "/guide/lead-operations-automation.webp",
+    "alt": "Lead routing diagram"
   },
   "ai-content-operations": {
-    "pic": 4,
     "question": "Which claims need an editor’s sign-off?",
     "before": "Send generated copy directly to the publishing queue.",
     "after": "Attach source material to each brief. Flag pricing, product claims and quotations for review by a named editor.",
@@ -177,10 +190,11 @@
       "Editorial guide",
       "Approved sources",
       "Review owners"
-    ]
+    ],
+    "image": "/guide/ai-content-operations.webp",
+    "alt": "Editorial fact check"
   },
   "reporting-spend-guardrails": {
-    "pic": 4,
     "question": "When should a campaign alert the team?",
     "before": "Review the monthly overspend after billing closes.",
     "after": "Compare cumulative spend with the approved pacing plan and notify the budget owner before the allowance runs out.",
@@ -189,10 +203,11 @@
       "Budget limits",
       "Daily spend",
       "Escalation policy"
-    ]
+    ],
+    "image": "/guide/reporting-spend-guardrails.webp",
+    "alt": "Budget tracking"
   },
   "conversational-ai": {
-    "pic": 4,
     "question": "When should a chatbot bring in a person?",
     "before": "Repeat the same answer when the visitor asks again.",
     "after": "Offer a handover when the first answer fails. Pass the question and the troubleshooting steps to the agent.",
@@ -201,10 +216,11 @@
       "Common intents",
       "Help articles",
       "Agent availability"
-    ]
+    ],
+    "image": "/guide/conversational-ai.webp",
+    "alt": "Chat support"
   },
   "crm-integration": {
-    "pic": 4,
     "question": "Can a customer update a record without creating a duplicate?",
     "before": "Create a new contact for every form submission.",
     "after": "Search for the existing CRM identifier, update permitted fields and retain the original acquisition source.",
@@ -213,10 +229,11 @@
       "Object definitions",
       "Matching keys",
       "Sync ownership"
-    ]
+    ],
+    "image": "/guide/crm-integration.webp",
+    "alt": "Matching contact records"
   },
   "paid-search": {
-    "pic": 7,
     "question": "Which paid searches lead to conversations?",
     "before": "Optimise bidding for every form completion.",
     "after": "Separate customer support queries from purchase searches. Feed qualified enquiries back into campaign reporting.",
@@ -225,10 +242,11 @@
       "Search terms",
       "Campaign spend",
       "Qualified lead criteria"
-    ]
+    ],
+    "image": "/guide/paid-search.webp",
+    "alt": "Paid search listings"
   },
   "paid-social": {
-    "pic": 6,
     "question": "Which creative earns a second look?",
     "before": "Compare two ads with different audiences and offers.",
     "after": "Hold audience and price constant. Test a product demonstration against a customer problem in the opening seconds.",
@@ -237,10 +255,11 @@
       "Creative assets",
       "Audience rules",
       "Product margins"
-    ]
+    ],
+    "image": "/guide/paid-social.webp",
+    "alt": "Fashion campaign on mobile"
   },
   "landing-page-optimisation": {
-    "pic": 3,
     "question": "Where does a mobile visitor hesitate?",
     "before": "Change the headline, form and offer together.",
     "after": "Test one change to the form. Keep traffic sources and the offer stable so the result is easier to interpret.",
@@ -249,10 +268,11 @@
       "Traffic split",
       "Form events",
       "Primary conversion"
-    ]
+    ],
+    "image": "/guide/landing-page-optimisation.webp",
+    "alt": "Mobile page variants"
   },
   "analytics-roi-tracking": {
-    "pic": 7,
     "question": "How much revenue survived cancellations?",
     "before": "Report all checkout events as realised revenue.",
     "after": "Match orders with payment and refund records. Compare net attributed revenue with the agreed marketing cost.",
@@ -261,10 +281,11 @@
       "Order IDs",
       "Refund data",
       "Cost definitions"
-    ]
+    ],
+    "image": "/guide/analytics-roi-tracking.webp",
+    "alt": "Order fulfilment"
   },
   "brand-strategy-identity": {
-    "pic": 8,
     "question": "Will the identity work outside a presentation?",
     "before": "Approve a logo on a white slide.",
     "after": "Try the identity on a phone screen, a small invoice header and an outdoor sign. Document spacing and contrast rules.",
@@ -273,10 +294,11 @@
       "Existing assets",
       "Customer research",
       "Priority formats"
-    ]
+    ],
+    "image": "/guide/marketing-8.webp",
+    "alt": "Brand stationery"
   },
   "website-ux-design": {
-    "pic": 3,
     "question": "Can buyers finish the most important task?",
     "before": "Approve a homepage based on its desktop appearance.",
     "after": "Prototype a complete mobile journey from comparison to enquiry, including validation and confirmation.",
@@ -285,10 +307,11 @@
       "Top user tasks",
       "Analytics data",
       "Brand assets"
-    ]
+    ],
+    "image": "/guide/website-ux-design.webp",
+    "alt": "Website wireframes"
   },
   "social-media-management": {
-    "pic": 6,
     "question": "Which comments need a customer service response?",
     "before": "Publish posts and tally reactions at month end.",
     "after": "Assign order issues to support, product questions to the community manager and purchase enquiries to sales.",
@@ -297,10 +320,11 @@
       "Channel access",
       "Publishing calendar",
       "Response policy"
-    ]
+    ],
+    "image": "/guide/social-media-management.webp",
+    "alt": "Social video shoot"
   },
   "content-strategy-production": {
-    "pic": 0,
     "question": "Which customer question deserves its own article?",
     "before": "Publish a weekly post based on a broad topic.",
     "after": "Take a question from a stalled sale and build a practical guide with a worked example and a next step.",
@@ -309,10 +333,11 @@
       "Sales objections",
       "Existing articles",
       "Subject experts"
-    ]
+    ],
+    "image": "/guide/content-strategy-production.webp",
+    "alt": "Editorial calendar"
   },
   "video-production": {
-    "pic": 5,
     "question": "Will the story still work with the sound off?",
     "before": "Reuse a long presentation as a social video.",
     "after": "Storyboard a silent opening demonstration and cut a captioned version for vertical screens.",
@@ -321,10 +346,11 @@
       "Product footage",
       "Usage rights",
       "Distribution formats"
-    ]
+    ],
+    "image": "/guide/marketing-5.webp",
+    "alt": "Director on set"
   },
   "it-contract-staffing": {
-    "pic": 0,
     "question": "What must the contractor ship in the first sprint?",
     "before": "Find a senior Java developer immediately.",
     "after": "Bring in a Java contractor to add refunds to our payments API. They’ll pair with the platform lead for four hours each day.",
@@ -333,10 +359,11 @@
       "First sprint ticket",
       "Contract dates",
       "Core working hours"
-    ]
+    ],
+    "image": "/guide/talent-0.webp",
+    "alt": "Software development"
   },
   "project-based-staffing": {
-    "pic": 8,
     "question": "Where does the project team hand back responsibility?",
     "before": "We need a migration team.",
     "after": "Staff a lead, two engineers and a tester through the rehearsal and cutover. Our operations team takes over after reconciliation.",
@@ -345,10 +372,11 @@
       "Cutover date",
       "Work packages",
       "Handover owner"
-    ]
+    ],
+    "image": "/guide/talent-8.webp",
+    "alt": "Project team"
   },
   "high-volume-staffing": {
-    "pic": 1,
     "question": "How many people can actually start on Monday?",
     "before": "Hire 80 support agents this month.",
     "after": "Fill four training cohorts of 20. Confirm shift, travel and language requirements before inviting anyone to interview.",
@@ -357,10 +385,11 @@
       "Training seats",
       "Shift roster",
       "Site access"
-    ]
+    ],
+    "image": "/guide/talent-1.webp",
+    "alt": "Office arrivals"
   },
   "end-to-end-rpo": {
-    "pic": 2,
     "question": "Who keeps a candidate updated after interview?",
     "before": "Take over our recruitment.",
     "after": "FyerX manages sourcing through offer follow-up. Hiring managers own technical decisions and send feedback by the next working day.",
@@ -369,10 +398,11 @@
       "Open requisitions",
       "Feedback owners",
       "ATS access"
-    ]
+    ],
+    "image": "/guide/talent-2.webp",
+    "alt": "Recruiter on a call"
   },
   "on-demand-rpo": {
-    "pic": 5,
     "question": "Which part of recruitment needs temporary support?",
     "before": "Help us clear our backlog.",
     "after": "For a six-week hiring peak, have recruiters screen inbound applications while our team runs final interviews.",
@@ -381,10 +411,11 @@
       "Backlog by role",
       "Weekly panel slots",
       "Peak dates"
-    ]
+    ],
+    "image": "/guide/on-demand-rpo.webp",
+    "alt": "Executive search backlog"
   },
   "enterprise-rpo": {
-    "pic": 8,
     "question": "Which hiring rules should every business unit share?",
     "before": "Standardise recruitment globally.",
     "after": "Use common definitions for shortlist and offer across regions. Keep local interview panels and approval limits.",
@@ -393,10 +424,11 @@
       "Regional workflows",
       "Approval limits",
       "Reporting definitions"
-    ]
+    ],
+    "image": "/guide/enterprise-rpo.webp",
+    "alt": "Regional recruitment review"
   },
   "permanent-hiring": {
-    "pic": 5,
     "question": "What should a permanent hire own in six months?",
     "before": "Hire an experienced engineering manager.",
     "after": "Find a manager who can take over two squads and coach first-time leads through their first release cycle.",
@@ -405,10 +437,11 @@
       "Reporting lines",
       "Salary band",
       "Six-month goals"
-    ]
+    ],
+    "image": "/guide/permanent-hiring.webp",
+    "alt": "Employee badge handover"
   },
   "executive-search": {
-    "pic": 3,
     "question": "What mandate will the new leader have?",
     "before": "Find a commercial director with industry contacts.",
     "after": "Appoint a director to build a partner channel. Agree which accounts stay with direct sales and who controls pricing.",
@@ -417,10 +450,11 @@
       "Decision rights",
       "Confidentiality limits",
       "Board sponsor"
-    ]
+    ],
+    "image": "/guide/talent-3.webp",
+    "alt": "Executive portrait"
   },
   "software-development-roles": {
-    "pic": 0,
     "question": "Which coding task reflects the work ahead?",
     "before": "Find a full-stack developer who knows every tool we use.",
     "after": "Hire a developer to fix a slow product search across React and a Node API. SQL query diagnosis is essential.",
@@ -429,10 +463,11 @@
       "Sample backlog",
       "Core stack",
       "Code review rubric"
-    ]
+    ],
+    "image": "/guide/talent-4.webp",
+    "alt": "Pair programming"
   },
   "servicenow-enterprise-platform-talent": {
-    "pic": 4,
     "question": "Does the role need configuration or custom development?",
     "before": "We need a ServiceNow expert.",
     "after": "Hire an ITSM specialist to replace email approvals with catalogue requests and document the exceptions that need scripting.",
@@ -441,10 +476,11 @@
       "Platform modules",
       "Upgrade window",
       "Workflow sample"
-    ]
+    ],
+    "image": "/guide/servicenow-enterprise-platform-talent.webp",
+    "alt": "Service workflow presentation"
   },
   "data-ai-talent": {
-    "pic": 0,
     "question": "Who will investigate a bad prediction?",
     "before": "Find a data scientist who knows Python.",
     "after": "Hire an ML engineer who can trace prediction drift back to changes in a feature pipeline and coordinate retraining.",
@@ -453,10 +489,11 @@
       "Model owner",
       "Feature sources",
       "Monitoring gaps"
-    ]
+    ],
+    "image": "/guide/data-ai-talent.webp",
+    "alt": "Forecasting model review"
   },
   "devops-cloud-talent": {
-    "pic": 6,
     "question": "Will the engineer carry the pager?",
     "before": "Find a cloud engineer with Kubernetes experience.",
     "after": "Hire an SRE to run the deployment pipeline and join a rotating on-call schedule for a customer-facing cluster.",
@@ -465,10 +502,11 @@
       "On-call rota",
       "Cloud stack",
       "Deployment frequency"
-    ]
+    ],
+    "image": "/guide/devops-cloud-talent.webp",
+    "alt": "On-call engineer"
   },
   "hiring-assessments": {
-    "pic": 5,
     "question": "Would two interviewers reach the same decision?",
     "before": "Give everyone a technical test.",
     "after": "Use a short debugging task with separate scores for diagnosis, explanation and validation. Show candidates the time limit upfront.",
@@ -477,10 +515,11 @@
       "Role tasks",
       "Time budget",
       "Scoring criteria"
-    ]
+    ],
+    "image": "/guide/talent-5.webp",
+    "alt": "Interview notes"
   },
   "background-verification": {
-    "pic": 2,
     "question": "What happens if employment dates differ?",
     "before": "Verify the candidate’s entire history.",
     "after": "Confirm the agreed employment periods with permission. Route discrepancies to a named reviewer for clarification.",
@@ -489,10 +528,11 @@
       "Authorised checks",
       "Consent process",
       "Escalation contact"
-    ]
+    ],
+    "image": "/guide/background-verification.webp",
+    "alt": "Checking records"
   },
   "compensation-benchmarking": {
-    "pic": 3,
     "question": "Are the offers comparable?",
     "before": "Tell us the market salary for a senior developer.",
     "after": "Compare fixed pay for senior backend roles with similar production responsibility. Show bonus and equity separately.",
@@ -501,10 +541,11 @@
       "Role level",
       "Pay components",
       "Hiring markets"
-    ]
+    ],
+    "image": "/guide/compensation-benchmarking.webp",
+    "alt": "Pay comparison"
   },
   "us-contract-staffing": {
-    "pic": 6,
     "question": "Which constraints will rule out a placement?",
     "before": "Send US contract profiles this week.",
     "after": "Source a data engineer for a six-month assignment with two onsite days in the client’s time zone. Confirm the engagement route upfront.",
@@ -513,10 +554,11 @@
       "Worksite",
       "Contract duration",
       "Approved rate range"
-    ]
+    ],
+    "image": "/guide/us-contract-staffing.webp",
+    "alt": "Contractor at a US office"
   },
   "remote-team-building": {
-    "pic": 4,
     "question": "When will remote teammates work together?",
     "before": "Build an offshore engineering team.",
     "after": "Set up a product squad with a daily design review overlap and an asynchronous handover for unresolved incidents.",
@@ -525,10 +567,11 @@
       "Time zones",
       "Shared hours",
       "Team leads"
-    ]
+    ],
+    "image": "/guide/talent-6.webp",
+    "alt": "Remote workspace"
   },
   "cross-border-compliance-support": {
-    "pic": 7,
     "question": "Who confirms readiness before a cross-border start?",
     "before": "Onboard a contractor overseas.",
     "after": "Map the worker location, contracting entity and client access requirements. Assign each outstanding review to the right specialist.",
@@ -537,10 +580,11 @@
       "Work location",
       "Engagement route",
       "Review contacts"
-    ]
+    ],
+    "image": "/guide/talent-7.webp",
+    "alt": "International hiring"
   },
   "servicenow": {
-    "pic": 0,
     "question": "Who owns a ticket after it changes queues?",
     "before": "Improve our ServiceNow workflows.",
     "after": "Route access requests by application owner and send unassigned requests to the service desk with the original SLA clock.",
@@ -549,10 +593,11 @@
       "Catalogue entries",
       "Queue owners",
       "SLA rules"
-    ]
+    ],
+    "image": "/guide/servicenow.webp",
+    "alt": "IT service desk"
   },
   "sap": {
-    "pic": 8,
     "question": "Will the opening balance survive cutover?",
     "before": "Move finance to SAP S/4HANA.",
     "after": "Rehearse migration for one company code. Match open invoices and credit notes by currency before approving the next entity.",
@@ -561,10 +606,11 @@
       "Company codes",
       "Open items",
       "Sign-off owner"
-    ]
+    ],
+    "image": "/guide/technology-8.webp",
+    "alt": "Warehouse stock check"
   },
   "oracle-fusion": {
-    "pic": 7,
     "question": "Which purchase orders need another approval?",
     "before": "Implement Oracle Fusion procurement.",
     "after": "Configure purchase approvals by cost centre and spend limit. Route exceptions to a deputy when the approver is absent.",
@@ -573,10 +619,11 @@
       "Approval matrix",
       "Business units",
       "Delegation rules"
-    ]
+    ],
+    "image": "/guide/oracle-fusion.webp",
+    "alt": "Procurement approvals"
   },
   "salesforce": {
-    "pic": 3,
     "question": "Can a rep see why a deal has stalled?",
     "before": "Clean up Salesforce.",
     "after": "Define the evidence needed to move an opportunity to proposal. Show the next action and owner on the sales manager’s view.",
@@ -585,10 +632,11 @@
       "Stage definitions",
       "Stalled deals",
       "Forecast owner"
-    ]
+    ],
+    "image": "/guide/salesforce.webp",
+    "alt": "Sales pipeline planning"
   },
   "microsoft-business-applications": {
-    "pic": 3,
     "question": "Where should a field update land?",
     "before": "Connect our Microsoft apps.",
     "after": "Let field teams capture a service visit in Power Apps and update the matching Dynamics 365 record when connectivity returns.",
@@ -597,10 +645,11 @@
       "Record keys",
       "Mobile roles",
       "Offline conditions"
-    ]
+    ],
+    "image": "/guide/microsoft-business-applications.webp",
+    "alt": "Low-code workflow review"
   },
   "enterprise-automation-integration": {
-    "pic": 1,
     "question": "What if an order arrives twice?",
     "before": "Connect the store to the ERP.",
     "after": "Carry one order ID from checkout to fulfilment and use it to recognise a retry after a timeout.",
@@ -609,10 +658,11 @@
       "Event samples",
       "System owners",
       "Retry rules"
-    ]
+    ],
+    "image": "/guide/technology-1.webp",
+    "alt": "Network connections"
   },
   "application-modernisation": {
-    "pic": 6,
     "question": "Which part can move first?",
     "before": "Rewrite the legacy application.",
     "after": "Extract the read-only order history view first. Keep checkout in place until both systems agree on historical totals.",
@@ -621,10 +671,11 @@
       "Dependency map",
       "Usage data",
       "Rollback criteria"
-    ]
+    ],
+    "image": "/guide/application-modernisation.webp",
+    "alt": "Server modernisation"
   },
   "connected-experiences": {
-    "pic": 3,
     "question": "Can a customer resume a task on another device?",
     "before": "Make the mobile and web experiences consistent.",
     "after": "Let customers save a quote on a phone and reopen it on desktop with the latest price and selections.",
@@ -633,10 +684,11 @@
       "Journey recordings",
       "Identity rules",
       "Price validity"
-    ]
+    ],
+    "image": "/guide/technology-3.webp",
+    "alt": "Mobile experience design"
   },
   "process-automation": {
-    "pic": 6,
     "question": "Which exception still needs a person?",
     "before": "Automate accounts payable.",
     "after": "Match invoice lines to receipts and purchase orders. Send quantity differences to the buyer with the original documents.",
@@ -645,10 +697,11 @@
       "Sample invoices",
       "Tolerance rules",
       "Review queue"
-    ]
+    ],
+    "image": "/guide/technology-6.webp",
+    "alt": "Automated assembly"
   },
   "delivery-foundations": {
-    "pic": 7,
     "question": "Can another team reproduce the build?",
     "before": "Improve delivery practices.",
     "after": "Start one service from a clean checkout using a documented environment and repeatable release steps.",
@@ -657,10 +710,11 @@
       "Repository access",
       "Build dependencies",
       "Release owner"
-    ]
+    ],
+    "image": "/guide/delivery-foundations.webp",
+    "alt": "Software build review"
   },
   "data-engineering-platforms": {
-    "pic": 4,
     "question": "How do late events change yesterday’s totals?",
     "before": "Build a modern data platform.",
     "after": "Load daily transactions using a stable business key. Reopen the affected partition when a delayed refund arrives.",
@@ -669,10 +723,11 @@
       "Source schemas",
       "Refresh deadlines",
       "Business keys"
-    ]
+    ],
+    "image": "/guide/technology-4.webp",
+    "alt": "Data streams"
   },
   "analytics-reporting": {
-    "pic": 4,
     "question": "Why do two dashboards show different revenue?",
     "before": "Give leadership a single dashboard.",
     "after": "Agree when revenue counts and how refunds affect the period. Publish the definition beside the metric.",
@@ -681,10 +736,11 @@
       "Metric owners",
       "Reporting periods",
       "Disputed figures"
-    ]
+    ],
+    "image": "/guide/analytics-reporting.webp",
+    "alt": "Revenue dashboard"
   },
   "ai-enablement": {
-    "pic": 2,
     "question": "When should the assistant decline to answer?",
     "before": "Build an AI help desk.",
     "after": "Answer policy questions from approved documents and send unsupported questions to a person with the search history.",
@@ -693,10 +749,11 @@
       "Approved sources",
       "Test questions",
       "Escalation team"
-    ]
+    ],
+    "image": "/guide/technology-2.webp",
+    "alt": "AI processor"
   },
   "mlops": {
-    "pic": 2,
     "question": "Can you restore the previous prediction service?",
     "before": "Automate model deployment.",
     "after": "Version the model, feature logic and runtime together. Promote a candidate only after a comparison with the current release.",
@@ -705,10 +762,11 @@
       "Model registry",
       "Baseline data",
       "Release thresholds"
-    ]
+    ],
+    "image": "/guide/mlops.webp",
+    "alt": "Evaluating model performance"
   },
   "cloud-transformation": {
-    "pic": 5,
     "question": "What stays online during migration?",
     "before": "Move the application to the cloud.",
     "after": "Send a small share of new checkout sessions to the cloud while existing carts finish on the original service.",
@@ -717,10 +775,11 @@
       "Traffic patterns",
       "Session lifetime",
       "Rollback owner"
-    ]
+    ],
+    "image": "/guide/technology-5.webp",
+    "alt": "Cloud transition"
   },
   "devops-ci-cd": {
-    "pic": 1,
     "question": "Can one failed check stop a release?",
     "before": "Speed up deployments.",
     "after": "Build once, run contract tests and promote the same artefact between environments after approval.",
@@ -729,10 +788,11 @@
       "Pipeline stages",
       "Test suite",
       "Approval policy"
-    ]
+    ],
+    "image": "/guide/devops-ci-cd.webp",
+    "alt": "Deployment monitoring"
   },
   "platform-engineering": {
-    "pic": 0,
     "question": "How quickly can a team create a new service?",
     "before": "Build a developer portal.",
     "after": "Offer a self-service template that provisions a repository, logging and a test environment with a named owner.",
@@ -741,10 +801,11 @@
       "Common requests",
       "Environment defaults",
       "Support owners"
-    ]
+    ],
+    "image": "/guide/technology-0.webp",
+    "alt": "Platform operations"
   },
   "reliability-cost": {
-    "pic": 0,
     "question": "Which costs grow with usage?",
     "before": "Reduce our cloud bill.",
     "after": "Track compute spend per completed order alongside checkout latency. Test smaller instances during a comparable traffic window.",
@@ -753,10 +814,11 @@
       "Billing export",
       "Traffic history",
       "Latency target"
-    ]
+    ],
+    "image": "/guide/reliability-cost.webp",
+    "alt": "Infrastructure costs"
   },
   "strategy-roadmap": {
-    "pic": 5,
     "question": "Which investment unlocks the next release?",
     "before": "Create a three-year IT strategy.",
     "after": "Sequence customer identity consolidation before launching a shared portal. Tie funding to a working sign-in pilot.",
@@ -765,10 +827,11 @@
       "Business priorities",
       "Funding windows",
       "Dependencies"
-    ]
+    ],
+    "image": "/guide/strategy-roadmap.webp",
+    "alt": "Investment planning"
   },
   "architecture-leadership": {
-    "pic": 7,
     "question": "Who can approve an architecture exception?",
     "before": "Review our architecture.",
     "after": "Record why a team needs a separate datastore, who owns it and when the decision should be revisited.",
@@ -777,10 +840,11 @@
       "Design proposals",
       "Constraints",
       "Decision owners"
-    ]
+    ],
+    "image": "/guide/technology-7.webp",
+    "alt": "Architecture review"
   },
   "vendor-platform-decisions": {
-    "pic": 8,
     "question": "Can both vendors handle the difficult case?",
     "before": "Help us choose an ERP.",
     "after": "Ask each vendor to process the same split shipment, partial return and credit note using sample data.",
@@ -789,10 +853,11 @@
       "Shortlisted vendors",
       "Test transactions",
       "Cost assumptions"
-    ]
+    ],
+    "image": "/guide/vendor-platform-decisions.webp",
+    "alt": "Comparing vendor options"
   },
   "transformation-planning": {
-    "pic": 7,
     "question": "What would delay the second rollout?",
     "before": "Plan the transformation programme.",
     "after": "Pilot the new order process at one site. Agree on training coverage and unresolved issue limits before adding another.",
@@ -801,6 +866,8 @@
       "Pilot site",
       "Training capacity",
       "Go-live criteria"
-    ]
+    ],
+    "image": "/guide/transformation-planning.webp",
+    "alt": "Plant rollout planning"
   }
 }
