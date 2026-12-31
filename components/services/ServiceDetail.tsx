@@ -149,7 +149,7 @@ export function ServiceDetail({division, params}: {division: ServiceDivision; pa
         <a className={s.cta} href="#brief">{talent?"Plan your hire":tech?"Scope your project":"Build your brief"} <ArrowDownRight/></a>
         <a className={s.secondary} href="#example">See an example ↓</a>
       </div>
-      <div className={s.scene}><Graphic key={entry.slug} outputs={plan.outputs} story={stories[entry.slug as keyof typeof stories]}/></div>
+      <div className={s.scene}><Graphic slug={entry.slug as keyof typeof stories} key={entry.slug} outputs={plan.outputs} story={stories[entry.slug as keyof typeof stories]}/></div>
     </div>
   </header>;
   const services=article && <section className={s.scope} id="service-scope">

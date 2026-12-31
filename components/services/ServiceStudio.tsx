@@ -8,7 +8,7 @@ import { ArrowRight, Check, Plus,
 import type { ServiceDivision } from "@/lib/service-articles";
 import s from "./studio.module.css";
 
-const marks = {
+export const marks = {
   "go-to-market-strategy": Rocket,
   "icp-buyer-personas": Contact,
   "marketing-audits": ClipboardList,

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { marks } from "./ServiceStudio";
 import s from "./graphic.module.css";
 
 type Story = {
@@ -44,13 +45,18 @@ function diagram({kind,variant,values}:Story) {
   }
 }
 
-export function Graphic({story,outputs}:{story:Story;outputs:string[]}) {
+export function Graphic({slug,story,outputs}:{slug:keyof typeof marks;story:Story;outputs:string[]}) {
+  const Mark=marks[slug];
   const [index,select]=useState(0);
   const [cycle, replay]=useState(0);
+  function show(next:number) {
+    select(next);
+    replay(value=>value+1);
+  }
   const {points,path}=diagram(story);
   const {values,variant,kind}=story;
   return <figure className={s.canvas} data-graphic={story.name}>
-    <header><small>Illustrative example</small><strong>{story.name}</strong>
+    <header><Mark key={cycle} className={s.symbol} aria-hidden="true"/><small>Illustrative example</small><strong>{story.name}</strong>
         <button onClick={()=>replay(cycle+1)} aria-label="Replay infographic">↻</button>
       </header>
     <div className={s.plot}>
@@ -79,14 +85,15 @@ export function Graphic({story,outputs}:{story:Story;outputs:string[]}) {
         })}
       </svg>
       {points.map(([x,y],i)=><button key={i} aria-pressed={i===index}
-        style={{left:x/480*100+"%",top:y/260*100+"%"}} onClick={()=>{select(i);replay(cycle+1)}}>
+        style={{left:x/480*100+"%",top:y/260*100+"%"}} onClick={()=>show(i)}>
         {story.labels[i]}
       </button>)}
     </div>
+    <p className={s.insight}>{story.interpretation}</p>
     <figcaption>
-      <button aria-label="Previous deliverable" onClick={()=>select((index+2)%3)}><ArrowLeft/></button>
+      <button aria-label="Previous deliverable" onClick={()=>show((index+2)%3)}><ArrowLeft/></button>
       <span aria-live="polite"><small>Deliverable {index+1} / 3</small><strong key={index}>{outputs[index]}</strong></span>
-      <button aria-label="Next deliverable" onClick={()=>select((index+1)%3)}><ArrowRight/></button>
+      <button aria-label="Next deliverable" onClick={()=>show((index+1)%3)}><ArrowRight/></button>
     </figcaption>
   </figure>;
 }

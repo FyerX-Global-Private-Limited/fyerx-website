@@ -36,3 +36,15 @@
 .canvas header button:hover {background:#ffffff26}
 .canvas .insight {font-size:clamp(15px,3.6cqw,19px);line-height:1.45;margin:0 0 5%;color:white}
 @media(max-width:480px) {.plot button {min-height:34px;font-size:clamp(10px,3.6cqw,14px)}}
+
+.canvas header {padding-left:17%;min-height:56px;align-content:center}
+.symbol {position:absolute;left:0;top:50%;translate:0 -50%;width:13%;height:auto;stroke-width:1.45;color:var(--accent)}
+@media(prefers-reduced-motion:no-preference) {
+  .symbol>* {stroke-dasharray:120;animation:ink 1.8s ease-out both}
+  .symbol>:nth-child(even) {animation-delay:.2s}
+}
+@keyframes ink {from {stroke-dashoffset:120} to {stroke-dashoffset:0}}
+@container(max-width:350px) {
+  .canvas .plot button {min-height:30px;padding:4px 1px;font-size:clamp(10px,3.8cqw,13px)}
+  .canvas .plot {margin:7% 0}
+}
