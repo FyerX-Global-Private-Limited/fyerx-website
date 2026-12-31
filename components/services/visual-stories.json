@@ -649,7 +649,7 @@
   },
   "salesforce": {
     "kind": "funnel",
-    "name": "Lead assignment",
+    "name": "Salesforce lead assignment",
     "labels": [
       "90 leads",
       "84 routed",
@@ -781,9 +781,9 @@
     ],
     "variant": 4,
     "values": [
-      null,
-      null,
-      null
+      88,
+      91,
+      84
     ],
     "interpretation": "Version three scores seven percentage points below version two on the same test set."
   },
