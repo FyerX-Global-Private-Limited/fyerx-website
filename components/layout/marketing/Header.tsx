@@ -63,7 +63,7 @@ const servicesCategories = MARKETING_MENU_CATEGORIES;
 
 const simpleLinks = [
   { label: "Our Work", href: "/marketing/case-studies" },
-  { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
+  { label: "Careers", href: "https://careers.fyerx.com/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
   { label: "Network", href: "/network" },
 ];

@@ -99,7 +99,7 @@ function Glyph({ name }: { name: IconName }) {
 
 const simpleLinks = [
   { label: "Blueprints", href: "/technology/case-studies" },
-  { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
+  { label: "Careers", href: "https://careers.fyerx.com/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
   { label: "Network", href: "/network" },
 ];

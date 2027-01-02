@@ -104,7 +104,7 @@ const talentCategories = TALENT_MENU_CATEGORIES;
 
 const simpleLinks = [
   { label: "Case Studies", href: "/talent/case-studies" },
-  { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
+  { label: "Careers", href: "https://careers.fyerx.com/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
   { label: "Network", href: "/network" },
 ];
