@@ -31,7 +31,7 @@ import type { LocationPage } from "@/data/location-pages";
 import { LocalServiceBrief, LocalServiceExample, LocalServiceScope, playbookFor } from "./LocationServiceContent";
 import CandidateLocationGuide from "./CandidateLocationGuide";
 
-const careersUrl = "https://fyerx.zohorecruit.in/jobs/Careers";
+const careersUrl = "https://careers.fyerx.com/jobs/Careers";
 
 export default function LocationPageView({ page }: { page: LocationPage }) {
   const { city, copy, service, division } = page;

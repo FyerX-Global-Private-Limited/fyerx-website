@@ -83,7 +83,7 @@ export default function TalentPage() {
     <Directory division="talent" title="Recruitment and staffing services" />
     <Closing division="talent" heading="Before you open a role" questions={questions} brief="Who does your team need next?">
       <p>Include the first deliverable, essential skills, location, working hours and target start date.</p>
-      <a className={s.more} href="https://fyerx.zohorecruit.in/jobs/Careers">Looking for work? Browse openings <ArrowUpRight /></a>
+      <a className={s.more} href="https://careers.fyerx.com/jobs/Careers">Looking for work? Browse openings <ArrowUpRight /></a>
     </Closing>
   </div>;
 }

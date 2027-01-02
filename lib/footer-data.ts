@@ -28,7 +28,7 @@ export const FOOTER_EXPLORE_LINKS: FooterLink[] = [
   { label: "Insights", href: "/blog" },
   {
     label: "Careers",
-    href: "https://fyerx.zohorecruit.in/jobs/Careers",
+    href: "https://careers.fyerx.com/jobs/Careers",
     external: true,
   },
   { label: "Contact", href: "/contact" },

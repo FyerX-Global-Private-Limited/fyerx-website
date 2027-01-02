@@ -131,7 +131,7 @@ const capabilityCols: ConsultingCol[] = [
 ];
 
 const simpleLinks = [
-  { label: "Careers", href: "https://fyerx.zohorecruit.in/jobs/Careers", external: true },
+  { label: "Careers", href: "https://careers.fyerx.com/jobs/Careers", external: true },
   { label: "Blog", href: "/blog" },
 ];
 
